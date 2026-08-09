@@ -85,7 +85,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setTimeout(() => {
           fetchProfile(newSession.user.id, newSession.user);
           fetchRole(newSession.user.id);
-          if (event === "SIGNED_IN") {
+          if (event === "SIGNED_IN" || event === "INITIAL_SESSION") {
             // Log login and, if there is a pending ?ref code from signup, redeem it.
             void import("@/lib/activity.functions").then(({ logActivity }) =>
               logActivity({
