@@ -134,7 +134,7 @@ function useGenerate() {
     await refreshProfile();
     await queryClient.invalidateQueries({ queryKey: ["articles"] });
     toast.success(t("success"));
-    navigate({ to: "/library/$id", params: { id: result.article.id } });
+    navigate({ to: "/library/$id", params: { id: result.article.id }, search: { edit: false } });
   };
 }
 

@@ -174,7 +174,7 @@ function LibraryPage() {
               </div>
               <div className="flex items-center gap-1">
                 <Button asChild variant="outline" size="sm">
-                  <Link to="/library/$id" params={{ id: a.id }}>
+                  <Link to="/library/$id" params={{ id: a.id }} search={{ edit: false }}>
                     <Eye className="h-4 w-4" /> {t("actions.view")}
                   </Link>
                 </Button>

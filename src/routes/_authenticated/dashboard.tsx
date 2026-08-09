@@ -96,7 +96,7 @@ function DashboardPage() {
         ) : (
           <div className="space-y-2">
             {articles.slice(0, 5).map((a) => (
-              <Link key={a.id} to="/library/$id" params={{ id: a.id }}>
+              <Link key={a.id} to="/library/$id" params={{ id: a.id }} search={{ edit: false }}>
                 <Card className="flex items-center justify-between gap-3 p-4 transition-colors hover:bg-muted/50">
                   <div className="min-w-0">
                     <p className="truncate font-medium">{a.title || a.keyword}</p>
