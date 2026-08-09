@@ -85,7 +85,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setTimeout(() => {
           fetchProfile(newSession.user.id, newSession.user);
           fetchRole(newSession.user.id);
-          if (event === "SIGNED_IN") {
+          if (event === "SIGNED_IN" || event === "INITIAL_SESSION") {
             // Log login and, if there is a pending ?ref code from signup, redeem it.
             void import("@/lib/activity.functions").then(({ logActivity }) =>
               logActivity({
@@ -150,7 +150,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signInWithGoogle = useCallback(async () => {
     const result = await lovable.auth.signInWithOAuth("google", {
-      redirect_uri: window.location.origin,
+      redirect_uri: `${window.location.origin}/dashboard`,
     });
     if (result.error) return { error: result.error.message ?? "Erro ao entrar com Google" };
     return { error: null };
