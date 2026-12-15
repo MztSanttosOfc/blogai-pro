@@ -1,6 +1,11 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import {
+  GEMINI_CHAT_COMPLETIONS_URL,
+  geminiTextModel,
+  getGeminiApiKey,
+} from "./gemini.server";
 
 const PageInput = z.object({
   pageType: z.enum(["privacy", "terms", "about", "contact"]),
@@ -18,7 +23,7 @@ const PAGE_LABELS: Record<string, string> = {
 
 /**
  * Generates one of the required legal/informational pages for a Blogger blog
- * using the Lovable AI gateway. Premium-only.
+ * using the Gemini API. Premium-only.
  */
 export const generateRequiredPage = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -35,7 +40,7 @@ export const generateRequiredPage = createServerFn({ method: "POST" })
       throw new Error("Recurso exclusivo do plano Premium.");
     }
 
-    const apiKey = process.env.LOVABLE_API_KEY;
+    const apiKey = getGeminiApiKey();
     if (!apiKey) throw new Error("Serviço de IA indisponível no momento.");
 
     const label = PAGE_LABELS[data.pageType];
@@ -49,11 +54,11 @@ export const generateRequiredPage = createServerFn({ method: "POST" })
       `Para Política de Privacidade e Termos de Uso, inclua cláusulas usuais sobre dados, cookies, responsabilidades e contato. ` +
       `Responda APENAS com o conteúdo em Markdown, sem comentários extras.`;
 
-    const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+    const response = await fetch(GEMINI_CHAT_COMPLETIONS_URL, {
       method: "POST",
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        model: "google/gemini-2.5-flash",
+        model: geminiTextModel(),
         messages: [
           { role: "system", content: "Você é um redator jurídico e de conteúdo para blogs." },
           { role: "user", content: prompt },
@@ -65,7 +70,7 @@ export const generateRequiredPage = createServerFn({ method: "POST" })
 
     if (response.status === 429)
       throw new Error("Limite de requisições atingido. Tente novamente em instantes.");
-    if (response.status === 402) throw new Error("Créditos de IA do workspace esgotados.");
+    if (response.status === 402) throw new Error("Limite ou créditos da API do Gemini esgotados.");
     if (!response.ok) throw new Error("Falha ao gerar a página. Tente novamente.");
 
     const completion = await response.json();

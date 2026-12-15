@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { makeSummary, htmlToPlainText } from "@/lib/sanitize-text";
+import { getGeminiApiKey } from "./gemini.server";
 
 // ---- Public-facing types (no correct answers leak to the client) ----------
 
@@ -193,7 +194,7 @@ export const openMission = createServerFn({ method: "POST" })
       stored = mission.quiz as unknown as StoredQuestion[];
     }
     if (!stored || stored.length === 0) {
-      const apiKey = process.env.LOVABLE_API_KEY;
+      const apiKey = getGeminiApiKey();
       if (!apiKey) throw new Error("Serviço de IA indisponível no momento.");
       const { generateQuiz } = await import("./rewards.server");
       stored = await generateQuiz(apiKey, title, content, wordCount);
@@ -468,7 +469,7 @@ export const syncRewardMissions = createServerFn({ method: "POST" })
       generateSummary,
     } = await import("./rewards.server");
 
-    const apiKey = process.env.LOVABLE_API_KEY;
+    const apiKey = getGeminiApiKey();
 
     const blogUrl = cfg.blog_url;
     const discovered = await discoverArticles(blogUrl, 30);
