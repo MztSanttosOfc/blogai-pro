@@ -71,6 +71,7 @@ const GenerateInput = z.object({
   metaHint: clampedString(260),
   structure: clampedStringArray(160, 20),
   imageStyle: clampedString(40),
+  includeImages: z.boolean().optional().default(false),
 });
 
 const AnalyzeInput = z.object({
@@ -420,8 +421,41 @@ export const generateArticle = createServerFn({ method: "POST" })
     const isAdmin = (roleRows ?? []).some((r) => r.role === "owner" || r.role === "admin");
 
     const unlimited = isAdmin || profile.plan === "premium";
-    if (!unlimited && profile.credits <= 0) {
-      throw new Error("Você não tem créditos suficientes. Faça upgrade do seu plano.");
+
+    // Images are a paid feature: they cost real money per generation, so
+    // they are limited to Pro/Premium. A Pro article with images costs
+    // 3 credits (1 for the article + 2 for the images); Premium includes
+    // images up to a monthly cap so one account cannot generate losses.
+    const wantsImages = data.includeImages === true;
+    const imagesAllowed = isAdmin || profile.plan === "pro" || profile.plan === "premium";
+    if (wantsImages && !imagesAllowed) {
+      throw new Error(
+        "Imagens com IA estão disponíveis nos planos Pro e Premium. Faça upgrade para usar.",
+      );
+    }
+    const creditCost = wantsImages && profile.plan === "pro" && !isAdmin ? 3 : 1;
+    if (!unlimited && profile.credits < creditCost) {
+      throw new Error(
+        wantsImages
+          ? "Você precisa de 3 créditos para gerar um artigo com imagens."
+          : "Você não tem créditos suficientes. Faça upgrade do seu plano.",
+      );
+    }
+    if (wantsImages && profile.plan === "premium" && !isAdmin) {
+      const monthStart = new Date();
+      monthStart.setUTCDate(1);
+      monthStart.setUTCHours(0, 0, 0, 0);
+      const { count } = await supabase
+        .from("articles")
+        .select("id", { count: "exact", head: true })
+        .eq("user_id", userId)
+        .gte("created_at", monthStart.toISOString())
+        .not("images", "is", null);
+      if ((count ?? 0) >= 100) {
+        throw new Error(
+          "Limite mensal de artigos com imagens do plano Premium atingido. Gere sem imagens ou aguarde o próximo mês.",
+        );
+      }
     }
 
     const apiKey = getGeminiApiKey();
@@ -572,11 +606,12 @@ export const generateArticle = createServerFn({ method: "POST" })
       throw new Error("Não foi possível salvar o artigo gerado.");
     }
 
-    // Generate AI images (1 featured cover + up to 4 in-content images).
-    // Images are FREE — they never affect the user's credits. Failures here
-    // must not break article creation, so everything is best-effort.
+    // Generate AI images (1 featured cover + 2 in-content images) only when
+    // the user opted in and their plan allows it. Failures here must not
+    // break article creation, so everything is best-effort.
     let finalArticle = inserted;
-    try {
+    let imagesGenerated = false;
+    if (wantsImages) try {
       const { generateArticleImages, embedImagesInContent } =
         await import("./article-images.server");
       const { featured, internal } = await generateArticleImages({
@@ -610,18 +645,21 @@ export const generateArticle = createServerFn({ method: "POST" })
           console.error("[article-ai:image-update-error]", updateError);
         } else if (updated) {
           finalArticle = updated;
+          imagesGenerated = true;
         }
       }
     } catch (imgErr) {
       console.error("[article-ai:image-error]", imgErr);
     }
 
-    // Decrement credit (skip for premium/unlimited).
+    // Decrement credits (skip for premium/unlimited). The extra image
+    // credits are only charged when images were actually generated.
+    const chargedCredits = imagesGenerated ? creditCost : 1;
     // Uses the service-role client because clients are not allowed to update
     // the protected `credits` column on profiles (privilege-escalation guard).
     if (!unlimited) {
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-      const newCredits = Math.max(0, profile.credits - 1);
+      const newCredits = Math.max(0, profile.credits - chargedCredits);
       const { error: creditError } = await supabaseAdmin
         .from("profiles")
         .update({ credits: newCredits })

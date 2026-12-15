@@ -25,6 +25,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
+import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import {
   Select,
@@ -120,6 +121,7 @@ interface GenerateInput {
   metaHint?: string;
   structure?: string[];
   imageStyle?: string;
+  includeImages?: boolean;
 }
 
 function useGenerate() {
@@ -180,6 +182,62 @@ function ImageStylePicker({
   );
 }
 
+/**
+ * Opção de imagens do artigo: recurso dos planos Pro/Premium.
+ * No Pro, artigo com imagens custa 3 créditos; no Premium, incluído.
+ */
+function ImageOption({
+  includeImages,
+  onIncludeImagesChange,
+  imageStyle,
+  onImageStyleChange,
+}: {
+  includeImages: boolean;
+  onIncludeImagesChange: (v: boolean) => void;
+  imageStyle: ImageStyleKey;
+  onImageStyleChange: (v: ImageStyleKey) => void;
+}) {
+  const { profile } = useAuth();
+  const plan = profile?.plan ?? "free";
+  const allowed = plan === "pro" || plan === "premium";
+  return (
+    <div className="space-y-3">
+      <div className="flex items-center justify-between gap-3">
+        <div>
+          <Label>Imagens com IA no artigo</Label>
+          <p className="text-xs text-muted-foreground">
+            {allowed
+              ? plan === "pro"
+                ? "Capa + imagens internas. Artigo com imagens custa 3 créditos."
+                : "Capa + imagens internas, incluídas no seu plano."
+              : "Disponível nos planos Pro e Premium."}
+          </p>
+        </div>
+        <Switch
+          checked={allowed && includeImages}
+          disabled={!allowed}
+          onCheckedChange={onIncludeImagesChange}
+          aria-label="Incluir imagens com IA no artigo"
+        />
+      </div>
+      {allowed && includeImages ? (
+        <ImageStylePicker value={imageStyle} onChange={onImageStyleChange} />
+      ) : null}
+    </div>
+  );
+}
+
+/** Estado padrão da opção de imagens conforme o plano do usuário. */
+function useIncludeImagesDefault(): [boolean, (v: boolean) => void] {
+  const { profile } = useAuth();
+  const [includeImages, setIncludeImages] = useState(false);
+  const plan = profile?.plan;
+  useEffect(() => {
+    setIncludeImages(plan === "pro" || plan === "premium");
+  }, [plan]);
+  return [includeImages, setIncludeImages];
+}
+
 /** Aviso curto informando reutilização automática do Perfil Inteligente. */
 function SmartProfileHint() {
   return (
@@ -218,6 +276,7 @@ function SmartMode({ disabled }: { disabled: boolean }) {
   const defaultImageStyle = useDefaultImageStyle();
   const [imageStyle, setImageStyle] = useState<ImageStyleKey>(defaultImageStyle);
   useEffect(() => setImageStyle(defaultImageStyle), [defaultImageStyle]);
+  const [includeImages, setIncludeImages] = useIncludeImagesDefault();
 
   const handleAnalyze = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -258,6 +317,7 @@ function SmartMode({ disabled }: { disabled: boolean }) {
         metaHint: analysis.metaDescription,
         structure: analysis.structure,
         imageStyle,
+        includeImages,
       });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t("smart.errorGenerate"));
@@ -297,7 +357,12 @@ function SmartMode({ disabled }: { disabled: boolean }) {
                 </SelectContent>
               </Select>
             </div>
-            <ImageStylePicker value={imageStyle} onChange={setImageStyle} />
+            <ImageOption
+              includeImages={includeImages}
+              onIncludeImagesChange={setIncludeImages}
+              imageStyle={imageStyle}
+              onImageStyleChange={setImageStyle}
+            />
           </div>
           <SmartProfileHint />
 
@@ -498,6 +563,7 @@ function AutoMode({ disabled }: { disabled: boolean }) {
   const defaultImageStyle = useDefaultImageStyle();
   const [imageStyle, setImageStyle] = useState<ImageStyleKey>(defaultImageStyle);
   useEffect(() => setImageStyle(defaultImageStyle), [defaultImageStyle]);
+  const [includeImages, setIncludeImages] = useIncludeImagesDefault();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -524,6 +590,7 @@ function AutoMode({ disabled }: { disabled: boolean }) {
         metaHint: a.metaDescription,
         structure: a.structure,
         imageStyle,
+        includeImages,
       });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t("auto.errorGenerate"));
@@ -568,7 +635,12 @@ function AutoMode({ disabled }: { disabled: boolean }) {
             </SelectContent>
           </Select>
         </div>
-        <ImageStylePicker value={imageStyle} onChange={setImageStyle} />
+        <ImageOption
+              includeImages={includeImages}
+              onIncludeImagesChange={setIncludeImages}
+              imageStyle={imageStyle}
+              onImageStyleChange={setImageStyle}
+            />
         <SmartProfileHint />
         {loading && step && (
           <p className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -618,6 +690,7 @@ function AdvancedMode({ disabled }: { disabled: boolean }) {
   const defaultImageStyle = useDefaultImageStyle();
   const [imageStyle, setImageStyle] = useState<ImageStyleKey>(defaultImageStyle);
   useEffect(() => setImageStyle(defaultImageStyle), [defaultImageStyle]);
+  const [includeImages, setIncludeImages] = useIncludeImagesDefault();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -642,6 +715,7 @@ function AdvancedMode({ disabled }: { disabled: boolean }) {
           .filter(Boolean)
           .slice(0, 15),
         imageStyle,
+        includeImages,
       });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t("advanced.errorGenerate"));
@@ -772,7 +846,12 @@ function AdvancedMode({ disabled }: { disabled: boolean }) {
           </div>
         </div>
 
-        <ImageStylePicker value={imageStyle} onChange={setImageStyle} />
+        <ImageOption
+              includeImages={includeImages}
+              onIncludeImagesChange={setIncludeImages}
+              imageStyle={imageStyle}
+              onImageStyleChange={setImageStyle}
+            />
         <SmartProfileHint />
 
         <Button
