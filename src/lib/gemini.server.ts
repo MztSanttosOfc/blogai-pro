@@ -10,7 +10,7 @@
  * Models can be overridden through the environment when Google retires or
  * reprices a model, without a code change:
  *   GEMINI_TEXT_MODEL   (default: gemini-3.8-flash)
- *   GEMINI_IMAGE_MODEL  (default: gemini-3.1-flash-image)
+ *   GEMINI_IMAGE_MODEL  (default: gemini-nano-banana-2.1)
  *
  * Import only from server-function handlers or other `.server.ts` modules.
  */
@@ -18,8 +18,14 @@
 export const GEMINI_CHAT_COMPLETIONS_URL =
   "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions";
 
-export const GEMINI_IMAGE_GENERATIONS_URL =
-  "https://generativelanguage.googleapis.com/v1beta/openai/images/generations";
+/**
+ * Native Gemini image generation endpoint. The OpenAI-compatible images
+ * endpoint does not support the Nano Banana image models (it returns 404
+ * "not supported for predict"), so images go through generateContent.
+ */
+export function geminiImageGenerateContentUrl(): string {
+  return `https://generativelanguage.googleapis.com/v1beta/models/${geminiImageModel()}:generateContent`;
+}
 
 export function getGeminiApiKey(): string | undefined {
   return process.env.GEMINI_API_KEY;
@@ -30,5 +36,5 @@ export function geminiTextModel(): string {
 }
 
 export function geminiImageModel(): string {
-  return process.env.GEMINI_IMAGE_MODEL?.trim() || "gemini-3.1-flash-image";
+  return process.env.GEMINI_IMAGE_MODEL?.trim() || "gemini-nano-banana-2.1";
 }

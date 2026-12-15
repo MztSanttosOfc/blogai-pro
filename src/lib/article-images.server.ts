@@ -19,7 +19,7 @@
  * it only from inside server-function handlers.
  */
 
-import { GEMINI_IMAGE_GENERATIONS_URL, geminiImageModel } from "./gemini.server";
+import { geminiImageGenerateContentUrl } from "./gemini.server";
 
 const SIGNED_URL_TTL = 60 * 60 * 24 * 365 * 10; // ~10 years
 
@@ -43,18 +43,18 @@ async function generateImageB64(
   size: "1024x1024" | "1536x1024",
 ): Promise<string | null> {
   try {
-    const res = await fetch(GEMINI_IMAGE_GENERATIONS_URL, {
+    const res = await fetch(geminiImageGenerateContentUrl(), {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${apiKey}`,
+        "x-goog-api-key": apiKey,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: geminiImageModel(),
-        prompt,
-        size,
-        n: 1,
-        response_format: "b64_json",
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: {
+          responseModalities: ["IMAGE"],
+          imageConfig: { aspectRatio: size === "1536x1024" ? "3:2" : "1:1" },
+        },
       }),
       signal: AbortSignal.timeout(50000),
     });
@@ -69,7 +69,9 @@ async function generateImageB64(
     }
 
     const json = await res.json();
-    const b64: string | undefined = json?.data?.[0]?.b64_json;
+    const parts: Array<{ inlineData?: { data?: string } }> =
+      json?.candidates?.[0]?.content?.parts ?? [];
+    const b64 = parts.find((part) => part.inlineData?.data)?.inlineData?.data;
     if (!b64) {
       console.error("[article-image:no-data]", { keys: Object.keys(json ?? {}) });
       return null;
