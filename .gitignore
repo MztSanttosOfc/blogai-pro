@@ -21,7 +21,9 @@ dist-ssr
 .env.*
 !.env.example
 
-# Wrangler / Cloudflare
+# Cloudflare
+.cloudflare/output/
+.cloudflare/state/
 .wrangler/
 .dev.vars
 
