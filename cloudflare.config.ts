@@ -8,5 +8,21 @@ export default defineConfig({
     observability: {
       enabled: true,
     },
+    previewUrls: false,
+    env: {
+      // Public runtime variables, declared here so deploys from the
+      // repository never wipe the values configured in the dashboard.
+      GEMINI_TEXT_MODEL: { type: "text", value: "gemini-3.6-flash" },
+      SUPABASE_URL: {
+        type: "text",
+        value: "https://ewypxhxjapiwbtwbeeym.supabase.co",
+      },
+      SUPABASE_PUBLISHABLE_KEY: {
+        type: "text",
+        value: "sb_publishable_QwKAf2TmyynUsolmwVMkWQ_8Z34EisB",
+      },
+      // Secret values live only in the Cloudflare dashboard.
+      GEMINI_API_KEY: { type: "secret" },
+    },
   },
 });
