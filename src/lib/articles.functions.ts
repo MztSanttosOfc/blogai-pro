@@ -1,6 +1,11 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import {
+  GEMINI_CHAT_COMPLETIONS_URL,
+  geminiTextModel,
+  getGeminiApiKey,
+} from "./gemini.server";
 
 /**
  * Optional string field that auto-truncates to `max` instead of throwing a
@@ -284,7 +289,7 @@ export const analyzeTopic = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => AnalyzeInput.parse(input))
   .handler(async ({ data }): Promise<TopicAnalysis> => {
-    const apiKey = process.env.LOVABLE_API_KEY;
+    const apiKey = getGeminiApiKey();
     if (!apiKey) throw new Error("Serviço de IA indisponível no momento.");
 
     const systemPrompt =
@@ -318,19 +323,19 @@ export const analyzeTopic = createServerFn({ method: "POST" })
 
     let response: Response;
     try {
-      response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+      response = await fetch(GEMINI_CHAT_COMPLETIONS_URL, {
         method: "POST",
         headers: {
           Authorization: `Bearer ${apiKey}`,
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          model: "google/gemini-2.5-flash",
+          model: geminiTextModel(),
           messages: [
             { role: "system", content: systemPrompt },
             { role: "user", content: userPrompt },
           ],
-          max_tokens: 2000,
+          max_tokens: 4000,
           temperature: 0.6,
           response_format: { type: "json_object" },
         }),
@@ -343,10 +348,10 @@ export const analyzeTopic = createServerFn({ method: "POST" })
     if (response.status === 429)
       throw new Error("Limite de requisições atingido. Tente novamente em instantes.");
     if (response.status === 402)
-      throw new Error("Créditos de IA do workspace esgotados. Adicione créditos para continuar.");
+      throw new Error("Limite ou créditos da API do Gemini esgotados. Verifique a conta do Google AI Studio.");
     if (!response.ok) {
       const errText = await response.text().catch(() => "");
-      console.error("[topic-ai:gateway-error]", { status: response.status, errText });
+      console.error("[topic-ai:gemini-error]", { status: response.status, errText });
       throw new Error("Falha ao analisar o tema. Tente novamente.");
     }
 
@@ -419,7 +424,7 @@ export const generateArticle = createServerFn({ method: "POST" })
       throw new Error("Você não tem créditos suficientes. Faça upgrade do seu plano.");
     }
 
-    const apiKey = process.env.LOVABLE_API_KEY;
+    const apiKey = getGeminiApiKey();
     if (!apiKey) throw new Error("Serviço de IA indisponível no momento.");
 
     // v1.1 — Perfil Inteligente (fonte única) + links internos do próprio usuário.
@@ -490,14 +495,14 @@ export const generateArticle = createServerFn({ method: "POST" })
 
     let response: Response;
     try {
-      response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+      response = await fetch(GEMINI_CHAT_COMPLETIONS_URL, {
         method: "POST",
         headers: {
           Authorization: `Bearer ${apiKey}`,
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          model: "google/gemini-2.5-flash",
+          model: geminiTextModel(),
           messages: [
             { role: "system", content: systemPrompt },
             { role: "user", content: userPrompt },
@@ -515,11 +520,11 @@ export const generateArticle = createServerFn({ method: "POST" })
       throw new Error("Limite de requisições atingido. Tente novamente em alguns instantes.");
     }
     if (response.status === 402) {
-      throw new Error("Créditos de IA do workspace esgotados. Adicione créditos para continuar.");
+      throw new Error("Limite ou créditos da API do Gemini esgotados. Verifique a conta do Google AI Studio.");
     }
     if (!response.ok) {
       const errText = await response.text().catch(() => "");
-      console.error("[article-ai:gateway-error]", { status: response.status, errText });
+      console.error("[article-ai:gemini-error]", { status: response.status, errText });
       throw new Error("Falha ao gerar o artigo. Tente novamente.");
     }
 

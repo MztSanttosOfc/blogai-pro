@@ -6,13 +6,14 @@
  *    sitemap.xml (Blogger / WordPress compatible).
  *  - Fetch and extract clean reading text from an article page.
  *  - Estimate reading time, difficulty and category.
- *  - Generate an adaptive multiple-choice quiz with the Lovable AI gateway.
+ *  - Generate an adaptive multiple-choice quiz with the Gemini API.
  *
  * Import only from inside server-function handlers.
  */
 
 import { assertPublicHttpUrl } from "./ssrf-guard";
 import { makeSummary } from "./sanitize-text";
+import { GEMINI_CHAT_COMPLETIONS_URL, geminiTextModel } from "./gemini.server";
 
 const USER_AGENT =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
@@ -424,7 +425,7 @@ export function sanitizeArticleHtml(input: string, baseUrl: string): string {
 
 /**
  * Generate a short, attractive marketing-style description (~120–180 chars) for
- * a mission card using Lovable AI. Falls back to a plain-text summary on any
+ * a mission card using the Gemini API. Falls back to a plain-text summary on any
  * failure so cards always have a clean description.
  */
 export async function generateSummary(
@@ -434,11 +435,11 @@ export async function generateSummary(
 ): Promise<string> {
   const plain = content.replace(/\s+/g, " ").trim().slice(0, 4000);
   try {
-    const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+    const response = await fetch(GEMINI_CHAT_COMPLETIONS_URL, {
       method: "POST",
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        model: "google/gemini-2.5-flash",
+        model: geminiTextModel(),
         messages: [
           {
             role: "system",
@@ -449,7 +450,7 @@ export async function generateSummary(
           },
           { role: "user", content: `Título: ${title}\n\nConteúdo:\n${plain}` },
         ],
-        max_tokens: 120,
+        max_tokens: 600,
         temperature: 0.6,
       }),
       signal: AbortSignal.timeout(20000),
@@ -508,7 +509,7 @@ export function creditsForMission(
   return Math.max(1, settings.credits_per_article || 1);
 }
 
-/** Generate an adaptive multiple-choice quiz from article content via Lovable AI. */
+/** Generate an adaptive multiple-choice quiz from article content via Gemini API. */
 export async function generateQuiz(
   apiKey: string,
   title: string,
@@ -534,16 +535,16 @@ export async function generateQuiz(
 
   let response: Response;
   try {
-    response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+    response = await fetch(GEMINI_CHAT_COMPLETIONS_URL, {
       method: "POST",
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        model: "google/gemini-2.5-flash",
+        model: geminiTextModel(),
         messages: [
           { role: "system", content: systemPrompt },
           { role: "user", content: userPrompt },
         ],
-        max_tokens: 2000,
+        max_tokens: 4000,
         temperature: 0.5,
         response_format: { type: "json_object" },
       }),
@@ -555,7 +556,7 @@ export async function generateQuiz(
 
   if (response.status === 429)
     throw new Error("Limite de requisições atingido. Tente novamente em instantes.");
-  if (response.status === 402) throw new Error("Créditos de IA do workspace esgotados.");
+  if (response.status === 402) throw new Error("Limite ou créditos da API do Gemini esgotados.");
   if (!response.ok) throw new Error("Não foi possível gerar o quiz. Tente novamente.");
 
   const completion = await response.json();

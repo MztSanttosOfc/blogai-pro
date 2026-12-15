@@ -1,6 +1,11 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import {
+  GEMINI_CHAT_COMPLETIONS_URL,
+  geminiTextModel,
+  getGeminiApiKey,
+} from "./gemini.server";
 
 export type SitePageType =
   | "sobre"
@@ -132,26 +137,26 @@ function promptForType(
   }
 }
 
-/** Call the Lovable AI gateway and return the generated Markdown content. */
+/** Call the Gemini API and return the generated Markdown content. */
 async function generateContent(
   type: SitePageType,
   s: SiteSettings,
   smartCtx: string,
   customLinks: { label: string; url: string }[],
 ): Promise<string> {
-  const apiKey = process.env.LOVABLE_API_KEY;
+  const apiKey = getGeminiApiKey();
   if (!apiKey) throw new Error("Serviço de IA indisponível no momento.");
 
   let response: Response;
   try {
-    response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+    response = await fetch(GEMINI_CHAT_COMPLETIONS_URL, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "google/gemini-2.5-flash",
+        model: geminiTextModel(),
         messages: [
           {
             role: "system",
@@ -173,11 +178,11 @@ async function generateContent(
     throw new Error("Limite de requisições atingido. Tente novamente em alguns instantes.");
   }
   if (response.status === 402) {
-    throw new Error("Créditos de IA do workspace esgotados. Adicione créditos para continuar.");
+    throw new Error("Limite ou créditos da API do Gemini esgotados. Verifique a conta do Google AI Studio.");
   }
   if (!response.ok) {
     const errText = await response.text().catch(() => "");
-    console.error("[pages-ai:gateway-error]", { status: response.status, errText });
+    console.error("[pages-ai:gemini-error]", { status: response.status, errText });
     throw new Error("Falha ao gerar a página. Tente novamente.");
   }
 

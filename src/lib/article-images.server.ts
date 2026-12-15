@@ -1,5 +1,5 @@
 /**
- * Server-only helpers for generating article images via Lovable AI and
+ * Server-only helpers for generating article images via Gemini API and
  * storing them in the private `article-images` bucket.
  *
  * Images are served through long-lived signed URLs (absolute URLs that work
@@ -9,7 +9,7 @@
  * Performance / SEO strategy (Core Web Vitals + Blogger/Google Images):
  *  - Featured cover rendered at 1536x1024 (3:2) — ideal for OG/Blogger headers.
  *  - In-content images rendered at 1024x1024 (1:1) — light and responsive.
- *  - Generated with `quality: "low"` to keep file weight small (~60-110 KB).
+ *  - Generated at the sizes above to keep file weight small.
  *  - Embedded as real <img> tags carrying width/height (no layout shift / CLS),
  *    loading="lazy" and decoding="async" (no render-blocking) and responsive
  *    inline sizing for desktop AND mobile. These attributes survive the
@@ -18,6 +18,8 @@
  * This module is `.server.ts` so it never ships to the client bundle. Import
  * it only from inside server-function handlers.
  */
+
+import { GEMINI_IMAGE_GENERATIONS_URL, geminiImageModel } from "./gemini.server";
 
 const SIGNED_URL_TTL = 60 * 60 * 24 * 365 * 10; // ~10 years
 
@@ -32,7 +34,7 @@ interface GeneratedImage {
 
 /**
  * Generate a single image from a text prompt and return its base64 PNG.
- * Returns null on any failure (network, moderation, gateway error) so the
+ * Returns null on any failure (network, moderation, API error) so the
  * caller can continue without images instead of failing the whole article.
  */
 async function generateImageB64(
@@ -41,25 +43,25 @@ async function generateImageB64(
   size: "1024x1024" | "1536x1024",
 ): Promise<string | null> {
   try {
-    const res = await fetch("https://ai.gateway.lovable.dev/v1/images/generations", {
+    const res = await fetch(GEMINI_IMAGE_GENERATIONS_URL, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "openai/gpt-image-2",
+        model: geminiImageModel(),
         prompt,
-        quality: "low",
         size,
         n: 1,
+        response_format: "b64_json",
       }),
       signal: AbortSignal.timeout(50000),
     });
 
     if (!res.ok) {
       const errText = await res.text().catch(() => "");
-      console.error("[article-image:gateway-error]", {
+      console.error("[article-image:gemini-error]", {
         status: res.status,
         errText: errText.slice(0, 400),
       });

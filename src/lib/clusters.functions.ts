@@ -2,6 +2,11 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { saveClusterFor, listClustersFor, deleteClusterFor } from "./clusters.server";
+import {
+  GEMINI_CHAT_COMPLETIONS_URL,
+  geminiTextModel,
+  getGeminiApiKey,
+} from "./gemini.server";
 
 export interface ClusterSatellite {
   title: string;
@@ -64,7 +69,7 @@ export const generateCluster = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => GenerateInput.parse(input))
   .handler(async ({ data }): Promise<GeneratedCluster> => {
-    const apiKey = process.env.LOVABLE_API_KEY;
+    const apiKey = getGeminiApiKey();
     if (!apiKey) throw new Error("Serviço de IA indisponível no momento.");
 
     const systemPrompt =
@@ -87,19 +92,19 @@ export const generateCluster = createServerFn({ method: "POST" })
 
     let response: Response;
     try {
-      response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+      response = await fetch(GEMINI_CHAT_COMPLETIONS_URL, {
         method: "POST",
         headers: {
           Authorization: `Bearer ${apiKey}`,
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          model: "google/gemini-2.5-flash",
+          model: geminiTextModel(),
           messages: [
             { role: "system", content: systemPrompt },
             { role: "user", content: userPrompt },
           ],
-          max_tokens: 3000,
+          max_tokens: 5000,
           temperature: 0.7,
           response_format: { type: "json_object" },
         }),
@@ -111,10 +116,10 @@ export const generateCluster = createServerFn({ method: "POST" })
 
     if (response.status === 429)
       throw new Error("Limite de requisições atingido. Tente novamente em instantes.");
-    if (response.status === 402) throw new Error("Créditos de IA do workspace esgotados.");
+    if (response.status === 402) throw new Error("Limite ou créditos da API do Gemini esgotados.");
     if (!response.ok) {
       const errText = await response.text().catch(() => "");
-      console.error("[cluster-ai:gateway-error]", { status: response.status, errText });
+      console.error("[cluster-ai:gemini-error]", { status: response.status, errText });
       throw new Error("Não foi possível gerar o cluster. Tente novamente.");
     }
 
