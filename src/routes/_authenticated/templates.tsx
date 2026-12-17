@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Eye, ShoppingCart, Download, LayoutTemplate, X } from "lucide-react";
+import { Eye, ShoppingCart, Download, LayoutTemplate, X, Monitor, Smartphone } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/_authenticated/templates")({
   component: TemplatesPage,
 });
 
-const TUTORIAL_URL = "https://blog.monzart.com.br/search/label/Tutoriais";
+const TUTORIAL_URL = "https://blog.monzart.com.br/search/label/Templates";
 
 type BlogTemplate = {
   id: string;
@@ -98,8 +98,70 @@ function TemplatePreview() {
   );
 }
 
+
+type PreviewMode = "desktop" | "mobile";
+
+function PostCard({ title, tag, small = false }: { title: string; tag: string; small?: boolean }) {
+  return (
+    <div className="overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-black/5">
+      <div className={`flex items-center justify-center px-3 text-center font-extrabold text-amber-300 ${small ? "h-20 text-[11px]" : "h-24 text-xs"}`} style={{ background: "linear-gradient(135deg,#1a0533,#673ab7 60%,#00cfff)" }}>{title.toUpperCase()}</div>
+      <div className="space-y-1 p-3 text-center">
+        <div className="text-[9px] font-bold tracking-[0.25em] text-[#673ab7]">{tag}</div>
+        <div className="text-sm font-extrabold leading-tight text-neutral-900">{title}</div>
+        <p className="text-[11px] leading-snug text-neutral-500">Resumo curto e elegante do post, feito para atrair o clique.</p>
+        <span className="mt-1 inline-block rounded-full bg-neutral-900 px-3 py-1 text-[9px] font-bold text-white">CONTINUE LENDO</span>
+      </div>
+    </div>
+  );
+}
+
+function TemplateMockup({ mode }: { mode: PreviewMode }) {
+  const mobile = mode === "mobile";
+  return (
+    <div className={`mx-auto overflow-hidden bg-[#f6f3fb] shadow-xl ring-1 ring-black/10 ${mobile ? "w-[280px] rounded-[2rem] border-4 border-neutral-900" : "w-full rounded-xl border"}`} aria-hidden="true">
+      <div className="px-4 pb-3 pt-5 text-center" style={{ background: "linear-gradient(135deg,#4a148c,#673ab7 55%,#0000ff)" }}>
+        <div className="mx-auto mb-2 flex h-14 w-14 items-center justify-center rounded-full border-4 border-white bg-gradient-to-br from-amber-300 to-orange-400 text-lg font-extrabold text-white shadow">JM</div>
+        <div className="text-lg font-extrabold tracking-wide text-white">Seu Blog</div>
+        <div className="text-[11px] text-white/80">Tutoriais, dicas e monetização</div>
+        <div className={`mx-auto mt-3 flex justify-center gap-3 rounded-full bg-white px-3 py-1.5 font-bold text-neutral-800 shadow ${mobile ? "text-[8px]" : "max-w-md text-[10px]"}`}>
+          <span>HOME</span><span>CONTEÚDOS</span><span>SOBRE</span><span>CONTATO</span>
+        </div>
+      </div>
+      {mobile ? (
+        <div className="space-y-3 p-3">
+          <PostCard title="Como criar um blog no Blogger" tag="TUTORIAIS" small />
+          <PostCard title="SEO que funciona de verdade" tag="DICAS" small />
+          <div className="rounded-2xl bg-white p-3 text-center shadow-md ring-1 ring-black/5">
+            <div className="text-[10px] font-extrabold tracking-widest text-[#673ab7]">SOBRE</div>
+            <p className="mt-1 text-[11px] text-neutral-500">Sidebar organizada com autor, populares e categorias.</p>
+          </div>
+        </div>
+      ) : (
+        <div className="grid grid-cols-[1fr_190px] gap-4 p-4">
+          <div className="grid grid-cols-2 gap-4">
+            <PostCard title="Como criar um blog no Blogger" tag="TUTORIAIS" />
+            <PostCard title="SEO que funciona de verdade" tag="DICAS" />
+          </div>
+          <aside className="space-y-3">
+            <div className="rounded-2xl bg-white p-3 text-center shadow-md ring-1 ring-black/5">
+              <div className="mx-auto mb-1 flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-amber-300 to-orange-400 text-xs font-extrabold text-white">JM</div>
+              <div className="text-xs font-extrabold text-neutral-900">Autor</div>
+              <p className="text-[10px] text-neutral-500">Criador de conteúdo e tutoriais.</p>
+            </div>
+            <div className="rounded-2xl bg-white p-3 shadow-md ring-1 ring-black/5">
+              <div className="text-[10px] font-extrabold tracking-widest text-[#673ab7]">POPULARES</div>
+              <ul className="mt-1 space-y-1 text-[11px] text-neutral-600"><li>• Monetização com AdSense</li><li>• Domínio próprio</li><li>• Imagens leves</li></ul>
+            </div>
+          </aside>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function TemplatesPage() {
   const [preview, setPreview] = useState<BlogTemplate | null>(null);
+  const [mode, setMode] = useState<PreviewMode>("desktop");
 
   return (
     <div className="mx-auto w-full max-w-5xl space-y-6 p-4 sm:p-6">
@@ -117,7 +179,7 @@ function TemplatesPage() {
       <div className="grid gap-5 sm:grid-cols-2">
         {TEMPLATES.map((tpl) => (
           <Card key={tpl.id} className="space-y-4 overflow-hidden p-4">
-            <TemplatePreview />
+            <TemplateMockup mode="desktop" />
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-lg font-bold">{tpl.name}</h2>
@@ -155,7 +217,11 @@ function TemplatesPage() {
               instalar e editar passo a passo no blog MonZart.
             </DialogDescription>
           </DialogHeader>
-          <TemplatePreview />
+          <div className="flex justify-center gap-2">
+            <Button variant={mode === "desktop" ? "hero" : "outline"} size="sm" onClick={() => setMode("desktop")}><Monitor className="mr-2 h-4 w-4" />Desktop</Button>
+            <Button variant={mode === "mobile" ? "hero" : "outline"} size="sm" onClick={() => setMode("mobile")}><Smartphone className="mr-2 h-4 w-4" />Celular</Button>
+          </div>
+          <TemplateMockup mode={mode} />
           <div className="flex flex-wrap justify-end gap-2 pt-2">
             <Button variant="ghost" onClick={() => setPreview(null)}>
               <X className="mr-2 h-4 w-4" />
