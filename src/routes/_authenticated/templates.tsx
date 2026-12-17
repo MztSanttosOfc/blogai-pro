@@ -1,6 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Eye, ShoppingCart, Download, LayoutTemplate, X, Monitor, Smartphone } from "lucide-react";
+import {
+  Eye,
+  ShoppingCart,
+  Download,
+  LayoutTemplate,
+  X,
+  Monitor,
+  Smartphone,
+  Search,
+  CalendarDays,
+  ArrowRight,
+  Check,
+  Star,
+} from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -28,6 +41,20 @@ export const Route = createFileRoute("/_authenticated/templates")({
 
 const TUTORIAL_URL = "https://blog.monzart.com.br/search/label/Templates";
 
+/* Fotos reais (Unsplash) para a prévia parecer um blog vivo, como numa loja */
+const img = (id: string, w = 900) =>
+  `https://images.unsplash.com/${id}?w=${w}&q=80&auto=format&fit=crop`;
+
+const PHOTOS = {
+  featured: img("photo-1499750310107-5fef28a66643", 1200), // laptop + café, escrevendo blog
+  seo: img("photo-1460925895917-afdab827c52f"), // analytics no laptop
+  code: img("photo-1498050108023-c5249f4df085"), // código no MacBook
+  marketing: img("photo-1432888622747-4eb9a8efeb07"), // marketing digital
+  team: img("photo-1519389950473-47ba0277781c"), // equipe com laptops
+  writing: img("photo-1486312338219-ce68d2c6f44d"), // pessoa no laptop
+  author: img("photo-1507003211169-0a1dd7228f2d", 300), // retrato do autor
+};
+
 type BlogTemplate = {
   id: string;
   name: string;
@@ -41,12 +68,12 @@ const TEMPLATES: BlogTemplate[] = [
     id: "monzart-v1",
     name: "Template MonZart v1",
     description:
-      "Template Blogger profissional estilo magazine: topo com logo, menu e busca, post em destaque, grid de posts, sidebar e rodapé rico, na identidade roxo/azul MonZart. Responsivo e fácil de editar pelo Layout.",
+      "Template Blogger profissional estilo magazine: topo branco com logo, menu e busca, post em destaque com foto grande, grid de posts, sidebar completa e rodapé rico, na identidade roxo/azul MonZart. Responsivo e fácil de editar pelo Layout.",
     badge: "Grátis",
     features: [
-      "Topo com logo, menu e busca",
-      "Post em destaque + grid de posts",
-      "Sidebar com gadgets prontos",
+      "Topo branco com logo, menu e busca",
+      "Destaque grande + grid de posts com foto",
+      "Sidebar com autor, populares e categorias",
       "Rodapé rico em 4 colunas",
       "Responsivo para celular",
       "Cores editáveis no personalizador",
@@ -54,104 +81,273 @@ const TEMPLATES: BlogTemplate[] = [
   },
 ];
 
-function TemplatePreview() {
+type PreviewMode = "desktop" | "mobile";
+
+function Tag({ children }: { children: string }) {
   return (
-    <div
-      className="overflow-hidden rounded-xl border"
-      style={{ background: "linear-gradient(135deg,#4a148c,#673ab7 55%,#0000ff)" }}
-      aria-hidden="true"
-    >
-      <div className="px-4 pb-2 pt-5 text-center">
-        <div className="mx-auto mb-2 flex h-14 w-14 items-center justify-center rounded-full border-4 border-white bg-gradient-to-br from-amber-300 to-orange-400 text-lg font-extrabold text-white shadow">JM</div><div className="text-lg font-extrabold tracking-wide text-amber-300">Seu Blog</div>
-        <div className="mt-1 text-[11px] text-white/80">Tutoriais, dicas e monetização</div>
-      </div>
-      <div className="mx-3 flex justify-center gap-4 rounded-full bg-white px-3 py-1.5 text-[10px] font-bold text-neutral-800">
-        <span>HOME</span>
-        <span>CONTEÚDOS</span>
-        <span>SOBRE</span>
-        <span>CONTATO</span>
-      </div>
-      <div className="grid grid-cols-[1fr_84px] gap-3 p-3">
-        {[0, 1].map((i) => (
-          <div key={i} className="overflow-hidden rounded-2xl border-2 border-neutral-900 bg-white">
-            <div
-              className="flex h-16 items-center justify-center px-2 text-center text-[11px] font-extrabold text-amber-300"
-              style={{ background: "linear-gradient(135deg,#1a0533,#673ab7 60%,#00cfff)" }}
-            >
-              {i === 0 ? "COMO CRIAR UM BLOG" : "DICAS DE SEO"}
-            </div>
-            <div className="p-2.5 text-center">
-              <div className="text-[9px] font-bold tracking-[0.2em] text-[#673ab7]">
-                {i === 0 ? "TUTORIAIS" : "DICAS"}
-              </div>
-              <div className="mt-1 text-xs font-extrabold leading-tight text-neutral-900">
-                {i === 0 ? "Como criar um blog no Blogger" : "SEO que funciona de verdade"}
-              </div>
-              <span className="mt-2 inline-block rounded bg-neutral-900 px-2.5 py-1 text-[9px] font-bold text-white">
-                ➤ CONTINUE LENDO
-              </span>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
+    <span className="inline-block rounded-full bg-[#673ab7] px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.14em] text-white shadow">
+      {children}
+    </span>
   );
 }
 
-
-type PreviewMode = "desktop" | "mobile";
-
-function PostCard({ title, tag, small = false }: { title: string; tag: string; small?: boolean }) {
+function PostCard({
+  photo,
+  title,
+  tag,
+  excerpt,
+}: {
+  photo: string;
+  title: string;
+  tag: string;
+  excerpt: string;
+}) {
   return (
-    <div className="overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-black/5">
-      <div className={`flex items-center justify-center px-3 text-center font-extrabold text-amber-300 ${small ? "h-20 text-[11px]" : "h-24 text-xs"}`} style={{ background: "linear-gradient(135deg,#1a0533,#673ab7 60%,#00cfff)" }}>{title.toUpperCase()}</div>
-      <div className="space-y-1 p-3 text-center">
-        <div className="text-[9px] font-bold tracking-[0.25em] text-[#673ab7]">{tag}</div>
-        <div className="text-sm font-extrabold leading-tight text-neutral-900">{title}</div>
-        <p className="text-[11px] leading-snug text-neutral-500">Resumo curto e elegante do post, feito para atrair o clique.</p>
-        <span className="mt-1 inline-block rounded-full bg-neutral-900 px-3 py-1 text-[9px] font-bold text-white">CONTINUE LENDO</span>
+    <article className="overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-black/5">
+      <div className="relative">
+        <img src={photo} alt="" loading="lazy" className="h-28 w-full object-cover" />
+        <span className="absolute left-3 top-3">
+          <Tag>{tag}</Tag>
+        </span>
       </div>
-    </div>
+      <div className="space-y-1.5 p-3.5">
+        <h4 className="text-[13px] font-extrabold leading-snug text-neutral-900">{title}</h4>
+        <p className="line-clamp-2 text-[11px] leading-snug text-neutral-500">{excerpt}</p>
+        <div className="flex items-center justify-between pt-1">
+          <span className="flex items-center gap-1 text-[10px] text-neutral-400">
+            <CalendarDays className="h-3 w-3" /> 17 dez 2026
+          </span>
+          <span className="flex items-center gap-0.5 text-[10px] font-bold uppercase tracking-wide text-[#673ab7]">
+            Ler mais <ArrowRight className="h-3 w-3" />
+          </span>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function FeaturedPost({ tall = false }: { tall?: boolean }) {
+  return (
+    <article className="relative overflow-hidden rounded-2xl shadow-md ring-1 ring-black/10">
+      <img
+        src={PHOTOS.featured}
+        alt=""
+        loading="lazy"
+        className={`w-full object-cover ${tall ? "h-56" : "h-44"}`}
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#1d1430]/95 via-[#1d1430]/35 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 space-y-1.5 p-4">
+        <Tag>Destaque</Tag>
+        <h3 className="text-lg font-extrabold leading-tight text-white">
+          Como criar um blog profissional no Blogger
+        </h3>
+        <p className="line-clamp-2 text-[11px] leading-snug text-white/85">
+          O passo a passo completo para sair do zero, deixar o blog bonito e pronto para
+          monetizar.
+        </p>
+        <div className="flex items-center gap-2 pt-0.5 text-[10px] text-white/75">
+          <img src={PHOTOS.author} alt="" className="h-5 w-5 rounded-full object-cover ring-2 ring-white/70" />
+          <span className="font-semibold text-white">Júnnior MonZart</span>
+          <span>·</span>
+          <span>17 dez 2026</span>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function Sidebar() {
+  const popular = [
+    { photo: PHOTOS.marketing, title: "Monetização com AdSense sem reprovação" },
+    { photo: PHOTOS.writing, title: "Domínio próprio no Blogger, passo a passo" },
+    { photo: PHOTOS.team, title: "Imagens leves sem perder qualidade" },
+  ];
+  return (
+    <aside className="space-y-3">
+      <div className="rounded-2xl bg-white p-4 text-center shadow-md ring-1 ring-black/5">
+        <img
+          src={PHOTOS.author}
+          alt=""
+          loading="lazy"
+          className="mx-auto h-16 w-16 rounded-full object-cover ring-[3px] ring-[#673ab7]"
+        />
+        <div className="mt-2 text-sm font-extrabold text-neutral-900">Júnnior MonZart</div>
+        <p className="mt-1 text-[11px] leading-snug text-neutral-500">
+          Criador de conteúdo, tutoriais de Blogger, SEO e monetização.
+        </p>
+        <span className="mt-2.5 inline-block rounded-full bg-gradient-to-r from-[#0000ff] to-[#00cfff] px-4 py-1.5 text-[10px] font-bold uppercase tracking-wide text-white">
+          Seguir
+        </span>
+      </div>
+      <div className="rounded-2xl bg-white p-4 shadow-md ring-1 ring-black/5">
+        <div className="border-b-2 border-[#efe9fb] pb-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-neutral-900">
+          Populares
+        </div>
+        <ul className="divide-y divide-neutral-100">
+          {popular.map((p) => (
+            <li key={p.title} className="flex items-center gap-2.5 py-2.5">
+              <img src={p.photo} alt="" loading="lazy" className="h-11 w-11 shrink-0 rounded-xl object-cover" />
+              <span className="text-[11px] font-semibold leading-snug text-neutral-700">{p.title}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="rounded-2xl bg-white p-4 shadow-md ring-1 ring-black/5">
+        <div className="border-b-2 border-[#efe9fb] pb-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-neutral-900">
+          Categorias
+        </div>
+        <div className="mt-2.5 flex flex-wrap gap-1.5">
+          {["Tutoriais", "Dicas", "SEO", "AdSense", "Templates"].map((c) => (
+            <span key={c} className="rounded-full bg-[#efe9fb] px-2.5 py-1 text-[10px] font-semibold text-[#673ab7]">
+              {c}
+            </span>
+          ))}
+        </div>
+      </div>
+      <div className="rounded-2xl bg-gradient-to-br from-[#4a148c] via-[#673ab7] to-[#0000ff] p-4 text-center shadow-md">
+        <div className="text-sm font-extrabold text-white">Receba os tutoriais novos</div>
+        <p className="mt-1 text-[11px] text-white/85">Blogger, SEO e monetização no seu e-mail.</p>
+        <span className="mt-2.5 inline-block rounded-full bg-white px-4 py-1.5 text-[10px] font-bold uppercase tracking-wide text-[#673ab7]">
+          Quero receber
+        </span>
+      </div>
+    </aside>
   );
 }
 
 function TemplateMockup({ mode }: { mode: PreviewMode }) {
   const mobile = mode === "mobile";
   return (
-    <div className={`mx-auto overflow-hidden bg-[#f6f3fb] text-left shadow-xl ring-1 ring-black/10 ${mobile ? "w-[280px] rounded-[2rem] border-4 border-neutral-900" : "w-full rounded-xl border"}`} aria-hidden="true">
-      <div className="flex justify-between bg-[#1d1430] px-3 py-1.5 text-[9px] text-white/85"><span>Bem-vindo ao blog</span><span>Início · Tutoriais · Dicas</span></div>
-      <div className={`flex items-center gap-3 bg-white px-4 py-3 ${mobile ? "flex-col text-center" : "justify-between"}`}>
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-amber-300 to-orange-400 text-sm font-extrabold text-white ring-2 ring-[#673ab7]">JM</div>
-          <div><div className="text-base font-extrabold leading-none text-neutral-900">Seu Blog</div><div className="mt-1 text-[10px] text-neutral-500">Tutoriais, dicas e monetização</div></div>
+    <div
+      className={`mx-auto overflow-hidden bg-[#f6f6fa] text-left shadow-xl ring-1 ring-black/10 ${
+        mobile ? "w-[300px] rounded-[2rem] border-4 border-neutral-900" : "w-full rounded-xl border"
+      }`}
+      aria-hidden="true"
+    >
+      {/* barra superior */}
+      <div className="flex justify-between bg-[#1d1430] px-4 py-1.5 text-[9px] text-white/85">
+        <span>Bem-vindo ao blog</span>
+        <span>Início · Tutoriais · Dicas · Contato</span>
+      </div>
+      {/* topo branco com logo roxo e busca */}
+      <div className={`flex items-center gap-3 bg-white px-4 py-3.5 ${mobile ? "flex-col text-center" : "justify-between"}`}>
+        <div>
+          <div className="text-[22px] font-extrabold leading-none tracking-tight text-neutral-900">
+            Seu<span className="text-[#673ab7]">Blog</span>
+            <span className="text-[#00cfff]">.</span>
+          </div>
+          <div className="mt-1 text-[10px] text-neutral-500">Tutoriais, dicas e monetização</div>
         </div>
-        <div className={`flex items-center overflow-hidden rounded-full bg-[#f3f0fb] ring-1 ring-black/5 ${mobile ? "w-full" : "w-44"}`}><span className="flex-1 px-3 text-[10px] text-neutral-400">Buscar tutoriais...</span><span className="bg-gradient-to-r from-[#0000ff] to-[#00cfff] px-3 py-1.5 text-[9px] font-bold uppercase text-white">Buscar</span></div>
+        <div className={`flex items-center overflow-hidden rounded-full bg-[#f3f0fb] ring-1 ring-black/5 ${mobile ? "w-full" : "w-52"}`}>
+          <span className="flex-1 px-3.5 text-[10px] text-neutral-400">Buscar tutoriais...</span>
+          <span className="flex items-center gap-1 bg-gradient-to-r from-[#0000ff] to-[#00cfff] px-3.5 py-2 text-[9px] font-bold uppercase text-white">
+            <Search className="h-3 w-3" /> Buscar
+          </span>
+        </div>
       </div>
-      <div className="flex gap-4 overflow-hidden px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-white" style={{ background: "linear-gradient(90deg,#4a148c,#673ab7 55%,#0000ff)" }}>
-        <span>Home</span><span>Tutoriais</span><span>Dicas</span>{!mobile && <><span>Sobre</span><span>Contato</span></>}
-      </div>
+      {/* menu */}
+      <nav
+        className="flex gap-5 overflow-hidden px-4 py-2.5 text-[10px] font-bold uppercase tracking-wider text-white"
+        style={{ background: "linear-gradient(90deg,#4a148c,#673ab7 55%,#0000ff)" }}
+      >
+        <span>Home</span>
+        <span>Tutoriais</span>
+        <span>Dicas</span>
+        {!mobile && (
+          <>
+            <span>Templates</span>
+            <span>Sobre</span>
+            <span>Contato</span>
+          </>
+        )}
+      </nav>
+
       {mobile ? (
-        <div className="space-y-3 p-3">
-          <div className="border-b-[3px] border-[#673ab7] pb-1.5 text-sm font-extrabold text-neutral-900">Últimas <span className="text-[#673ab7]">postagens</span></div>
-          <PostCard title="Como criar um blog no Blogger" tag="TUTORIAIS" small />
-          <PostCard title="SEO que funciona de verdade" tag="DICAS" small />
-          <div className="rounded-2xl bg-white p-3 text-center shadow-md ring-1 ring-black/5"><div className="text-[10px] font-extrabold tracking-widest text-[#673ab7]">SOBRE</div><p className="mt-1 text-[11px] text-neutral-500">Sidebar com autor, populares e categorias.</p></div>
+        <div className="space-y-3.5 p-3.5">
+          <div className="border-b-[3px] border-[#673ab7] pb-1.5 text-sm font-extrabold text-neutral-900">
+            Últimas <span className="text-[#673ab7]">postagens</span>
+          </div>
+          <FeaturedPost />
+          <PostCard
+            photo={PHOTOS.seo}
+            tag="Dicas"
+            title="SEO que funciona de verdade"
+            excerpt="Descrição de pesquisa, links internos e o que realmente atrai clique no Google."
+          />
+          <PostCard
+            photo={PHOTOS.marketing}
+            tag="Tutoriais"
+            title="Monetização com AdSense"
+            excerpt="Como preparar o blog para ser aprovado sem cair em conteúdo de baixo valor."
+          />
+          <Sidebar />
         </div>
       ) : (
-        <div className="grid grid-cols-[1fr_170px] gap-4 p-4">
+        <div className="grid grid-cols-[1fr_210px] gap-4 p-4">
           <div className="space-y-4">
-            <div className="border-b-[3px] border-[#673ab7] pb-1.5 text-base font-extrabold text-neutral-900">Últimas <span className="text-[#673ab7]">postagens</span></div>
-            <PostCard title="Como criar um blog no Blogger" tag="DESTAQUE" />
-            <div className="grid grid-cols-2 gap-4"><PostCard title="SEO que funciona" tag="DICAS" small /><PostCard title="Monetização AdSense" tag="TUTORIAIS" small /></div>
+            <div className="flex items-end justify-between border-b-[3px] border-[#673ab7] pb-1.5">
+              <span className="text-base font-extrabold text-neutral-900">
+                Últimas <span className="text-[#673ab7]">postagens</span>
+              </span>
+              <span className="text-[10px] font-bold uppercase tracking-wide text-[#673ab7]">Ver todas</span>
+            </div>
+            <FeaturedPost tall />
+            <div className="grid grid-cols-2 gap-4">
+              <PostCard
+                photo={PHOTOS.seo}
+                tag="Dicas"
+                title="SEO que funciona de verdade"
+                excerpt="Descrição de pesquisa, links internos e o que realmente atrai clique."
+              />
+              <PostCard
+                photo={PHOTOS.code}
+                tag="Tutoriais"
+                title="Editar o template sem quebrar nada"
+                excerpt="Cores, menu e gadgets pelo Layout, sem precisar mexer no código."
+              />
+              <PostCard
+                photo={PHOTOS.marketing}
+                tag="Tutoriais"
+                title="Monetização com AdSense"
+                excerpt="Como preparar o blog para ser aprovado de primeira."
+              />
+              <PostCard
+                photo={PHOTOS.team}
+                tag="Dicas"
+                title="Imagens leves, blog rápido"
+                excerpt="Qualidade alta e carregamento leve ao mesmo tempo. É possível."
+              />
+            </div>
           </div>
-          <aside className="space-y-3">
-            <div className="rounded-2xl bg-white p-3 text-center shadow-md ring-1 ring-black/5"><div className="mx-auto mb-1 flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-amber-300 to-orange-400 text-xs font-extrabold text-white">JM</div><div className="text-xs font-extrabold text-neutral-900">Autor</div><p className="text-[10px] text-neutral-500">Criador de conteúdo e tutoriais.</p></div>
-            <div className="rounded-2xl bg-white p-3 shadow-md ring-1 ring-black/5"><div className="text-[10px] font-extrabold tracking-widest text-[#673ab7]">POPULARES</div><ul className="mt-1 space-y-1 text-[11px] text-neutral-600"><li>• Monetização com AdSense</li><li>• Domínio próprio</li><li>• Imagens leves</li></ul></div>
-            <div className="rounded-2xl bg-white p-3 shadow-md ring-1 ring-black/5"><div className="text-[10px] font-extrabold tracking-widest text-[#673ab7]">CATEGORIAS</div><div className="mt-2 flex flex-wrap gap-1.5">{["Dicas","Tutoriais","SEO"].map(c=><span key={c} className="rounded-full bg-[#efe9fb] px-2 py-0.5 text-[10px] font-semibold text-[#673ab7]">{c}</span>)}</div></div>
-          </aside>
+          <Sidebar />
         </div>
       )}
-      <div className="grid grid-cols-4 gap-3 bg-[#1d1430] px-4 py-3 text-[9px] text-white/75"><span><b className="text-white">Sobre</b><br/>Seu blog</span><span><b className="text-white">Links</b><br/>Início</span><span><b className="text-white">Categorias</b><br/>Tutoriais</span><span><b className="text-white">Em alta</b><br/>AdSense</span></div>
+
+      {/* rodapé rico */}
+      <div className={`grid gap-3 bg-[#1d1430] px-4 py-4 text-[9px] leading-relaxed text-white/70 ${mobile ? "grid-cols-2" : "grid-cols-4"}`}>
+        <span>
+          <b className="text-[11px] text-white">
+            Seu<span className="text-[#b39ddb]">Blog</span>.
+          </b>
+          <br />
+          Tutoriais de Blogger, SEO e monetização toda semana.
+        </span>
+        <span>
+          <b className="text-white">Links</b>
+          <br />
+          Início · Sobre · Contato
+        </span>
+        <span>
+          <b className="text-white">Categorias</b>
+          <br />
+          Tutoriais · Dicas · Templates
+        </span>
+        <span>
+          <b className="text-white">Em alta</b>
+          <br />
+          AdSense · SEO · Domínio próprio
+        </span>
+      </div>
     </div>
   );
 }
@@ -161,7 +357,7 @@ function TemplatesPage() {
   const [mode, setMode] = useState<PreviewMode>("desktop");
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-6 p-4 sm:p-6">
+    <div className="mx-auto w-full max-w-6xl space-y-6 p-4 sm:p-6">
       <header className="space-y-2">
         <h1 className="flex items-center gap-2 text-2xl font-bold">
           <LayoutTemplate className="h-6 w-6 text-primary" />
@@ -173,46 +369,69 @@ function TemplatesPage() {
         </p>
       </header>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-5">
         {TEMPLATES.map((tpl) => (
-          <Card key={tpl.id} className="space-y-4 overflow-hidden p-4">
-            <TemplateMockup mode="desktop" />
-            <div className="space-y-2">
-              <div className="flex items-center justify-between gap-2">
-                <h2 className="text-lg font-bold">{tpl.name}</h2>
-                <Badge className="bg-emerald-600 text-white hover:bg-emerald-600">{tpl.badge}</Badge>
+          <Card key={tpl.id} className="overflow-hidden">
+            <div className="grid md:grid-cols-[1.45fr_1fr]">
+              {/* vitrine: prévia com fotos reais */}
+              <div className="bg-[#efe9fb]/60 p-4 sm:p-5">
+                <TemplateMockup mode="desktop" />
               </div>
-              <p className="text-sm text-muted-foreground">{tpl.description}</p>
-              <ul className="list-inside list-disc space-y-1 text-sm text-muted-foreground">
-                {tpl.features.map((f) => (
-                  <li key={f}>{f}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="grid gap-2.5">
-              <Button className="h-12 w-full bg-sky-500 text-base font-semibold text-white shadow hover:bg-sky-600" onClick={() => setPreview(tpl)}>
-                <Eye className="mr-2 h-5 w-5" />
-                Visualização ao vivo
-              </Button>
-              <Button asChild className="h-12 w-full bg-red-500 text-base font-semibold text-white shadow hover:bg-red-600">
-                <Link to="/pricing">
-                  <ShoppingCart className="mr-2 h-5 w-5" />
-                  Comprar
-                </Link>
-              </Button>
-              <Button asChild className="h-12 w-full bg-emerald-500 text-base font-semibold text-white shadow hover:bg-emerald-600">
-                <a href={TUTORIAL_URL} target="_blank" rel="noopener noreferrer">
-                  <Download className="mr-2 h-5 w-5" />
-                  Baixar
-                </a>
-              </Button>
+              {/* detalhes + botões de loja */}
+              <div className="flex flex-col gap-4 p-5">
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <h2 className="text-xl font-bold">{tpl.name}</h2>
+                    <Badge className="bg-emerald-600 text-white hover:bg-emerald-600">{tpl.badge}</Badge>
+                  </div>
+                  <div className="flex items-center gap-1 text-amber-400" aria-label="Avaliação 5 de 5">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star key={i} className="h-4 w-4 fill-current" />
+                    ))}
+                    <span className="ml-1 text-xs font-medium text-muted-foreground">Template profissional</span>
+                  </div>
+                  <p className="text-sm text-muted-foreground">{tpl.description}</p>
+                  <ul className="space-y-1.5 text-sm text-muted-foreground">
+                    {tpl.features.map((f) => (
+                      <li key={f} className="flex items-start gap-2">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="mt-auto grid gap-2.5">
+                  <Button
+                    className="h-12 w-full bg-sky-500 text-base font-semibold text-white shadow hover:bg-sky-600"
+                    onClick={() => {
+                      setMode("desktop");
+                      setPreview(tpl);
+                    }}
+                  >
+                    <Eye className="mr-2 h-5 w-5" />
+                    Visualização ao vivo
+                  </Button>
+                  <Button asChild className="h-12 w-full bg-red-500 text-base font-semibold text-white shadow hover:bg-red-600">
+                    <Link to="/pricing">
+                      <ShoppingCart className="mr-2 h-5 w-5" />
+                      Comprar
+                    </Link>
+                  </Button>
+                  <Button asChild className="h-12 w-full bg-emerald-500 text-base font-semibold text-white shadow hover:bg-emerald-600">
+                    <a href={TUTORIAL_URL} target="_blank" rel="noopener noreferrer">
+                      <Download className="mr-2 h-5 w-5" />
+                      Baixar
+                    </a>
+                  </Button>
+                </div>
+              </div>
             </div>
           </Card>
         ))}
       </div>
 
       <Dialog open={!!preview} onOpenChange={(open) => !open && setPreview(null)}>
-        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
+        <DialogContent className="max-h-[92vh] overflow-y-auto sm:max-w-4xl">
           <DialogHeader>
             <DialogTitle>{preview?.name} — prévia ao vivo</DialogTitle>
             <DialogDescription>
@@ -221,8 +440,14 @@ function TemplatesPage() {
             </DialogDescription>
           </DialogHeader>
           <div className="flex justify-center gap-2">
-            <Button variant={mode === "desktop" ? "hero" : "outline"} size="sm" onClick={() => setMode("desktop")}><Monitor className="mr-2 h-4 w-4" />Desktop</Button>
-            <Button variant={mode === "mobile" ? "hero" : "outline"} size="sm" onClick={() => setMode("mobile")}><Smartphone className="mr-2 h-4 w-4" />Celular</Button>
+            <Button variant={mode === "desktop" ? "hero" : "outline"} size="sm" onClick={() => setMode("desktop")}>
+              <Monitor className="mr-2 h-4 w-4" />
+              Desktop
+            </Button>
+            <Button variant={mode === "mobile" ? "hero" : "outline"} size="sm" onClick={() => setMode("mobile")}>
+              <Smartphone className="mr-2 h-4 w-4" />
+              Celular
+            </Button>
           </div>
           <TemplateMockup mode={mode} />
           <div className="flex flex-wrap justify-end gap-2 pt-2">
