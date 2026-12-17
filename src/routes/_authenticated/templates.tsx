@@ -13,6 +13,10 @@ import {
   ArrowRight,
   Check,
   Star,
+  ZoomIn,
+  ZoomOut,
+  Maximize2,
+  ChevronRight,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -246,21 +250,17 @@ function TemplateMockup({ mode }: { mode: PreviewMode }) {
         </div>
       </div>
       {/* menu */}
-      <nav
-        className="flex gap-5 overflow-x-auto whitespace-nowrap px-4 py-2.5 text-[10px] font-bold uppercase tracking-wider text-white"
-        style={{ background: "linear-gradient(90deg,#4a148c,#673ab7 55%,#0000ff)" }}
-      >
-        <span>Home</span>
-        <span>Tutoriais</span>
-        <span>Dicas</span>
-        {!mobile && (
-          <>
-            <span>Templates</span>
-            <span>Sobre</span>
-            <span>Contato</span>
-          </>
+      <div className="relative" style={{ background: "linear-gradient(90deg,#4a148c,#673ab7 55%,#0000ff)" }}>
+        <nav className="flex gap-5 overflow-x-auto whitespace-nowrap px-4 py-2.5 pr-10 text-[10px] font-bold uppercase tracking-wider text-white [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <span>Home</span><span>Tutoriais</span><span>Dicas</span>
+          <span>Templates</span><span>Sobre</span><span>Contato</span>
+        </nav>
+        {mobile && (
+          <span className="pointer-events-none absolute inset-y-0 right-0 flex w-10 items-center justify-end bg-gradient-to-l from-[#0000ff] via-[#0000ff]/80 to-transparent pr-1 text-white" aria-hidden="true">
+            <ChevronRight className="h-4 w-4 animate-pulse" />
+          </span>
         )}
-      </nav>
+      </div>
 
       {mobile ? (
         <div className="space-y-3.5 p-3.5">
@@ -355,11 +355,13 @@ function TemplateMockup({ mode }: { mode: PreviewMode }) {
 
 const DESKTOP_DESIGN_WIDTH = 1100;
 
-function ScaledDesktopPreview() {
+function ScaledDesktopPreview({ interactive = false }: { interactive?: boolean }) {
   const outerRef = useRef<HTMLDivElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(0.5);
+  const [fitScale, setFitScale] = useState(0.5);
   const [contentHeight, setContentHeight] = useState(900);
+  const [zoom, setZoom] = useState<number | null>(null);
+  const scale = zoom ?? fitScale;
 
   useLayoutEffect(() => {
     const outer = outerRef.current;
@@ -370,7 +372,7 @@ function ScaledDesktopPreview() {
       setContentHeight(h);
       const byWidth = outer.clientWidth / DESKTOP_DESIGN_WIDTH;
       const byHeight = outer.clientHeight / h;
-      setScale(Math.max(0.1, Math.min(byWidth, byHeight, 1)));
+      setFitScale(Math.max(0.1, Math.min(byWidth, byHeight, 1)));
     };
     update();
     const ro = new ResizeObserver(update);
@@ -380,15 +382,36 @@ function ScaledDesktopPreview() {
   }, []);
 
   return (
-    <div ref={outerRef} className="flex h-full min-h-0 w-full items-start justify-center overflow-hidden">
-      <div style={{ width: DESKTOP_DESIGN_WIDTH * scale, height: contentHeight * scale }} className="shrink-0">
-        <div
-          ref={innerRef}
-          style={{ width: DESKTOP_DESIGN_WIDTH, transform: `scale(${scale})`, transformOrigin: "top left" }}
-        >
-          <TemplateMockup mode="desktop" />
+    <div className="relative h-full min-h-0 w-full">
+      <div
+        ref={outerRef}
+        className={`h-full min-h-0 w-full ${zoom ? "overflow-auto overscroll-contain" : "overflow-hidden"} flex items-start justify-center`}
+      >
+        <div style={{ width: DESKTOP_DESIGN_WIDTH * scale, height: contentHeight * scale }} className="shrink-0">
+          <div
+            ref={innerRef}
+            style={{ width: DESKTOP_DESIGN_WIDTH, transform: `scale(${scale})`, transformOrigin: "top left" }}
+          >
+            <TemplateMockup mode="desktop" />
+          </div>
         </div>
       </div>
+      {interactive && (
+        <div className="absolute bottom-2 right-2 flex items-center gap-1 rounded-full bg-neutral-900/85 p-1 text-white shadow-lg">
+          <button type="button" aria-label="Diminuir zoom" className="rounded-full p-2 hover:bg-white/15"
+            onClick={() => setZoom(Math.max(fitScale, scale - 0.15))}>
+            <ZoomOut className="h-4 w-4" />
+          </button>
+          <button type="button" className="flex items-center gap-1 rounded-full px-2 py-1 text-[11px] font-semibold hover:bg-white/15"
+            onClick={() => setZoom(zoom ? null : Math.max(0.6, fitScale * 1.8))}>
+            <Maximize2 className="h-3.5 w-3.5" /> {zoom ? "Ajustar" : "Ampliar e rolar"}
+          </button>
+          <button type="button" aria-label="Aumentar zoom" className="rounded-full p-2 hover:bg-white/15"
+            onClick={() => setZoom(Math.min(1.2, scale + 0.15))}>
+            <ZoomIn className="h-4 w-4" />
+          </button>
+        </div>
+      )}
     </div>
   );
 }
@@ -455,7 +478,7 @@ function TemplatesPage() {
                   <Button
                     className="h-12 w-full bg-sky-500 text-base font-semibold text-white shadow hover:bg-sky-600"
                     onClick={() => {
-                      setMode("desktop");
+                      setMode(window.innerWidth < 768 ? "mobile" : "desktop");
                       setPreview(tpl);
                     }}
                   >
@@ -483,8 +506,8 @@ function TemplatesPage() {
 
       <Dialog open={!!preview} onOpenChange={(open) => !open && setPreview(null)}>
         <DialogContent className="flex h-[92dvh] max-h-[92dvh] w-[calc(100vw-1rem)] flex-col overflow-hidden p-4 sm:max-w-6xl sm:p-6">
-          <DialogHeader>
-            <DialogTitle>{preview?.name} — prévia ao vivo</DialogTitle>
+          <DialogHeader className="pr-10 text-left">
+            <DialogTitle className="pr-2 leading-snug">{preview?.name} — prévia ao vivo</DialogTitle>
             <DialogDescription>
               Assim fica a página inicial do seu blog com este template. Gostou? Baixe e aprenda a
               instalar e editar passo a passo no blog MonZart.
@@ -501,7 +524,7 @@ function TemplatesPage() {
             </Button>
           </div>
           <div className="min-h-0 flex-1">
-            {mode === "desktop" ? <ScaledDesktopPreview /> : <MobilePreview />}
+            {mode === "desktop" ? <ScaledDesktopPreview interactive /> : <MobilePreview />}
           </div>
           <div className="flex shrink-0 flex-wrap justify-end gap-2 pt-2">
             <Button variant="ghost" onClick={() => setPreview(null)}>
