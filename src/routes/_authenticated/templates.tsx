@@ -52,7 +52,7 @@ const PHOTOS = {
   marketing: img("photo-1432888622747-4eb9a8efeb07"), // marketing digital
   team: img("photo-1519389950473-47ba0277781c"), // equipe com laptops
   writing: img("photo-1486312338219-ce68d2c6f44d"), // pessoa no laptop
-  author: img("photo-1507003211169-0a1dd7228f2d", 300), // retrato do autor
+  author: img("photo-1494790108377-be9c29b29330", 300), // retrato do autor
 };
 
 type BlogTemplate = {
@@ -105,14 +105,14 @@ function PostCard({
   return (
     <article className="overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-black/5">
       <div className="relative">
-        <img src={photo} alt="" loading="lazy" className="h-28 w-full object-cover" />
+        <img src={photo} alt="" loading="lazy" className="h-40 w-full object-cover" />
         <span className="absolute left-3 top-3">
           <Tag>{tag}</Tag>
         </span>
       </div>
-      <div className="space-y-1.5 p-3.5">
-        <h4 className="text-[13px] font-extrabold leading-snug text-neutral-900">{title}</h4>
-        <p className="line-clamp-2 text-[11px] leading-snug text-neutral-500">{excerpt}</p>
+      <div className="space-y-2 p-4">
+        <h4 className="text-[15px] font-extrabold leading-snug text-neutral-900">{title}</h4>
+        <p className="line-clamp-2 text-[12px] leading-snug text-neutral-500">{excerpt}</p>
         <div className="flex items-center justify-between pt-1">
           <span className="flex items-center gap-1 text-[10px] text-neutral-400">
             <CalendarDays className="h-3 w-3" /> 17 dez 2026
@@ -133,12 +133,12 @@ function FeaturedPost({ tall = false }: { tall?: boolean }) {
         src={PHOTOS.featured}
         alt=""
         loading="lazy"
-        className={`w-full object-cover ${tall ? "h-56" : "h-44"}`}
+        className={`w-full object-cover ${tall ? "h-72" : "h-52"}`}
       />
       <div className="absolute inset-0 bg-gradient-to-t from-[#1d1430]/95 via-[#1d1430]/35 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 space-y-1.5 p-4">
         <Tag>Destaque</Tag>
-        <h3 className="text-lg font-extrabold leading-tight text-white">
+        <h3 className="text-[22px] font-extrabold leading-tight text-white">
           Como criar um blog profissional no Blogger
         </h3>
         <p className="line-clamp-2 text-[11px] leading-snug text-white/85">
@@ -147,7 +147,7 @@ function FeaturedPost({ tall = false }: { tall?: boolean }) {
         </p>
         <div className="flex items-center gap-2 pt-0.5 text-[10px] text-white/75">
           <img src={PHOTOS.author} alt="" className="h-5 w-5 rounded-full object-cover ring-2 ring-white/70" />
-          <span className="font-semibold text-white">Júnnior MonZart</span>
+          <span className="font-semibold text-white">Marina Silva</span>
           <span>·</span>
           <span>17 dez 2026</span>
         </div>
@@ -163,15 +163,15 @@ function Sidebar() {
     { photo: PHOTOS.team, title: "Imagens leves sem perder qualidade" },
   ];
   return (
-    <aside className="space-y-3">
-      <div className="rounded-2xl bg-white p-4 text-center shadow-md ring-1 ring-black/5">
+    <aside className="space-y-2.5">
+      <div className="rounded-2xl bg-white p-3 text-center shadow-md ring-1 ring-black/5">
         <img
           src={PHOTOS.author}
           alt=""
           loading="lazy"
-          className="mx-auto h-16 w-16 rounded-full object-cover ring-[3px] ring-[#673ab7]"
+          className="mx-auto h-12 w-12 rounded-full object-cover ring-[3px] ring-[#673ab7]"
         />
-        <div className="mt-2 text-sm font-extrabold text-neutral-900">Júnnior MonZart</div>
+        <div className="mt-2 text-sm font-extrabold text-neutral-900">Marina Silva</div>
         <p className="mt-1 text-[11px] leading-snug text-neutral-500">
           Criador de conteúdo, tutoriais de Blogger, SEO e monetização.
         </p>
@@ -179,20 +179,20 @@ function Sidebar() {
           Seguir
         </span>
       </div>
-      <div className="rounded-2xl bg-white p-4 shadow-md ring-1 ring-black/5">
+      <div className="rounded-2xl bg-white p-3 shadow-md ring-1 ring-black/5">
         <div className="border-b-2 border-[#efe9fb] pb-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-neutral-900">
           Populares
         </div>
         <ul className="divide-y divide-neutral-100">
           {popular.map((p) => (
             <li key={p.title} className="flex items-center gap-2.5 py-2.5">
-              <img src={p.photo} alt="" loading="lazy" className="h-11 w-11 shrink-0 rounded-xl object-cover" />
+              <img src={p.photo} alt="" loading="lazy" className="h-9 w-9 shrink-0 rounded-xl object-cover" />
               <span className="text-[11px] font-semibold leading-snug text-neutral-700">{p.title}</span>
             </li>
           ))}
         </ul>
       </div>
-      <div className="rounded-2xl bg-white p-4 shadow-md ring-1 ring-black/5">
+      <div className="rounded-2xl bg-white p-3 shadow-md ring-1 ring-black/5">
         <div className="border-b-2 border-[#efe9fb] pb-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-neutral-900">
           Categorias
         </div>
@@ -204,8 +204,8 @@ function Sidebar() {
           ))}
         </div>
       </div>
-      <div className="rounded-2xl bg-gradient-to-br from-[#4a148c] via-[#673ab7] to-[#0000ff] p-4 text-center shadow-md">
-        <div className="text-sm font-extrabold text-white">Receba os tutoriais novos</div>
+      <div className="rounded-2xl bg-gradient-to-br from-[#4a148c] via-[#673ab7] to-[#0000ff] p-3 text-center shadow-md">
+        <div className="text-[13px] font-extrabold text-white">Receba os tutoriais novos</div>
         <p className="mt-1 text-[11px] text-white/85">Blogger, SEO e monetização no seu e-mail.</p>
         <span className="mt-2.5 inline-block rounded-full bg-white px-4 py-1.5 text-[10px] font-bold uppercase tracking-wide text-[#673ab7]">
           Quero receber
@@ -283,7 +283,7 @@ function TemplateMockup({ mode }: { mode: PreviewMode }) {
           <Sidebar />
         </div>
       ) : (
-        <div className="grid grid-cols-[1fr_210px] gap-4 p-4">
+        <div className="grid grid-cols-[1fr_160px] gap-5 p-5">
           <div className="space-y-4">
             <div className="flex items-end justify-between border-b-[3px] border-[#673ab7] pb-1.5">
               <span className="text-base font-extrabold text-neutral-900">
@@ -292,7 +292,7 @@ function TemplateMockup({ mode }: { mode: PreviewMode }) {
               <span className="text-[10px] font-bold uppercase tracking-wide text-[#673ab7]">Ver todas</span>
             </div>
             <FeaturedPost tall />
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-5">
               <PostCard
                 photo={PHOTOS.seo}
                 tag="Dicas"
@@ -357,7 +357,7 @@ function TemplatesPage() {
   const [mode, setMode] = useState<PreviewMode>("desktop");
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-6 p-4 sm:p-6">
+    <div className="mx-auto w-full max-w-7xl space-y-6 p-4 sm:p-6">
       <header className="space-y-2">
         <h1 className="flex items-center gap-2 text-2xl font-bold">
           <LayoutTemplate className="h-6 w-6 text-primary" />
@@ -372,7 +372,7 @@ function TemplatesPage() {
       <div className="grid gap-5">
         {TEMPLATES.map((tpl) => (
           <Card key={tpl.id} className="overflow-hidden">
-            <div className="grid md:grid-cols-[1.45fr_1fr]">
+            <div className="grid md:grid-cols-[1.85fr_1fr]">
               {/* vitrine: prévia com fotos reais */}
               <div className="bg-[#efe9fb]/60 p-4 sm:p-5">
                 <TemplateMockup mode="desktop" />
@@ -431,7 +431,7 @@ function TemplatesPage() {
       </div>
 
       <Dialog open={!!preview} onOpenChange={(open) => !open && setPreview(null)}>
-        <DialogContent className="max-h-[92vh] overflow-y-auto sm:max-w-4xl">
+        <DialogContent className="max-h-[92vh] overflow-y-auto sm:max-w-6xl">
           <DialogHeader>
             <DialogTitle>{preview?.name} — prévia ao vivo</DialogTitle>
             <DialogDescription>
