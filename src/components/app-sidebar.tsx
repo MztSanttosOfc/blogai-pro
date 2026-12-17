@@ -21,6 +21,7 @@ import {
   LifeBuoy,
   UserCircle2,
   MessageSquare,
+  LayoutTemplate,
   Sparkles as SparklesIcon,
 } from "lucide-react";
 
@@ -48,6 +49,7 @@ const items = [
   { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
   { title: "Gerar Artigo", url: "/generate", icon: Sparkles },
   { title: "Biblioteca", url: "/library", icon: Library },
+  { title: "Templates", url: "/templates", icon: LayoutTemplate },
   { title: "Agendamentos", url: "/agendamentos", icon: CalendarClock },
   { title: "Clusters de Conteúdo", url: "/clusters", icon: Network },
   { title: "Desempenho SEO", url: "/desempenho", icon: BarChart3 },
