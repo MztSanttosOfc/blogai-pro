@@ -20,6 +20,7 @@ import { Route as LegalSobreRouteImport } from './routes/legal.sobre'
 import { Route as LegalPrivacidadeRouteImport } from './routes/legal.privacidade'
 import { Route as LegalCookiesRouteImport } from './routes/legal.cookies'
 import { Route as AuthenticatedVerificarBlogRouteImport } from './routes/_authenticated/verificar-blog'
+import { Route as AuthenticatedTemplatesRouteImport } from './routes/_authenticated/templates'
 import { Route as AuthenticatedRecompensasRouteImport } from './routes/_authenticated/recompensas'
 import { Route as AuthenticatedPricingRouteImport } from './routes/_authenticated/pricing'
 import { Route as AuthenticatedPerfilInteligenteRouteImport } from './routes/_authenticated/perfil-inteligente'
@@ -128,6 +129,11 @@ const AuthenticatedVerificarBlogRoute =
     path: '/verificar-blog',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
+const AuthenticatedTemplatesRoute = AuthenticatedTemplatesRouteImport.update({
+  id: '/templates',
+  path: '/templates',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 const AuthenticatedRecompensasRoute =
   AuthenticatedRecompensasRouteImport.update({
     id: '/recompensas',
@@ -430,6 +436,7 @@ export interface FileRoutesByFullPath {
   '/perfil-inteligente': typeof AuthenticatedPerfilInteligenteRoute
   '/pricing': typeof AuthenticatedPricingRoute
   '/recompensas': typeof AuthenticatedRecompensasRoute
+  '/templates': typeof AuthenticatedTemplatesRoute
   '/verificar-blog': typeof AuthenticatedVerificarBlogRoute
   '/legal/cookies': typeof LegalCookiesRoute
   '/legal/privacidade': typeof LegalPrivacidadeRoute
@@ -494,6 +501,7 @@ export interface FileRoutesByTo {
   '/perfil-inteligente': typeof AuthenticatedPerfilInteligenteRoute
   '/pricing': typeof AuthenticatedPricingRoute
   '/recompensas': typeof AuthenticatedRecompensasRoute
+  '/templates': typeof AuthenticatedTemplatesRoute
   '/verificar-blog': typeof AuthenticatedVerificarBlogRoute
   '/legal/cookies': typeof LegalCookiesRoute
   '/legal/privacidade': typeof LegalPrivacidadeRoute
@@ -560,6 +568,7 @@ export interface FileRoutesById {
   '/_authenticated/perfil-inteligente': typeof AuthenticatedPerfilInteligenteRoute
   '/_authenticated/pricing': typeof AuthenticatedPricingRoute
   '/_authenticated/recompensas': typeof AuthenticatedRecompensasRoute
+  '/_authenticated/templates': typeof AuthenticatedTemplatesRoute
   '/_authenticated/verificar-blog': typeof AuthenticatedVerificarBlogRoute
   '/legal/cookies': typeof LegalCookiesRoute
   '/legal/privacidade': typeof LegalPrivacidadeRoute
@@ -626,6 +635,7 @@ export interface FileRouteTypes {
     | '/perfil-inteligente'
     | '/pricing'
     | '/recompensas'
+    | '/templates'
     | '/verificar-blog'
     | '/legal/cookies'
     | '/legal/privacidade'
@@ -690,6 +700,7 @@ export interface FileRouteTypes {
     | '/perfil-inteligente'
     | '/pricing'
     | '/recompensas'
+    | '/templates'
     | '/verificar-blog'
     | '/legal/cookies'
     | '/legal/privacidade'
@@ -755,6 +766,7 @@ export interface FileRouteTypes {
     | '/_authenticated/perfil-inteligente'
     | '/_authenticated/pricing'
     | '/_authenticated/recompensas'
+    | '/_authenticated/templates'
     | '/_authenticated/verificar-blog'
     | '/legal/cookies'
     | '/legal/privacidade'
@@ -905,6 +917,13 @@ declare module '@tanstack/react-router' {
       path: '/verificar-blog'
       fullPath: '/verificar-blog'
       preLoaderRoute: typeof AuthenticatedVerificarBlogRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/templates': {
+      id: '/_authenticated/templates'
+      path: '/templates'
+      fullPath: '/templates'
+      preLoaderRoute: typeof AuthenticatedTemplatesRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
     '/_authenticated/recompensas': {
@@ -1319,6 +1338,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedPerfilInteligenteRoute: typeof AuthenticatedPerfilInteligenteRoute
   AuthenticatedPricingRoute: typeof AuthenticatedPricingRoute
   AuthenticatedRecompensasRoute: typeof AuthenticatedRecompensasRoute
+  AuthenticatedTemplatesRoute: typeof AuthenticatedTemplatesRoute
   AuthenticatedVerificarBlogRoute: typeof AuthenticatedVerificarBlogRoute
   AuthenticatedBloggerCallbackRoute: typeof AuthenticatedBloggerCallbackRoute
 }
@@ -1346,6 +1366,7 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedPerfilInteligenteRoute: AuthenticatedPerfilInteligenteRoute,
   AuthenticatedPricingRoute: AuthenticatedPricingRoute,
   AuthenticatedRecompensasRoute: AuthenticatedRecompensasRoute,
+  AuthenticatedTemplatesRoute: AuthenticatedTemplatesRoute,
   AuthenticatedVerificarBlogRoute: AuthenticatedVerificarBlogRoute,
   AuthenticatedBloggerCallbackRoute: AuthenticatedBloggerCallbackRoute,
 }
@@ -1408,3 +1429,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
