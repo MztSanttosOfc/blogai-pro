@@ -105,13 +105,13 @@ function PostCard({
   return (
     <article className="overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-black/5">
       <div className="relative">
-        <img src={photo} alt="" loading="lazy" className="h-40 w-full object-cover" />
+        <img src={photo} alt="" loading="lazy" className="h-48 w-full object-cover sm:h-52" />
         <span className="absolute left-3 top-3">
           <Tag>{tag}</Tag>
         </span>
       </div>
       <div className="space-y-2 p-4">
-        <h4 className="text-[15px] font-extrabold leading-snug text-neutral-900">{title}</h4>
+        <h4 className="text-base font-extrabold leading-snug text-neutral-900">{title}</h4>
         <p className="line-clamp-2 text-[12px] leading-snug text-neutral-500">{excerpt}</p>
         <div className="flex items-center justify-between pt-1">
           <span className="flex items-center gap-1 text-[10px] text-neutral-400">
@@ -156,14 +156,14 @@ function FeaturedPost({ tall = false }: { tall?: boolean }) {
   );
 }
 
-function Sidebar() {
+function Sidebar({ belowPosts = false }: { belowPosts?: boolean }) {
   const popular = [
     { photo: PHOTOS.marketing, title: "Monetização com AdSense sem reprovação" },
     { photo: PHOTOS.writing, title: "Domínio próprio no Blogger, passo a passo" },
     { photo: PHOTOS.team, title: "Imagens leves sem perder qualidade" },
   ];
   return (
-    <aside className="space-y-2.5">
+    <aside className={belowPosts ? "grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-1" : "min-w-0 space-y-3"}>
       <div className="rounded-2xl bg-white p-3 text-center shadow-md ring-1 ring-black/5">
         <img
           src={PHOTOS.author}
@@ -230,7 +230,7 @@ function TemplateMockup({ mode }: { mode: PreviewMode }) {
         <span>Início · Tutoriais · Dicas · Contato</span>
       </div>
       {/* topo branco com logo roxo e busca */}
-      <div className={`flex items-center gap-3 bg-white px-4 py-3.5 ${mobile ? "flex-col text-center" : "justify-between"}`}>
+      <div className={`flex items-center gap-3 bg-white px-4 py-3.5 ${mobile ? "flex-col text-center" : "flex-col text-center sm:flex-row sm:justify-between sm:text-left"}`}>
         <div>
           <div className="text-[22px] font-extrabold leading-none tracking-tight text-neutral-900">
             Seu<span className="text-[#673ab7]">Blog</span>
@@ -238,7 +238,7 @@ function TemplateMockup({ mode }: { mode: PreviewMode }) {
           </div>
           <div className="mt-1 text-[10px] text-neutral-500">Tutoriais, dicas e monetização</div>
         </div>
-        <div className={`flex items-center overflow-hidden rounded-full bg-[#f3f0fb] ring-1 ring-black/5 ${mobile ? "w-full" : "w-52"}`}>
+        <div className={`flex items-center overflow-hidden rounded-full bg-[#f3f0fb] ring-1 ring-black/5 ${mobile ? "w-full" : "w-full sm:w-56"}`}>
           <span className="flex-1 px-3.5 text-[10px] text-neutral-400">Buscar tutoriais...</span>
           <span className="flex items-center gap-1 bg-gradient-to-r from-[#0000ff] to-[#00cfff] px-3.5 py-2 text-[9px] font-bold uppercase text-white">
             <Search className="h-3 w-3" /> Buscar
@@ -247,7 +247,7 @@ function TemplateMockup({ mode }: { mode: PreviewMode }) {
       </div>
       {/* menu */}
       <nav
-        className="flex gap-5 overflow-hidden px-4 py-2.5 text-[10px] font-bold uppercase tracking-wider text-white"
+        className="flex gap-5 overflow-x-auto whitespace-nowrap px-4 py-2.5 text-[10px] font-bold uppercase tracking-wider text-white"
         style={{ background: "linear-gradient(90deg,#4a148c,#673ab7 55%,#0000ff)" }}
       >
         <span>Home</span>
@@ -283,7 +283,7 @@ function TemplateMockup({ mode }: { mode: PreviewMode }) {
           <Sidebar />
         </div>
       ) : (
-        <div className="grid grid-cols-[1fr_160px] gap-5 p-5">
+        <div className="grid min-w-0 gap-5 p-4 sm:p-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,1fr)]">
           <div className="space-y-4">
             <div className="flex items-end justify-between border-b-[3px] border-[#673ab7] pb-1.5">
               <span className="text-base font-extrabold text-neutral-900">
@@ -292,7 +292,7 @@ function TemplateMockup({ mode }: { mode: PreviewMode }) {
               <span className="text-[10px] font-bold uppercase tracking-wide text-[#673ab7]">Ver todas</span>
             </div>
             <FeaturedPost tall />
-            <div className="grid grid-cols-2 gap-5">
+            <div className="grid gap-5 sm:grid-cols-2">
               <PostCard
                 photo={PHOTOS.seo}
                 tag="Dicas"
@@ -319,12 +319,12 @@ function TemplateMockup({ mode }: { mode: PreviewMode }) {
               />
             </div>
           </div>
-          <Sidebar />
+          <Sidebar belowPosts />
         </div>
       )}
 
       {/* rodapé rico */}
-      <div className={`grid gap-3 bg-[#1d1430] px-4 py-4 text-[9px] leading-relaxed text-white/70 ${mobile ? "grid-cols-2" : "grid-cols-4"}`}>
+      <div className={`grid gap-3 bg-[#1d1430] px-4 py-4 text-[9px] leading-relaxed text-white/70 ${mobile ? "grid-cols-2" : "grid-cols-2 sm:grid-cols-4"}`}>
         <span>
           <b className="text-[11px] text-white">
             Seu<span className="text-[#b39ddb]">Blog</span>.
@@ -372,9 +372,9 @@ function TemplatesPage() {
       <div className="grid gap-5">
         {TEMPLATES.map((tpl) => (
           <Card key={tpl.id} className="overflow-hidden">
-            <div className="grid md:grid-cols-[1.85fr_1fr]">
+            <div className="grid lg:grid-cols-[1.85fr_1fr]">
               {/* vitrine: prévia com fotos reais */}
-              <div className="bg-[#efe9fb]/60 p-4 sm:p-5">
+              <div className="min-w-0 bg-[#efe9fb]/60 p-3 sm:p-5">
                 <TemplateMockup mode="desktop" />
               </div>
               {/* detalhes + botões de loja */}
@@ -431,7 +431,7 @@ function TemplatesPage() {
       </div>
 
       <Dialog open={!!preview} onOpenChange={(open) => !open && setPreview(null)}>
-        <DialogContent className="max-h-[92vh] overflow-y-auto sm:max-w-6xl">
+        <DialogContent className="max-h-[92vh] w-[calc(100vw-1rem)] overflow-y-auto p-4 sm:max-w-6xl sm:p-6">
           <DialogHeader>
             <DialogTitle>{preview?.name} — prévia ao vivo</DialogTitle>
             <DialogDescription>
