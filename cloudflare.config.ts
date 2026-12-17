@@ -24,10 +24,6 @@ export default defineConfig({
       TEMPLATE_PRO_PRICE_CENTS: { type: "text", value: "2500" },
       TEMPLATE_PRO_PRICE_USD_CENTS: { type: "text", value: "490" },
       // Secret values live only in the Cloudflare dashboard.
-      SYNCPAY_CLIENT_ID: { type: "secret" },
-      SYNCPAY_CLIENT_SECRET: { type: "secret" },
-      SUPABASE_SERVICE_ROLE_KEY: { type: "secret" },
-      TEMPLATE_PRO_DOWNLOAD_URL: { type: "secret" },
       GEMINI_API_KEY: { type: "secret" },
     },
   },
