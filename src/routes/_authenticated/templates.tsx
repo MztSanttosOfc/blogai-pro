@@ -41,13 +41,13 @@ const TEMPLATES: BlogTemplate[] = [
     id: "monzart-v1",
     name: "Template MonZart v1",
     description:
-      "Template Blogger minimalista em duas colunas — área do post e sidebar — com foto no cabeçalho, menu e identidade roxo/azul MonZart, no estilo do blog do criador. Responsivo e fácil de editar pelo Layout.",
+      "Template Blogger profissional estilo magazine: topo com logo, menu e busca, post em destaque, grid de posts, sidebar e rodapé rico, na identidade roxo/azul MonZart. Responsivo e fácil de editar pelo Layout.",
     badge: "Grátis",
     features: [
-      "Duas colunas: post + sidebar",
-      "Foto no cabeçalho",
-      "Menu editável pelo Layout",
+      "Topo com logo, menu e busca",
+      "Post em destaque + grid de posts",
       "Sidebar com gadgets prontos",
+      "Rodapé rico em 4 colunas",
       "Responsivo para celular",
       "Cores editáveis no personalizador",
     ],
@@ -118,43 +118,40 @@ function PostCard({ title, tag, small = false }: { title: string; tag: string; s
 function TemplateMockup({ mode }: { mode: PreviewMode }) {
   const mobile = mode === "mobile";
   return (
-    <div className={`mx-auto overflow-hidden bg-[#f6f3fb] shadow-xl ring-1 ring-black/10 ${mobile ? "w-[280px] rounded-[2rem] border-4 border-neutral-900" : "w-full rounded-xl border"}`} aria-hidden="true">
-      <div className="px-4 pb-3 pt-5 text-center" style={{ background: "linear-gradient(135deg,#4a148c,#673ab7 55%,#0000ff)" }}>
-        <div className="mx-auto mb-2 flex h-14 w-14 items-center justify-center rounded-full border-4 border-white bg-gradient-to-br from-amber-300 to-orange-400 text-lg font-extrabold text-white shadow">JM</div>
-        <div className="text-lg font-extrabold tracking-wide text-white">Seu Blog</div>
-        <div className="text-[11px] text-white/80">Tutoriais, dicas e monetização</div>
-        <div className={`mx-auto mt-3 flex justify-center gap-3 rounded-full bg-white px-3 py-1.5 font-bold text-neutral-800 shadow ${mobile ? "text-[8px]" : "max-w-md text-[10px]"}`}>
-          <span>HOME</span><span>CONTEÚDOS</span><span>SOBRE</span><span>CONTATO</span>
+    <div className={`mx-auto overflow-hidden bg-[#f6f3fb] text-left shadow-xl ring-1 ring-black/10 ${mobile ? "w-[280px] rounded-[2rem] border-4 border-neutral-900" : "w-full rounded-xl border"}`} aria-hidden="true">
+      <div className="flex justify-between bg-[#1d1430] px-3 py-1.5 text-[9px] text-white/85"><span>Bem-vindo ao blog</span><span>Início · Tutoriais · Dicas</span></div>
+      <div className={`flex items-center gap-3 bg-white px-4 py-3 ${mobile ? "flex-col text-center" : "justify-between"}`}>
+        <div className="flex items-center gap-2.5">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-amber-300 to-orange-400 text-sm font-extrabold text-white ring-2 ring-[#673ab7]">JM</div>
+          <div><div className="text-base font-extrabold leading-none text-neutral-900">Seu Blog</div><div className="mt-1 text-[10px] text-neutral-500">Tutoriais, dicas e monetização</div></div>
         </div>
+        <div className={`flex items-center overflow-hidden rounded-full bg-[#f3f0fb] ring-1 ring-black/5 ${mobile ? "w-full" : "w-44"}`}><span className="flex-1 px-3 text-[10px] text-neutral-400">Buscar tutoriais...</span><span className="bg-gradient-to-r from-[#0000ff] to-[#00cfff] px-3 py-1.5 text-[9px] font-bold uppercase text-white">Buscar</span></div>
+      </div>
+      <div className="flex gap-4 overflow-hidden px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-white" style={{ background: "linear-gradient(90deg,#4a148c,#673ab7 55%,#0000ff)" }}>
+        <span>Home</span><span>Tutoriais</span><span>Dicas</span>{!mobile && <><span>Sobre</span><span>Contato</span></>}
       </div>
       {mobile ? (
         <div className="space-y-3 p-3">
+          <div className="border-b-[3px] border-[#673ab7] pb-1.5 text-sm font-extrabold text-neutral-900">Últimas <span className="text-[#673ab7]">postagens</span></div>
           <PostCard title="Como criar um blog no Blogger" tag="TUTORIAIS" small />
           <PostCard title="SEO que funciona de verdade" tag="DICAS" small />
-          <div className="rounded-2xl bg-white p-3 text-center shadow-md ring-1 ring-black/5">
-            <div className="text-[10px] font-extrabold tracking-widest text-[#673ab7]">SOBRE</div>
-            <p className="mt-1 text-[11px] text-neutral-500">Sidebar organizada com autor, populares e categorias.</p>
-          </div>
+          <div className="rounded-2xl bg-white p-3 text-center shadow-md ring-1 ring-black/5"><div className="text-[10px] font-extrabold tracking-widest text-[#673ab7]">SOBRE</div><p className="mt-1 text-[11px] text-neutral-500">Sidebar com autor, populares e categorias.</p></div>
         </div>
       ) : (
-        <div className="grid grid-cols-[1fr_190px] gap-4 p-4">
-          <div className="grid grid-cols-2 gap-4">
-            <PostCard title="Como criar um blog no Blogger" tag="TUTORIAIS" />
-            <PostCard title="SEO que funciona de verdade" tag="DICAS" />
+        <div className="grid grid-cols-[1fr_170px] gap-4 p-4">
+          <div className="space-y-4">
+            <div className="border-b-[3px] border-[#673ab7] pb-1.5 text-base font-extrabold text-neutral-900">Últimas <span className="text-[#673ab7]">postagens</span></div>
+            <PostCard title="Como criar um blog no Blogger" tag="DESTAQUE" />
+            <div className="grid grid-cols-2 gap-4"><PostCard title="SEO que funciona" tag="DICAS" small /><PostCard title="Monetização AdSense" tag="TUTORIAIS" small /></div>
           </div>
           <aside className="space-y-3">
-            <div className="rounded-2xl bg-white p-3 text-center shadow-md ring-1 ring-black/5">
-              <div className="mx-auto mb-1 flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-amber-300 to-orange-400 text-xs font-extrabold text-white">JM</div>
-              <div className="text-xs font-extrabold text-neutral-900">Autor</div>
-              <p className="text-[10px] text-neutral-500">Criador de conteúdo e tutoriais.</p>
-            </div>
-            <div className="rounded-2xl bg-white p-3 shadow-md ring-1 ring-black/5">
-              <div className="text-[10px] font-extrabold tracking-widest text-[#673ab7]">POPULARES</div>
-              <ul className="mt-1 space-y-1 text-[11px] text-neutral-600"><li>• Monetização com AdSense</li><li>• Domínio próprio</li><li>• Imagens leves</li></ul>
-            </div>
+            <div className="rounded-2xl bg-white p-3 text-center shadow-md ring-1 ring-black/5"><div className="mx-auto mb-1 flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-amber-300 to-orange-400 text-xs font-extrabold text-white">JM</div><div className="text-xs font-extrabold text-neutral-900">Autor</div><p className="text-[10px] text-neutral-500">Criador de conteúdo e tutoriais.</p></div>
+            <div className="rounded-2xl bg-white p-3 shadow-md ring-1 ring-black/5"><div className="text-[10px] font-extrabold tracking-widest text-[#673ab7]">POPULARES</div><ul className="mt-1 space-y-1 text-[11px] text-neutral-600"><li>• Monetização com AdSense</li><li>• Domínio próprio</li><li>• Imagens leves</li></ul></div>
+            <div className="rounded-2xl bg-white p-3 shadow-md ring-1 ring-black/5"><div className="text-[10px] font-extrabold tracking-widest text-[#673ab7]">CATEGORIAS</div><div className="mt-2 flex flex-wrap gap-1.5">{["Dicas","Tutoriais","SEO"].map(c=><span key={c} className="rounded-full bg-[#efe9fb] px-2 py-0.5 text-[10px] font-semibold text-[#673ab7]">{c}</span>)}</div></div>
           </aside>
         </div>
       )}
+      <div className="grid grid-cols-4 gap-3 bg-[#1d1430] px-4 py-3 text-[9px] text-white/75"><span><b className="text-white">Sobre</b><br/>Seu blog</span><span><b className="text-white">Links</b><br/>Início</span><span><b className="text-white">Categorias</b><br/>Tutoriais</span><span><b className="text-white">Em alta</b><br/>AdSense</span></div>
     </div>
   );
 }
@@ -192,16 +189,22 @@ function TemplatesPage() {
                 ))}
               </ul>
             </div>
-            <div className="flex flex-wrap gap-2">
-              <Button variant="outline" onClick={() => setPreview(tpl)}>
-                <Eye className="mr-2 h-4 w-4" />
-                Ver ao vivo
+            <div className="grid gap-2.5">
+              <Button className="h-12 w-full bg-sky-500 text-base font-semibold text-white shadow hover:bg-sky-600" onClick={() => setPreview(tpl)}>
+                <Eye className="mr-2 h-5 w-5" />
+                Visualização ao vivo
               </Button>
-              <Button asChild variant="hero">
+              <Button asChild className="h-12 w-full bg-red-500 text-base font-semibold text-white shadow hover:bg-red-600">
                 <Link to="/pricing">
-                  <ShoppingCart className="mr-2 h-4 w-4" />
+                  <ShoppingCart className="mr-2 h-5 w-5" />
                   Comprar
                 </Link>
+              </Button>
+              <Button asChild className="h-12 w-full bg-emerald-500 text-base font-semibold text-white shadow hover:bg-emerald-600">
+                <a href={TUTORIAL_URL} target="_blank" rel="noopener noreferrer">
+                  <Download className="mr-2 h-5 w-5" />
+                  Baixar
+                </a>
               </Button>
             </div>
           </Card>
@@ -227,10 +230,10 @@ function TemplatesPage() {
               <X className="mr-2 h-4 w-4" />
               Fechar
             </Button>
-            <Button asChild variant="hero">
+            <Button asChild className="h-11 bg-emerald-500 px-6 text-base font-semibold text-white shadow hover:bg-emerald-600">
               <a href={TUTORIAL_URL} target="_blank" rel="noopener noreferrer">
-                <Download className="mr-2 h-4 w-4" />
-                Baixar e instalar
+                <Download className="mr-2 h-5 w-5" />
+                Baixar
               </a>
             </Button>
           </div>
