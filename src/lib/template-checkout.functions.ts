@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { getRequestUrl } from "@tanstack/react-start/server";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 /**
  * Independent checkout for the Template MonZart v1 Pro.
@@ -128,16 +129,14 @@ const CheckInput = z.object({ orderId: z.string().uuid() });
  * generated on every status check, so an expired link is fixed by simply
  * reloading the checkout page. Falls back to TEMPLATE_PRO_DOWNLOAD_URL.
  */
-async function paidResult() {
+async function signedProDownloadUrl(): Promise<string | null> {
   const fallback = process.env.TEMPLATE_PRO_DOWNLOAD_URL?.trim() || null;
   try {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data, error } = await supabaseAdmin.storage
       .from("template-pro")
       .createSignedUrl("monzart-template-v1-pro.xml", 3600, { download: true });
-    if (!error && data?.signedUrl) {
-      return { status: "paid" as const, downloadUrl: data.signedUrl };
-    }
+    if (!error && data?.signedUrl) return data.signedUrl;
     if (error) console.error("[template-checkout] signed url failed", error.message);
   } catch (err) {
     console.error(
@@ -145,8 +144,33 @@ async function paidResult() {
       err instanceof Error ? err.message : "unknown",
     );
   }
-  return { status: "paid" as const, downloadUrl: fallback };
+  return fallback;
 }
+
+async function paidResult() {
+  return { status: "paid" as const, downloadUrl: await signedProDownloadUrl() };
+}
+
+/**
+ * Owner free pass: authenticated owner/admin downloads the Pro XML without
+ * paying. Role is validated on the server against user_roles (service-role
+ * read); regular users keep paying R$ 25 via the checkout above.
+ */
+export const getOwnerTemplateProDownload = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: roleRows, error } = await supabaseAdmin
+      .from("user_roles")
+      .select("role")
+      .eq("user_id", context.userId);
+    if (error) throw new Error("Não foi possível validar seu acesso.");
+    const isOwner = (roleRows ?? []).some((r) => r.role === "owner" || r.role === "admin");
+    if (!isOwner) throw new Error("Download livre apenas para o dono.");
+    const downloadUrl = await signedProDownloadUrl();
+    if (!downloadUrl) throw new Error("Arquivo Pro ainda não disponível para download.");
+    return { downloadUrl };
+  });
 
 /**
  * Confirms a template order by independently querying SyncPay (same pattern
