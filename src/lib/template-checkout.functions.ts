@@ -12,7 +12,9 @@ import { getRequestUrl } from "@tanstack/react-start/server";
  *
  * Price is configurable via TEMPLATE_PRO_PRICE_CENTS (default
  * R$ 25,00, defined by Junnior; USD equivalent via TEMPLATE_PRO_PRICE_USD_CENTS).
- * Optional delivery link after payment: TEMPLATE_PRO_DOWNLOAD_URL.
+ * Delivery after payment: short-lived signed URL (1h) for the Pro XML in
+ * the private Supabase Storage bucket "template-pro" (the file itself is
+ * never in this public repo). Falls back to TEMPLATE_PRO_DOWNLOAD_URL.
  */
 
 export const TEMPLATE_PRODUCT_ID = "template-monzart-v1-pro";
@@ -121,6 +123,32 @@ export const createTemplatePixPayment = createServerFn({ method: "POST" })
 const CheckInput = z.object({ orderId: z.string().uuid() });
 
 /**
+ * Builds the paid-order result with a fresh 1-hour signed download URL for
+ * the Pro XML in the private "template-pro" Storage bucket. A new URL is
+ * generated on every status check, so an expired link is fixed by simply
+ * reloading the checkout page. Falls back to TEMPLATE_PRO_DOWNLOAD_URL.
+ */
+async function paidResult() {
+  const fallback = process.env.TEMPLATE_PRO_DOWNLOAD_URL?.trim() || null;
+  try {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data, error } = await supabaseAdmin.storage
+      .from("template-pro")
+      .createSignedUrl("monzart-template-v1-pro.xml", 3600, { download: true });
+    if (!error && data?.signedUrl) {
+      return { status: "paid" as const, downloadUrl: data.signedUrl };
+    }
+    if (error) console.error("[template-checkout] signed url failed", error.message);
+  } catch (err) {
+    console.error(
+      "[template-checkout] signed url error",
+      err instanceof Error ? err.message : "unknown",
+    );
+  }
+  return { status: "paid" as const, downloadUrl: fallback };
+}
+
+/**
  * Confirms a template order by independently querying SyncPay (same pattern
  * as checkPaymentStatus). On payment, marks ONLY the template order as paid
  * and returns the delivery link when configured.
@@ -136,11 +164,7 @@ export const checkTemplateOrderStatus = createServerFn({ method: "POST" })
 
     if (!order) throw new Error("Pedido não encontrado.");
 
-    const paidResult = {
-      status: "paid" as const,
-      downloadUrl: process.env.TEMPLATE_PRO_DOWNLOAD_URL?.trim() || null,
-    };
-    if (order.status === "paid") return paidResult;
+    if (order.status === "paid") return paidResult();
     if (!order.external_id) return { status: "pending" as const, downloadUrl: null };
 
     const { getTransaction } = await import("./syncpay.server");
@@ -150,7 +174,7 @@ export const checkTemplateOrderStatus = createServerFn({ method: "POST" })
       await orders
         .update({ status: "paid", paid_at: new Date().toISOString(), updated_at: new Date().toISOString() })
         .eq("id", order.id);
-      return paidResult;
+      return paidResult();
     }
     if (tx.status === "failed" || tx.status === "refunded") {
       await orders
