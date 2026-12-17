@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useLayoutEffect, useRef, useState } from "react";
 import {
   Eye,
@@ -43,6 +43,8 @@ export const Route = createFileRoute("/_authenticated/templates")({
   component: TemplatesPage,
 });
 
+/* Comprar e Baixar levam ao post do template no blog: lá ficam o
+   download grátis, o tutorial completo e a compra do Pro. */
 const TUTORIAL_URL = "https://blog.monzart.com.br/search/label/Templates";
 
 /* Fotos reais (Unsplash) para a prévia parecer um blog vivo, como numa loja */
@@ -486,10 +488,10 @@ function TemplatesPage() {
                     Visualização ao vivo
                   </Button>
                   <Button asChild className="h-12 w-full bg-red-500 text-base font-semibold text-white shadow hover:bg-red-600">
-                    <Link to="/pricing">
+                    <a href={TUTORIAL_URL} target="_blank" rel="noopener noreferrer">
                       <ShoppingCart className="mr-2 h-5 w-5" />
                       Comprar
-                    </Link>
+                    </a>
                   </Button>
                   <Button asChild className="h-12 w-full bg-emerald-500 text-base font-semibold text-white shadow hover:bg-emerald-600">
                     <a href={TUTORIAL_URL} target="_blank" rel="noopener noreferrer">
