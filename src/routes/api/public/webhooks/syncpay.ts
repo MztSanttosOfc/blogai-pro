@@ -8,7 +8,7 @@ import { createFileRoute } from "@tanstack/react-router";
  * we independently re-query SyncPay's API for the real status before activating
  * any plan. This makes the endpoint safe to expose publicly.
  *
- * URL (production): https://blogai-pro.lovable.app/api/public/webhooks/syncpay
+ * URL (production): https://monzart.com.br/api/public/webhooks/syncpay
  */
 
 // Best-effort, in-process rate limiter (per source IP). Worker instances are
@@ -75,12 +75,46 @@ export const Route = createFileRoute("/api/public/webhooks/syncpay")({
           .maybeSingle();
 
         if (!payment) {
-          // Unknown transaction — acknowledge so SyncPay stops retrying.
-          await supabaseAdmin.from("financial_logs").insert({
-            event: "webhook.unknown_transaction",
-            level: "warn",
-            payload: { identifier },
-          });
+          // Independent Template Pro checkout orders (template_orders) share
+          // this webhook; they never activate plans/credits.
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          const orders = (supabaseAdmin as any).from("template_orders");
+          const { data: order } = await orders
+            .select("id, status")
+            .eq("external_id", identifier)
+            .maybeSingle();
+          if (order && order.status !== "paid") {
+            try {
+              const tx = await getTransaction(identifier);
+              if (tx.status === "completed") {
+                await orders
+                  .update({
+                    status: "paid",
+                    paid_at: new Date().toISOString(),
+                    updated_at: new Date().toISOString(),
+                  })
+                  .eq("id", order.id);
+              } else if (tx.status === "failed" || tx.status === "refunded") {
+                await orders
+                  .update({ status: "failed", updated_at: new Date().toISOString() })
+                  .eq("id", order.id);
+              }
+            } catch (err) {
+              await supabaseAdmin.from("financial_logs").insert({
+                event: "webhook.template_verify_error",
+                level: "error",
+                payload: { identifier, error: err instanceof Error ? err.message : String(err) },
+              });
+              return new Response("verify error", { status: 500 });
+            }
+          } else if (!order) {
+            // Unknown transaction — acknowledge so SyncPay stops retrying.
+            await supabaseAdmin.from("financial_logs").insert({
+              event: "webhook.unknown_transaction",
+              level: "warn",
+              payload: { identifier },
+            });
+          }
           return new Response("ok");
         }
 

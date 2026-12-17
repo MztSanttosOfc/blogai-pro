@@ -13,6 +13,7 @@ import { Route as SuporteRouteImport } from './routes/suporte'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as LegalRouteImport } from './routes/legal'
+import { Route as ComprarTemplateRouteImport } from './routes/comprar-template'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LegalTermosRouteImport } from './routes/legal.termos'
@@ -92,6 +93,11 @@ const LoginRoute = LoginRouteImport.update({
 const LegalRoute = LegalRouteImport.update({
   id: '/legal',
   path: '/legal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComprarTemplateRoute = ComprarTemplateRouteImport.update({
+  id: '/comprar-template',
+  path: '/comprar-template',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedRoute = AuthenticatedRouteImport.update({
@@ -410,6 +416,7 @@ const ApiPublicHooksPublishScheduledRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/comprar-template': typeof ComprarTemplateRoute
   '/legal': typeof LegalRouteWithChildren
   '/login': typeof LoginRoute
   '/signup': typeof SignupRoute
@@ -475,6 +482,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/comprar-template': typeof ComprarTemplateRoute
   '/legal': typeof LegalRouteWithChildren
   '/login': typeof LoginRoute
   '/signup': typeof SignupRoute
@@ -542,6 +550,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteWithChildren
+  '/comprar-template': typeof ComprarTemplateRoute
   '/legal': typeof LegalRouteWithChildren
   '/login': typeof LoginRoute
   '/signup': typeof SignupRoute
@@ -609,6 +618,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/comprar-template'
     | '/legal'
     | '/login'
     | '/signup'
@@ -674,6 +684,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/comprar-template'
     | '/legal'
     | '/login'
     | '/signup'
@@ -740,6 +751,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/comprar-template'
     | '/legal'
     | '/login'
     | '/signup'
@@ -807,6 +819,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
+  ComprarTemplateRoute: typeof ComprarTemplateRoute
   LegalRoute: typeof LegalRouteWithChildren
   LoginRoute: typeof LoginRoute
   SignupRoute: typeof SignupRoute
@@ -868,6 +881,13 @@ declare module '@tanstack/react-router' {
       path: '/legal'
       fullPath: '/legal'
       preLoaderRoute: typeof LegalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/comprar-template': {
+      id: '/comprar-template'
+      path: '/comprar-template'
+      fullPath: '/comprar-template'
+      preLoaderRoute: typeof ComprarTemplateRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -1394,6 +1414,7 @@ const LegalRouteWithChildren = LegalRoute._addFileChildren(LegalRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
+  ComprarTemplateRoute: ComprarTemplateRoute,
   LegalRoute: LegalRouteWithChildren,
   LoginRoute: LoginRoute,
   SignupRoute: SignupRoute,
