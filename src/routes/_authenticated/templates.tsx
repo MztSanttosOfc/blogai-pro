@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import {
   Eye,
   ShoppingCart,
@@ -163,7 +163,7 @@ function Sidebar({ belowPosts = false }: { belowPosts?: boolean }) {
     { photo: PHOTOS.team, title: "Imagens leves sem perder qualidade" },
   ];
   return (
-    <aside className={belowPosts ? "grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-1" : "min-w-0 space-y-3"}>
+    <aside className="min-w-0 space-y-3">
       <div className="rounded-2xl bg-white p-3 text-center shadow-md ring-1 ring-black/5">
         <img
           src={PHOTOS.author}
@@ -220,7 +220,7 @@ function TemplateMockup({ mode }: { mode: PreviewMode }) {
   return (
     <div
       className={`mx-auto overflow-hidden bg-[#f6f6fa] text-left shadow-xl ring-1 ring-black/10 ${
-        mobile ? "w-[300px] rounded-[2rem] border-4 border-neutral-900" : "w-full rounded-xl border"
+        mobile ? "w-full rounded-[2rem] border-4 border-neutral-900" : "w-full rounded-xl border"
       }`}
       aria-hidden="true"
     >
@@ -230,7 +230,7 @@ function TemplateMockup({ mode }: { mode: PreviewMode }) {
         <span>Início · Tutoriais · Dicas · Contato</span>
       </div>
       {/* topo branco com logo roxo e busca */}
-      <div className={`flex items-center gap-3 bg-white px-4 py-3.5 ${mobile ? "flex-col text-center" : "flex-col text-center sm:flex-row sm:justify-between sm:text-left"}`}>
+      <div className={`flex items-center gap-3 bg-white px-4 py-3.5 ${mobile ? "flex-col text-center" : "flex-row justify-between text-left"}`}>
         <div>
           <div className="text-[22px] font-extrabold leading-none tracking-tight text-neutral-900">
             Seu<span className="text-[#673ab7]">Blog</span>
@@ -238,7 +238,7 @@ function TemplateMockup({ mode }: { mode: PreviewMode }) {
           </div>
           <div className="mt-1 text-[10px] text-neutral-500">Tutoriais, dicas e monetização</div>
         </div>
-        <div className={`flex items-center overflow-hidden rounded-full bg-[#f3f0fb] ring-1 ring-black/5 ${mobile ? "w-full" : "w-full sm:w-56"}`}>
+        <div className={`flex items-center overflow-hidden rounded-full bg-[#f3f0fb] ring-1 ring-black/5 ${mobile ? "w-full" : "w-56 shrink-0"}`}>
           <span className="flex-1 px-3.5 text-[10px] text-neutral-400">Buscar tutoriais...</span>
           <span className="flex items-center gap-1 bg-gradient-to-r from-[#0000ff] to-[#00cfff] px-3.5 py-2 text-[9px] font-bold uppercase text-white">
             <Search className="h-3 w-3" /> Buscar
@@ -283,7 +283,7 @@ function TemplateMockup({ mode }: { mode: PreviewMode }) {
           <Sidebar />
         </div>
       ) : (
-        <div className="grid min-w-0 gap-5 p-4 sm:p-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,1fr)]">
+        <div className="grid min-w-0 grid-cols-[minmax(0,3fr)_minmax(0,1fr)] gap-5 p-5">
           <div className="space-y-4">
             <div className="flex items-end justify-between border-b-[3px] border-[#673ab7] pb-1.5">
               <span className="text-base font-extrabold text-neutral-900">
@@ -292,7 +292,7 @@ function TemplateMockup({ mode }: { mode: PreviewMode }) {
               <span className="text-[10px] font-bold uppercase tracking-wide text-[#673ab7]">Ver todas</span>
             </div>
             <FeaturedPost tall />
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid grid-cols-2 gap-5">
               <PostCard
                 photo={PHOTOS.seo}
                 tag="Dicas"
@@ -324,7 +324,7 @@ function TemplateMockup({ mode }: { mode: PreviewMode }) {
       )}
 
       {/* rodapé rico */}
-      <div className={`grid gap-3 bg-[#1d1430] px-4 py-4 text-[9px] leading-relaxed text-white/70 ${mobile ? "grid-cols-2" : "grid-cols-2 sm:grid-cols-4"}`}>
+      <div className={`grid gap-3 bg-[#1d1430] px-4 py-4 text-[9px] leading-relaxed text-white/70 ${mobile ? "grid-cols-2" : "grid-cols-4"}`}>
         <span>
           <b className="text-[11px] text-white">
             Seu<span className="text-[#b39ddb]">Blog</span>.
@@ -352,6 +352,57 @@ function TemplateMockup({ mode }: { mode: PreviewMode }) {
   );
 }
 
+
+const DESKTOP_DESIGN_WIDTH = 1100;
+
+function ScaledDesktopPreview() {
+  const outerRef = useRef<HTMLDivElement>(null);
+  const innerRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0.5);
+  const [contentHeight, setContentHeight] = useState(900);
+
+  useLayoutEffect(() => {
+    const outer = outerRef.current;
+    const inner = innerRef.current;
+    if (!outer || !inner) return;
+    const update = () => {
+      const h = inner.offsetHeight || 900;
+      setContentHeight(h);
+      const byWidth = outer.clientWidth / DESKTOP_DESIGN_WIDTH;
+      const byHeight = outer.clientHeight / h;
+      setScale(Math.max(0.1, Math.min(byWidth, byHeight, 1)));
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(outer);
+    ro.observe(inner);
+    return () => ro.disconnect();
+  }, []);
+
+  return (
+    <div ref={outerRef} className="flex h-full min-h-0 w-full items-start justify-center overflow-hidden">
+      <div style={{ width: DESKTOP_DESIGN_WIDTH * scale, height: contentHeight * scale }} className="shrink-0">
+        <div
+          ref={innerRef}
+          style={{ width: DESKTOP_DESIGN_WIDTH, transform: `scale(${scale})`, transformOrigin: "top left" }}
+        >
+          <TemplateMockup mode="desktop" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function MobilePreview() {
+  return (
+    <div className="flex h-full min-h-0 w-full justify-center overflow-hidden">
+      <div className="h-full max-h-full w-[min(340px,calc(100vw-3rem))] overflow-y-auto overscroll-contain rounded-[2rem] shadow-xl [scrollbar-width:thin]">
+        <TemplateMockup mode="mobile" />
+      </div>
+    </div>
+  );
+}
+
 function TemplatesPage() {
   const [preview, setPreview] = useState<BlogTemplate | null>(null);
   const [mode, setMode] = useState<PreviewMode>("desktop");
@@ -374,8 +425,8 @@ function TemplatesPage() {
           <Card key={tpl.id} className="overflow-hidden">
             <div className="grid lg:grid-cols-[1.85fr_1fr]">
               {/* vitrine: prévia com fotos reais */}
-              <div className="min-w-0 bg-[#efe9fb]/60 p-3 sm:p-5">
-                <TemplateMockup mode="desktop" />
+              <div className="h-[380px] min-w-0 bg-[#efe9fb]/60 p-3 sm:h-[520px] sm:p-5">
+                <ScaledDesktopPreview />
               </div>
               {/* detalhes + botões de loja */}
               <div className="flex flex-col gap-4 p-5">
@@ -431,7 +482,7 @@ function TemplatesPage() {
       </div>
 
       <Dialog open={!!preview} onOpenChange={(open) => !open && setPreview(null)}>
-        <DialogContent className="max-h-[92vh] w-[calc(100vw-1rem)] overflow-y-auto p-4 sm:max-w-6xl sm:p-6">
+        <DialogContent className="flex h-[92dvh] max-h-[92dvh] w-[calc(100vw-1rem)] flex-col overflow-hidden p-4 sm:max-w-6xl sm:p-6">
           <DialogHeader>
             <DialogTitle>{preview?.name} — prévia ao vivo</DialogTitle>
             <DialogDescription>
@@ -439,7 +490,7 @@ function TemplatesPage() {
               instalar e editar passo a passo no blog MonZart.
             </DialogDescription>
           </DialogHeader>
-          <div className="flex justify-center gap-2">
+          <div className="flex shrink-0 justify-center gap-2">
             <Button variant={mode === "desktop" ? "hero" : "outline"} size="sm" onClick={() => setMode("desktop")}>
               <Monitor className="mr-2 h-4 w-4" />
               Desktop
@@ -449,8 +500,10 @@ function TemplatesPage() {
               Celular
             </Button>
           </div>
-          <TemplateMockup mode={mode} />
-          <div className="flex flex-wrap justify-end gap-2 pt-2">
+          <div className="min-h-0 flex-1">
+            {mode === "desktop" ? <ScaledDesktopPreview /> : <MobilePreview />}
+          </div>
+          <div className="flex shrink-0 flex-wrap justify-end gap-2 pt-2">
             <Button variant="ghost" onClick={() => setPreview(null)}>
               <X className="mr-2 h-4 w-4" />
               Fechar
