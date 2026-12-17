@@ -1,5 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useLayoutEffect, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { toast } from "sonner";
+import { getMyRole } from "@/lib/admin.functions";
+import { getOwnerTemplateProDownload } from "@/lib/template-checkout.functions";
 import {
   Eye,
   ShoppingCart,
@@ -431,6 +436,26 @@ function MobilePreview() {
 function TemplatesPage() {
   const [preview, setPreview] = useState<BlogTemplate | null>(null);
   const [mode, setMode] = useState<PreviewMode>("desktop");
+  const [downloadingPro, setDownloadingPro] = useState(false);
+  const fetchRole = useServerFn(getMyRole);
+  const ownerDownload = useServerFn(getOwnerTemplateProDownload);
+  const { data: roleData } = useQuery({
+    queryKey: ["my-role"],
+    queryFn: () => fetchRole(),
+  });
+  const isOwner = roleData?.isAdmin === true;
+
+  async function handleOwnerDownload() {
+    setDownloadingPro(true);
+    try {
+      const { downloadUrl } = await ownerDownload();
+      window.location.href = downloadUrl;
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Falha ao baixar o Template Pro.");
+    } finally {
+      setDownloadingPro(false);
+    }
+  }
 
   return (
     <div className="mx-auto w-full max-w-7xl space-y-6 p-4 sm:p-6">
@@ -499,6 +524,16 @@ function TemplatesPage() {
                       Baixar
                     </a>
                   </Button>
+                  {isOwner && (
+                    <Button
+                      className="h-12 w-full bg-[#673ab7] text-base font-semibold text-white shadow hover:bg-[#5a33aa]"
+                      onClick={handleOwnerDownload}
+                      disabled={downloadingPro}
+                    >
+                      <Download className="mr-2 h-5 w-5" />
+                      {downloadingPro ? "Preparando..." : "Baixar Pro (dono)"}
+                    </Button>
+                  )}
                 </div>
               </div>
             </div>
