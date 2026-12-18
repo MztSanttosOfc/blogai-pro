@@ -35,14 +35,15 @@ export const Route = createFileRoute("/api/public/analytics")({
     try {
       const env = process.env;
       const token = await getToken(env);
-      const [totals, realtime] = await Promise.all([
+      const [totals, realtime, pages] = await Promise.all([
         ga(token, "runReport", { dateRanges: [{ startDate: "2020-01-01", endDate: "today" }], metrics: [{ name: "totalUsers" }, { name: "screenPageViews" }, { name: "sessions" }] }),
         ga(token, "runRealtimeReport", { dimensions: [{ name: "city" }, { name: "region" }], metrics: [{ name: "activeUsers" }] }),
+        ga(token, "runReport", { dateRanges: [{ startDate: "2020-01-01", endDate: "today" }], dimensions: [{ name: "pagePath" }], metrics: [{ name: "screenPageViews" }], limit: 100 }),
       ]);
       const t = totals.rows?.[0]?.metricValues?.map((m: any) => Number(m.value)) ?? [0, 0, 0];
       const cities = (realtime.rows ?? []).map((r: any) => ({ city: r.dimensionValues[0].value, region: r.dimensionValues[1].value, users: Number(r.metricValues[0].value) })).filter((c: any) => c.city && c.city !== "(not set)").sort((a: any, b: any) => b.users - a.users).slice(0, 5);
       const online = (realtime.rows ?? []).reduce((s: number, r: any) => s + Number(r.metricValues[0].value), 0);
-      return Response.json({ online, visitors: t[0], views: t[1], sessions: t[2], cities }, { headers: { "access-control-allow-origin": "*", "cache-control": "public, max-age=60" } });
+      const posts:any={}; (pages.rows??[]).forEach((r:any)=>{posts[r.dimensionValues[0].value]=Number(r.metricValues[0].value)}); return Response.json({ online, visitors: t[0], views: t[1], sessions: t[2], cities, posts }, { headers: { "access-control-allow-origin": "*", "cache-control": "public, max-age=60" } });
     } catch (e: any) {
       return Response.json({ error: "analytics unavailable" }, { status: 500, headers: { "access-control-allow-origin": "*" } });
     }
