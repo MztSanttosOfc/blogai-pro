@@ -84,9 +84,9 @@ const TEMPLATES: BlogTemplate[] = [
     features: [
       "Topo preto com logo central e redes sociais",
       "Destaque grande + grid de posts com foto",
-      "Sidebar com autor, populares e categorias",
+      "Sidebar com sociais, populares e inscrição",
       "Rodapé rico em 4 colunas",
-      "Responsivo para celular",
+      "Menu em pílula com busca + prévia desktop/celular",
       "Cores editáveis no personalizador",
     ],
   },
