@@ -41,16 +41,16 @@ export const Route = createFileRoute("/_authenticated/templates")({
       {
         name: "description",
         content:
-          "Templates Blogger profissionais MonZart: gratuitos e Pro, com prévia ao vivo e tutorial de instalação.",
+          "JM Templates Pro para Blogger: prévia ao vivo desktop e celular, download e tutorial de instalação.",
       },
     ],
   }),
   component: TemplatesPage,
 });
 
-/* Comprar e Baixar levam ao post do template no blog: lá ficam o
-   download grátis, o tutorial completo e a compra do Pro. */
-const TUTORIAL_URL = "https://blog.monzart.com.br/search/label/Templates";
+/* JM Templates Pro: Comprar leva ao post de venda; Baixar baixa o XML direto;
+   a prévia (print ao vivo) vem do blog de teste testetemplatespro1234. */
+const TUTORIAL_URL = "https://blog.monzart.com.br/2026/12/template-monzart-v1-para-blogger.html"; const PREVIEW_URL = "https://testetemplatespro1234.blogspot.com/"; const DOWNLOAD_URL = "https://muse.ai/files/1501703789684194/1695303415385118/im0vlra54ws4a564ji07u0yb/jm-templates-pro.xml";
 
 /* Fotos reais (Unsplash) para a prévia parecer um blog vivo, como numa loja */
 const img = (id: string, w = 900) =>
@@ -76,10 +76,10 @@ type BlogTemplate = {
 
 const TEMPLATES: BlogTemplate[] = [
   {
-    id: "monzart-v1",
-    name: "Template MonZart v1",
+    id: "jm-templates-pro",
+    name: "JM Templates Pro",
     description:
-      "Template Blogger profissional estilo magazine: topo branco com logo, menu e busca, post em destaque com foto grande, grid de posts, sidebar completa e rodapé rico, na identidade roxo/azul MonZart. Responsivo e fácil de editar pelo Layout.",
+      "Template Blogger profissional estilo magazine em preto, branco e cinza: topo com logo central, menu em pílula com busca, slider de destaques, grid de posts, sidebar completa e rodapé rico. Prévia ao vivo desktop e celular do blog de teste, com download direto do XML.",
     badge: "Grátis",
     features: [
       "Topo branco com logo, menu e busca",
@@ -227,7 +227,7 @@ function Sidebar({ belowPosts = false }: { belowPosts?: boolean }) {
 }
 
 function TemplateMockup({ mode }: { mode: PreviewMode }) {
-  const mobile = mode === "mobile";
+  const mobile = mode === "mobile"; return (<iframe src={PREVIEW_URL} title="Prévia ao vivo do JM Templates Pro" loading="lazy" className={mobile ? "block h-full min-h-[640px] w-full border-0 bg-white" : "pointer-events-none block h-[900px] w-full border-0 bg-white"} />);
   return (
     <div
       className={`mx-auto overflow-hidden bg-[#f6f6fa] text-left shadow-xl ring-1 ring-black/10 ${
@@ -465,7 +465,7 @@ function TemplatesPage() {
           Templates
         </h1>
         <p className="text-sm text-muted-foreground">
-          Templates Blogger profissionais para o seu blog. Veja ao vivo, baixe e aprenda a instalar
+          JM Templates Pro para Blogger. Veja a prévia ao vivo desktop e celular, baixe o XML e aprenda a instalar
           e editar no blog MonZart.
         </p>
       </header>
@@ -519,7 +519,7 @@ function TemplatesPage() {
                     </a>
                   </Button>
                   <Button asChild className="h-12 w-full bg-emerald-500 text-base font-semibold text-white shadow hover:bg-emerald-600">
-                    <a href={TUTORIAL_URL} target="_blank" rel="noopener noreferrer">
+                    <a href={DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">
                       <Download className="mr-2 h-5 w-5" />
                       Baixar
                     </a>
@@ -569,7 +569,7 @@ function TemplatesPage() {
               Fechar
             </Button>
             <Button asChild className="h-11 bg-emerald-500 px-6 text-base font-semibold text-white shadow hover:bg-emerald-600">
-              <a href={TUTORIAL_URL} target="_blank" rel="noopener noreferrer">
+              <a href={DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">
                 <Download className="mr-2 h-5 w-5" />
                 Baixar
               </a>
