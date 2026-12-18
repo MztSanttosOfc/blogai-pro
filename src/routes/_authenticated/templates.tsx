@@ -82,7 +82,7 @@ const TEMPLATES: BlogTemplate[] = [
       "Template Blogger profissional estilo magazine em preto, branco e cinza: topo com logo central, menu em pílula com busca, slider de destaques, grid de posts, sidebar completa e rodapé rico. Prévia ao vivo desktop e celular do blog de teste, com download direto do XML.",
     badge: "Grátis",
     features: [
-      "Topo branco com logo, menu e busca",
+      "Topo preto com logo central e redes sociais",
       "Destaque grande + grid de posts com foto",
       "Sidebar com autor, populares e categorias",
       "Rodapé rico em 4 colunas",
