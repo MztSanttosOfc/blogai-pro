@@ -1,0 +1,1364 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:version='2' class='v2' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<meta content='width=device-width,initial-scale=1' name='viewport'/>
+<b:include data='blog' name='all-head-content'/>
+<title><data:blog.pageTitle/></title>
+<b:skin><![CDATA[
+*{box-sizing:border-box}body{margin:0;font-family:Verdana,Geneva,sans-serif;color:#24163f;background-color:#cfc3ef;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 34px,transparent 34px 68px),repeating-linear-gradient(0deg,rgba(92,62,170,.18) 0 34px,transparent 34px 68px)}a{color:#3d2380;text-decoration:none}a:hover{color:#d7263d}img{max-width:100%}
+.topmenu{max-width:1180px;margin:0 auto;padding:10px 18px 0}.topmenu ul{display:flex;flex-wrap:wrap;gap:2px;list-style:none;margin:0;padding:0}.topmenu a{display:block;padding:7px 16px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#2b1b5e;background:rgba(255,255,255,.45);border-radius:6px 6px 0 0}.topmenu a.on,.topmenu a:hover{background:#1d1145;color:#ffd23f}
+.banner{position:relative;overflow:hidden;background:linear-gradient(100deg,#1d1145 0%,#4b238f 55%,#8e44ad 100%);border-top:3px dashed #ffd23f;border-bottom:3px dashed #ffd23f;box-shadow:0 6px 24px rgba(29,17,69,.35)}.banner-in{max-width:1180px;margin:0 auto;padding:34px 18px 26px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:20px}.kicker{display:inline-block;background:#d7263d;color:#fff;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;padding:6px 12px;border-radius:999px;transform:rotate(-2deg)}.banner h1{margin:12px 0 6px;font-family:'Arial Black',Arial,sans-serif;font-size:clamp(38px,6vw,68px);line-height:.95;color:#ffd23f;text-shadow:4px 4px 0 #d7263d,8px 8px 0 rgba(0,0,0,.25)}.banner h1 span{color:#fff}.tagline{display:inline-block;background:rgba(255,255,255,.92);color:#2b1b5e;font-weight:700;font-size:13px;padding:7px 14px;border-radius:999px}.banner .widget h1,.banner .description{display:none}.banner .widget{justify-self:end}.banner .widget img{width:min(430px,100%);height:360px!important;object-fit:cover;object-position:top;border:6px solid #ffd23f;border-radius:46% 54% 52% 48%/38% 42% 58% 62%;box-shadow:10px 12px 0 rgba(215,38,61,.85);transform:rotate(2deg)}
+.strip{max-width:1180px;margin:0 auto;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:14px}.social{display:flex;gap:8px}.social a{width:36px;height:36px;display:grid;place-items:center;background:#1d1145;color:#ffd23f;font-weight:900;border-radius:8px;box-shadow:3px 3px 0 #d7263d}.search{display:flex;background:#fff;border:2px solid #4b238f;border-radius:999px;overflow:hidden}.search input{border:0;padding:9px 14px;width:200px;font:inherit;font-size:13px}.search button{border:0;background:#d7263d;color:#fff;padding:0 16px;font-weight:800;cursor:pointer}
+.frame{max-width:1180px;margin:6px auto 34px;background:#fff;border:10px solid #a98fe0;outline:3px dashed #ffd23f;outline-offset:-16px;box-shadow:0 18px 44px rgba(29,17,69,.35);padding:26px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:26px;align-items:start}
+.slider{position:relative;border:4px solid #2b1b5e;border-radius:14px;overflow:hidden;background:#1d1145;min-height:300px;margin-bottom:22px;box-shadow:7px 7px 0 #ffd23f}.slide{display:none}.slide.on{display:block}.slide img{width:100%;height:340px;object-fit:cover;display:block;opacity:.92}.slide-cap{position:absolute;left:0;right:0;bottom:0;padding:34px 20px 18px;background:linear-gradient(transparent,rgba(20,10,50,.92));color:#fff}.slide-cap b{display:inline-block;background:#d7263d;padding:3px 9px;border-radius:4px;font-size:10px;letter-spacing:.16em;text-transform:uppercase}.slide-cap h2{margin:7px 0 0;font-size:26px}.slide-cap a{color:#ffd23f}.sbtn{position:absolute;top:38%;z-index:3;width:40px;height:40px;border:0;border-radius:50%;background:#ffd23f;color:#1d1145;font-size:22px;font-weight:900;cursor:pointer;box-shadow:3px 3px 0 #d7263d}.sprev{left:12px}.snext{right:12px}.dots{position:absolute;top:12px;right:14px;z-index:3;display:flex;gap:6px}.dots button{width:11px;height:11px;border-radius:50%;border:2px solid #fff;background:transparent;cursor:pointer;padding:0}.dots button.on{background:#ffd23f}
+.posts{display:grid;grid-template-columns:1fr 1fr;gap:22px}.card{position:relative;border:2px solid #c9b8f2;border-radius:12px;overflow:hidden;background:#fbfaff;display:flex;flex-direction:column}.card:first-child{grid-column:1/-1}.card h2{margin:0;background:linear-gradient(90deg,#e3d9ff,#f3efff);border-bottom:2px dashed #a98fe0;padding:13px 46px 13px 16px;font-size:19px;line-height:1.25}.card:first-child h2{font-size:25px}.bubble{position:absolute;top:8px;right:10px;background:#d7263d;color:#fff;font-size:12px;font-weight:800;padding:6px 9px;border-radius:999px;z-index:2}.thumb{display:block}.thumb img{width:100%;height:210px;object-fit:cover;display:block}.card:first-child .thumb img{height:330px}.excerpt{padding:14px 16px;font-size:13.5px;line-height:1.65;color:#4a3a6b;flex:1}.meta{background:#24163f;color:#e9e2ff;font-size:11px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px 12px}.meta a{color:#ffd23f}.read{font-weight:800}
+.itempage h1{font-size:34px;line-height:1.15;margin:4px 0 10px}.itempage .body{line-height:1.8;font-size:15.5px}.itempage .body img{border-radius:12px}.comments{margin-top:28px;border-top:3px dashed #a98fe0;padding-top:16px}.comments iframe{width:100%;min-height:320px;border:0}
+.pager{display:flex;justify-content:space-between;margin-top:24px;font-weight:800}.pager a{background:#ffd23f;padding:9px 16px;border-radius:999px;box-shadow:3px 3px 0 #d7263d}
+.sidebar .widget{background:#f1ebff;border:2px solid #c9b8f2;border-radius:12px;padding:16px;margin-bottom:22px}.sidebar .widget>h2,.footcol h3{margin:-16px -16px 14px;background:#24163f;color:#ffd23f;font-size:14px;letter-spacing:.08em;text-transform:uppercase;padding:11px 16px;border-radius:10px 10px 0 0}.sidebar ul{list-style:none;margin:0;padding:0}.sidebar li{padding:8px 0;border-bottom:1px dashed #b7a3e8;font-size:13px}.sidebar .item-thumbnail{float:left;margin:0 10px 6px 0}.sidebar .item-thumbnail img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:2px solid #ffd23f}.sidebar .item-title{font-weight:700}.sidebar .item-snippet{font-size:11.5px;color:#5b4a85}.widget-content{overflow:hidden}.label-size{display:inline-block;background:#fff;border:1px solid #a98fe0;border-radius:999px;padding:4px 10px;margin:0 5px 7px 0;font-size:12px}
+.footer{margin-top:30px;border-top:4px dashed #a98fe0;padding-top:24px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px}.footcol{background:#f1ebff;border:2px solid #c9b8f2;border-radius:12px;padding:16px;font-size:13px;line-height:1.7}.footcol h3{margin:-16px -16px 12px}.footcol ul{list-style:none;margin:0;padding:0}.footcol li{padding:5px 0;border-bottom:1px dashed #b7a3e8}.footcol .widget{margin:0}.footcol .widget>h2{display:none}.copy{text-align:center;font-size:12px;color:#5b4a85;padding:20px 6px 2px}
+@media(max-width:900px){.banner-in{grid-template-columns:1fr;text-align:center}.banner .widget{justify-self:center}.banner .widget img{width:min(320px,88vw)}.layout{grid-template-columns:1fr}.footer{grid-template-columns:1fr}.frame{margin:6px 10px 26px;padding:16px;border-width:6px}.strip{flex-direction:column}.search input{width:62vw}}
+@media(max-width:600px){.posts{grid-template-columns:1fr}.card:first-child .thumb img,.slide img{height:230px}.topmenu a{padding:7px 10px;font-size:11px}.banner h1{font-size:42px}.itempage h1{font-size:27px}}
+
+]]></b:skin>
+</head>
+<body>
+<nav class='topmenu'><ul>
+<li><a class='on' expr:href='data:blog.homepageUrl'>Início</a></li>
+<li><a href='/search?q=personagens'>Personagens</a></li>
+<li><a href='/search?q=miss%C3%B5es'>Missões</a></li>
+<li><a href='/search?q=epis%C3%B3dios'>Episódios</a></li>
+<li><a href='/search?q=equipe'>Equipe</a></li>
+<li><a href='/search?q=teste'>Testes</a></li>
+</ul></nav>
+<header class='banner'><div class='banner-in'>
+<div><span class='kicker'>Titãs, atacar!</span>
+<h1>JOVENS <span>TITÃS</span></h1>
+<span class='tagline'>Robin &#8226; Estelar &#8226; Ravena &#8226; Mutano &#8226; Ciborgue</span></div>
+<b:section id='header-sec' maxwidgets='1' showaddelement='no'>
+  <b:widget id='Header1' locked='true' title='Teste  (Cabeçalho)' type='Header'>
+    <b:widget-settings>
+      <b:widget-setting name='displayUrl'>https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEipGEGZ7R3FoePOfEPTNqAWYM2D0IzbRbN6kco2F5cOYQHZhPPiYC-ZDOsytOtrcLNmhrfxk0B2Ifi9v-Rd5CRDdj5fO_VnD7KQ3TsvNGg3xIn2XKjOxgvG-l3mWJ0ML9l6LrUqYxwF5e0kyxD9Iz0_0c6vSs2cGivlp92w3Vc10V1ttKd99_S5ETUWZDJx/s1024/1001332954_1_524i.jpg</b:widget-setting>
+      <b:widget-setting name='displayHeight'>1024</b:widget-setting>
+      <b:widget-setting name='sectionWidth'>-1</b:widget-setting>
+      <b:widget-setting name='useImage'>true</b:widget-setting>
+      <b:widget-setting name='shrinkToFit'>false</b:widget-setting>
+      <b:widget-setting name='imagePlacement'>REPLACE</b:widget-setting>
+      <b:widget-setting name='displayWidth'>1024</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+
+  <b:if cond='data:useImage'>
+    <b:if cond='data:imagePlacement == &quot;BEHIND&quot;'>
+      <!--
+      Show image as background to text. You can't really calculate the width
+      reliably in JS because margins are not taken into account by any of
+      clientWidth, offsetWidth or scrollWidth, so we don't force a minimum
+      width if the user is using shrink to fit.
+      This results in a margin-width's worth of pixels being cropped. If the
+      user is not using shrink to fit then we expand the header.
+      -->
+      <b:if cond='data:mobile'>
+        <div id='header-inner'>
+          <div class='titlewrapper' style='background: transparent'>
+            <h1 class='title' style='background: transparent; border-width: 0px'>
+              <b:include name='title'/>
+            </h1>
+          </div>
+          <b:include name='description'/>
+        </div>
+      <b:else/>
+        <b:with value='data:shrinkToFit ? &quot;background-size: 100%;&quot; : &quot;&quot;' var='backgroundSizeStyle'>
+        <div expr:style='&quot;background-image: url(\&quot;&quot; + data:sourceUrl + &quot;\&quot;); &quot;                      + &quot;background-position: &quot;                      + data:backgroundPositionStyleStr + &quot;; &quot;                      + data:widthStyleStr                      + data:heightStyleStr                      + &quot;background-repeat: no-repeat; &quot;                      + data:backgroundSizeStyle' id='header-inner'>
+          <div class='titlewrapper' style='background: transparent'>
+            <h1 class='title' style='background: transparent; border-width: 0px'>
+              <b:include name='title'/>
+            </h1>
+          </div>
+          <b:include name='description'/>
+        </div>
+        </b:with>
+      </b:if>
+    <b:else/>
+      <!--Show the image only-->
+      <div id='header-inner'>
+        <a expr:href='data:blog.homepageUrl' style='display: block'>
+          <img expr:alt='data:title' expr:height='data:height' expr:id='data:widget.instanceId + &quot;_headerimg&quot;' expr:src='data:sourceUrl' expr:width='data:width' style='display: block'>
+            <b:attr cond='data:shrinkToFit' name='class' value='header-widget-img-shrink-to-fit'/>
+        </img>
+        </a>
+        <!--Show the description-->
+        <b:if cond='data:imagePlacement == &quot;BEFORE_DESCRIPTION&quot;'>
+          <b:include name='description'/>
+        </b:if>
+      </div>
+    </b:if>
+  <b:else/>
+    <!--No header image -->
+    <div id='header-inner'>
+      <div class='titlewrapper'>
+        <h1 class='title'>
+          <b:include name='title'/>
+        </h1>
+      </div>
+      <b:include name='description'/>
+    </div>
+  </b:if>
+  <b:include cond='data:shrinkToFit and data:imagePlacement != &quot;BEHIND&quot;' name='shrinkToFitStyle'/>
+</b:includable>
+    <b:includable id='description'>
+  <div class='descriptionwrapper'>
+    <p class='description'><span><data:description/></span></p>
+  </div>
+</b:includable>
+    <b:includable id='shrinkToFitStyle'>
+  <style type='text/css'>
+    .header-widget-img-shrink-to-fit {
+      max-width: 100%;
+      height: auto;
+      object-fit: scale-down;
+    }
+  </style>
+</b:includable>
+    <b:includable id='title'>
+  <b:tag cond='data:blog.url != data:blog.homepageUrl' expr:href='data:blog.homepageUrl' name='a'>
+    <data:title/>
+  </b:tag>
+</b:includable>
+  </b:widget>
+</b:section>
+</div></header>
+<div class='strip'>
+<div class='social'><a aria-label='Facebook' href='#'>f</a><a aria-label='X' href='#'>X</a><a aria-label='YouTube' href='#'>&#9654;</a><a aria-label='Instagram' href='#'>&#9678;</a></div>
+<form action='/search' class='search' method='get'><input name='q' placeholder='Buscar no blog...' type='text'/><button type='submit'>Buscar</button></form>
+</div>
+<div class='frame'>
+<div class='layout'>
+<main>
+<b:section class='main' id='main' maxwidgets='1' showaddelement='no'>
+  <b:widget id='Blog1' locked='true' title='Postagens no blog' type='Blog' version='1'>
+    <b:widget-settings>
+      <b:widget-setting name='showDateHeader'>true</b:widget-setting>
+      <b:widget-setting name='showShareButtons'>true</b:widget-setting>
+      <b:widget-setting name='authorLabel'>By</b:widget-setting>
+      <b:widget-setting name='showCommentLink'>true</b:widget-setting>
+      <b:widget-setting name='showAuthor'>false</b:widget-setting>
+      <b:widget-setting name='style.unittype'>TextAndImage</b:widget-setting>
+      <b:widget-setting name='reactionsLabel'/>
+      <b:widget-setting name='showAuthorProfile'>false</b:widget-setting>
+      <b:widget-setting name='style.layout'>1x1</b:widget-setting>
+      <b:widget-setting name='showLabels'>true</b:widget-setting>
+      <b:widget-setting name='showLocation'>true</b:widget-setting>
+      <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+      <b:widget-setting name='postsPerAd'>3</b:widget-setting>
+      <b:widget-setting name='showBacklinks'>false</b:widget-setting>
+      <b:widget-setting name='showInlineAds'>true</b:widget-setting>
+      <b:widget-setting name='showReactions'>false</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main' var='top'>
+<b:if cond='data:blog.pageType == &quot;item&quot; or data:blog.pageType == &quot;static_page&quot;'>
+<b:loop values='data:posts' var='post'><b:include data='post' name='post'/></b:loop>
+<b:else/>
+<div class='posts'><b:loop values='data:posts' var='post'><b:include data='post' name='post'/></b:loop></div>
+</b:if>
+<div class='pager'><b:if cond='data:newerPageUrl'><a expr:href='data:newerPageUrl'>&#8249; Mais recentes</a></b:if><b:if cond='data:olderPageUrl'><a expr:href='data:olderPageUrl'>Mais antigas &#8250;</a></b:if></div>
+</b:includable>
+    <b:includable id='backlinkDeleteIcon' var='backlink'/>
+    <b:includable id='backlinks' var='post'/>
+    <b:includable id='comment-form' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <b:if cond='data:mobile'>
+      <h4 id='comment-post-message'>
+        <a expr:id='data:widget.instanceId + &quot;_comment-editor-toggle-link&quot;' href='javascript:void(0)'><data:postCommentMsg/></a></h4>
+      <p><data:blogCommentMessage/></p>
+      <data:blogTeamBlogMessage/>
+      <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+      <iframe allowtransparency='true' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight' frameborder='0' id='comment-editor' name='comment-editor' src='' style='display: none' width='100%'/>
+    <b:else/>
+      <h4 id='comment-post-message'><data:postCommentMsg/></h4>
+      <p><data:blogCommentMessage/></p>
+      <data:blogTeamBlogMessage/>
+      <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+      <iframe allowtransparency='true' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    </b:if>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+    <b:includable id='commentDeleteIcon' var='comment'>
+  <span expr:class='&quot;item-control &quot; + data:comment.adminClass'>
+    <b:if cond='data:showCmtPopup'>
+      <div class='goog-toggle-button'>
+        <div class='goog-inline-block comment-action-icon'/>
+      </div>
+    <b:else/>
+      <a class='comment-delete' expr:href='data:comment.deleteUrl' expr:title='data:top.deleteCommentMsg'>
+        <img src='https://resources.blogblog.com/img/icon_delete13.gif'/>
+      </a>
+    </b:if>
+  </span>
+</b:includable>
+    <b:includable id='comment_count_picker' var='post'>
+  <a class='comment-link' expr:href='data:post.addCommentUrl' expr:onclick='data:post.addCommentOnclick'>
+    <data:post.commentLabelFull/>:
+  </a>
+</b:includable>
+    <b:includable id='comment_picker' var='post'>
+  <b:if cond='data:post.showThreadedComments'>
+    <b:include data='post' name='threaded_comments'/>
+  <b:else/>
+    <b:include data='post' name='comments'/>
+  </b:if>
+</b:includable>
+    <b:includable id='comments' var='post'>
+  <div class='comments' id='comments'>
+    <a name='comments'/>
+    <b:if cond='data:post.allowComments'>
+      <h4><data:post.commentLabelFull/>:</h4>
+
+      <b:if cond='data:post.commentPagingRequired'>
+        <span class='paging-control-container'>
+          <b:if cond='data:post.hasOlderLinks'>
+            <a expr:class='data:post.oldLinkClass' expr:href='data:post.oldestLinkUrl'><data:post.oldestLinkText/></a>
+              &#160;
+            <a expr:class='data:post.oldLinkClass' expr:href='data:post.olderLinkUrl'><data:post.olderLinkText/></a>
+              &#160;
+          </b:if>
+
+          <data:post.commentRangeText/>
+
+          <b:if cond='data:post.hasNewerLinks'>
+            &#160;
+            <a expr:class='data:post.newLinkClass' expr:href='data:post.newerLinkUrl'><data:post.newerLinkText/></a>
+            &#160;
+            <a expr:class='data:post.newLinkClass' expr:href='data:post.newestLinkUrl'><data:post.newestLinkText/></a>
+          </b:if>
+        </span>
+      </b:if>
+
+      <div expr:id='data:widget.instanceId + &quot;_comments-block-wrapper&quot;'>
+        <dl expr:class='data:post.avatarIndentClass' id='comments-block'>
+          <b:loop values='data:post.comments' var='comment'>
+            <dt expr:class='&quot;comment-author &quot; + data:comment.authorClass' expr:id='data:comment.anchorName'>
+              <b:if cond='data:comment.favicon'>
+                <img expr:src='data:comment.favicon' height='16px' style='margin-bottom:-2px;' width='16px'/>
+              </b:if>
+              <a expr:name='data:comment.anchorName'/>
+              <b:if cond='data:blog.enabledCommentProfileImages'>
+                <data:comment.authorAvatarImage/>
+              </b:if>
+              <b:if cond='data:comment.authorUrl'>
+                <a expr:href='data:comment.authorUrl' rel='nofollow'><data:comment.author/></a>
+              <b:else/>
+                <data:comment.author/>
+              </b:if>
+              <data:commentPostedByMsg/>
+            </dt>
+            <dd class='comment-body' expr:id='data:widget.instanceId + data:comment.cmtBodyIdPostfix'>
+              <b:if cond='data:comment.isDeleted'>
+                <span class='deleted-comment'><data:comment.body/></span>
+              <b:else/>
+                <p>
+                  <data:comment.body/>
+                </p>
+              </b:if>
+            </dd>
+            <dd class='comment-footer'>
+              <span class='comment-timestamp'>
+                <a expr:href='data:comment.url' title='comment permalink'>
+                  <data:comment.timestamp/>
+                </a>
+                <b:include data='comment' name='commentDeleteIcon'/>
+              </span>
+            </dd>
+          </b:loop>
+        </dl>
+      </div>
+
+      <b:if cond='data:post.commentPagingRequired'>
+        <span class='paging-control-container'>
+          <a expr:class='data:post.oldLinkClass' expr:href='data:post.oldestLinkUrl'>
+            <data:post.oldestLinkText/>
+          </a>
+          <a expr:class='data:post.oldLinkClass' expr:href='data:post.olderLinkUrl'>
+            <data:post.olderLinkText/>
+          </a>
+          &#160;
+          <data:post.commentRangeText/>
+          &#160;
+          <a expr:class='data:post.newLinkClass' expr:href='data:post.newerLinkUrl'>
+            <data:post.newerLinkText/>
+          </a>
+          <a expr:class='data:post.newLinkClass' expr:href='data:post.newestLinkUrl'>
+            <data:post.newestLinkText/>
+          </a>
+        </span>
+      </b:if>
+
+      <p class='comment-footer'>
+        <b:if cond='data:post.embedCommentForm'>
+          <b:if cond='data:post.allowNewComments'>
+            <b:include data='post' name='comment-form'/>
+          <b:else/>
+            <data:post.noNewCommentsText/>
+          </b:if>
+        <b:elseif cond='data:post.allowComments'/>
+          <a expr:href='data:post.addCommentUrl' expr:onclick='data:post.addCommentOnclick'><data:postCommentMsg/></a>
+        </b:if>
+      </p>
+    </b:if>
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='true' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+
+  </div>
+</b:includable>
+    <b:includable id='feedLinks'>
+  <b:if cond='data:blog.pageType != &quot;item&quot;'> <!-- Blog feed links -->
+    <b:if cond='data:feedLinks'>
+      <div class='blog-feeds'>
+        <b:include data='feedLinks' name='feedLinksBody'/>
+      </div>
+    </b:if>
+
+  <b:else/> <!--Post feed links -->
+    <div class='post-feeds'>
+      <b:loop values='data:posts' var='post'>
+        <b:include cond='data:post.allowComments and data:post.feedLinks' data='post.feedLinks' name='feedLinksBody'/>
+      </b:loop>
+    </div>
+  </b:if>
+</b:includable>
+    <b:includable id='feedLinksBody' var='links'>
+  <div class='feed-links'>
+  <data:feedLinksMsg/>
+  <b:loop values='data:links' var='f'>
+     <a class='feed-link' expr:href='data:f.url' expr:type='data:f.mimeType' target='_blank'><data:f.name/> (<data:f.feedType/>)</a>
+  </b:loop>
+  </div>
+</b:includable>
+    <b:includable id='iframe_comments' var='post'>
+  <!-- G+ comments, no longer available. The includable is retained for backwards-compatibility. -->
+</b:includable>
+    <b:includable id='mobile-index-post' var='post'>
+  <div class='mobile-date-outer date-outer'>
+    <b:if cond='data:post.dateHeader'>
+      <div class='date-header'>
+        <span><data:post.dateHeader/></span>
+      </div>
+    </b:if>
+
+    <div class='mobile-post-outer'>
+      <a expr:href='data:post.url'>
+        <h3 class='mobile-index-title entry-title' itemprop='name'>
+          <data:post.title/>
+        </h3>
+
+        <div class='mobile-index-arrow'>&amp;rsaquo;</div>
+
+        <div class='mobile-index-contents'>
+          <b:if cond='data:post.thumbnailUrl'>
+            <div class='mobile-index-thumbnail'>
+              <div class='Image'>
+                <img expr:src='data:post.thumbnailUrl'/>
+              </div>
+            </div>
+          </b:if>
+
+          <div class='post-body'>
+            <b:if cond='data:post.snippet'><data:post.snippet/></b:if>
+          </div>
+        </div>
+
+        <div style='clear: both;'/>
+      </a>
+
+      <div class='mobile-index-comment'>
+        <b:include cond='data:blog.pageType != &quot;static_page&quot;                          and data:post.allowComments                          and data:post.numComments != 0' data='post' name='comment_count_picker'/>
+      </div>
+    </div>
+  </div>
+</b:includable>
+    <b:includable id='mobile-main' var='top'>
+    <!-- posts -->
+    <div class='blog-posts hfeed'>
+
+      <b:include data='top' name='status-message'/>
+
+      <b:if cond='data:blog.pageType == &quot;index&quot;'>
+        <b:loop values='data:posts' var='post'>
+          <b:include data='post' name='mobile-index-post'/>
+        </b:loop>
+      <b:else/>
+        <b:loop values='data:posts' var='post'>
+          <b:include data='post' name='mobile-post'/>
+        </b:loop>
+      </b:if>
+    </div>
+
+   <b:include name='mobile-nextprev'/>
+</b:includable>
+    <b:includable id='mobile-nextprev'>
+  <div class='blog-pager' id='blog-pager'>
+    <b:if cond='data:newerPageUrl'>
+      <div class='mobile-link-button' id='blog-pager-newer-link'>
+      <a class='blog-pager-newer-link' expr:href='data:newerPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-newer-link&quot;' expr:title='data:newerPageTitle'>&amp;lsaquo;</a>
+      </div>
+    </b:if>
+
+    <b:if cond='data:olderPageUrl'>
+      <div class='mobile-link-button' id='blog-pager-older-link'>
+      <a class='blog-pager-older-link' expr:href='data:olderPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-older-link&quot;' expr:title='data:olderPageTitle'>&amp;rsaquo;</a>
+      </div>
+    </b:if>
+
+    <div class='mobile-link-button' id='blog-pager-home-link'>
+    <a class='home-link' expr:href='data:blog.homepageUrl'><data:homeMsg/></a>
+    </div>
+
+    <div class='mobile-desktop-link'>
+      <a class='home-link' expr:href='data:desktopLinkUrl'><data:desktopLinkMsg/></a>
+    </div>
+
+  </div>
+  <div class='clear'/>
+</b:includable>
+    <b:includable id='mobile-post' var='post'>
+  <div class='date-outer'>
+    <b:if cond='data:post.dateHeader'>
+      <h2 class='date-header'><span><data:post.dateHeader/></span></h2>
+    </b:if>
+    <div class='date-posts'>
+      <div class='post-outer'>
+
+        <div class='post hentry uncustomized-post-template' itemscope='itemscope' itemtype='http://schema.org/BlogPosting'>
+          <b:if cond='data:post.thumbnailUrl'>
+            <meta expr:content='data:post.thumbnailUrl' itemprop='image_url'/>
+          </b:if>
+          <meta expr:content='data:blog.blogId' itemprop='blogId'/>
+          <meta expr:content='data:post.id' itemprop='postId'/>
+
+          <a expr:name='data:post.id'/>
+          <b:if cond='data:post.title'>
+            <h3 class='post-title entry-title' itemprop='name'>
+              <b:if cond='data:post.link'>
+                <a expr:href='data:post.link'><data:post.title/></a>
+              <b:elseif cond='data:post.url and data:blog.url != data:post.url'/>
+                <a expr:href='data:post.url'><data:post.title/></a>
+              <b:else/>
+                <data:post.title/>
+              </b:if>
+            </h3>
+          </b:if>
+
+          <div class='post-header'>
+            <div class='post-header-line-1'/>
+          </div>
+
+          <div class='post-body entry-content' expr:id='&quot;post-body-&quot; + data:post.id' itemprop='articleBody'>
+            <data:post.body/>
+            <div style='clear: both;'/> <!-- clear for photos floats -->
+          </div>
+
+          <div class='post-footer'>
+            <div class='post-footer-line post-footer-line-1'>
+              <span class='post-author vcard'>
+                <b:if cond='data:top.showAuthor'>
+                  <b:if cond='data:post.authorProfileUrl'>
+                    <span class='fn' itemprop='author' itemscope='itemscope' itemtype='http://schema.org/Person'>
+                      <meta expr:content='data:post.authorProfileUrl' itemprop='url'/>
+                      <a expr:href='data:post.authorProfileUrl' rel='author' title='author profile'>
+                        <span itemprop='name'><data:post.author/></span>
+                      </a>
+                    </span>
+                  <b:else/>
+                    <span class='fn' itemprop='author' itemscope='itemscope' itemtype='http://schema.org/Person'>
+                      <span itemprop='name'><data:post.author/></span>
+                    </span>
+                  </b:if>
+                </b:if>
+              </span>
+
+              <span class='post-timestamp'>
+                <b:if cond='data:top.showTimestamp'>
+                  <data:top.timestampLabel/>
+                  <b:if cond='data:post.url'>
+                    <meta expr:content='data:post.url.canonical' itemprop='url'/>
+                    <a class='timestamp-link' expr:href='data:post.url' rel='bookmark' title='permanent link'><abbr class='published' expr:title='data:post.timestampISO8601' itemprop='datePublished'><data:post.timestamp/></abbr></a>
+                  </b:if>
+                </b:if>
+              </span>
+
+              <span class='post-comment-link'>
+                <b:include cond='data:blog.pageType not in {&quot;item&quot;,&quot;static_page&quot;}                                  and data:post.allowComments' data='post' name='comment_count_picker'/>
+              </span>
+            </div>
+
+            <div class='post-footer-line post-footer-line-2'>
+              <b:if cond='data:top.showMobileShare'>
+                <div class='mobile-link-button goog-inline-block' id='mobile-share-button'>
+                  <a href='javascript:void(0);'><data:shareMsg/></a>
+                </div>
+              </b:if>
+            </div>
+
+          </div>
+        </div>
+
+        <b:include cond='data:blog.pageType in {&quot;static_page&quot;,&quot;item&quot;}' data='post' name='comment_picker'/>
+      </div>
+    </div>
+  </div>
+</b:includable>
+    <b:includable id='nextprev'>
+  <div class='blog-pager' id='blog-pager'>
+    <b:if cond='data:newerPageUrl'>
+      <span id='blog-pager-newer-link'>
+      <a class='blog-pager-newer-link' expr:href='data:newerPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-newer-link&quot;' expr:title='data:newerPageTitle'><data:newerPageTitle/></a>
+      </span>
+    </b:if>
+
+    <b:if cond='data:olderPageUrl'>
+      <span id='blog-pager-older-link'>
+      <a class='blog-pager-older-link' expr:href='data:olderPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-older-link&quot;' expr:title='data:olderPageTitle'><data:olderPageTitle/></a>
+      </span>
+    </b:if>
+
+    <a class='home-link' expr:href='data:blog.homepageUrl'><data:homeMsg/></a>
+
+    <b:if cond='data:mobileLinkUrl'>
+      <div class='blog-mobile-link'>
+        <a expr:href='data:mobileLinkUrl'><data:mobileLinkMsg/></a>
+      </div>
+    </b:if>
+
+  </div>
+  <div class='clear'/>
+</b:includable>
+    <b:includable id='post' var='post'>
+<b:if cond='data:blog.pageType == &quot;item&quot; or data:blog.pageType == &quot;static_page&quot;'>
+<article class='itempage'><h1><data:post.title/></h1>
+<div class='meta'><span>Por <data:post.author/></span><span><data:post.timestamp/></span><b:if cond='data:post.labels'><span>Marcadores: <b:loop values='data:post.labels' var='label'><a expr:href='data:label.url'><data:label.name/></a> </b:loop></span></b:if></div>
+<div class='body'><data:post.body/></div>
+<b:if cond='data:post.allowComments'><section class='comments' id='comments'><h2>Comentários</h2><data:post.commentHtml/><iframe expr:src='data:post.commentFormIframeSrc' title='Formulário de comentários'/></section></b:if>
+</article>
+<b:else/>
+<article class='card'>
+<a class='bubble' expr:href='data:post.url + &quot;#comments&quot;'>💬 <data:post.numComments/></a>
+<h2><a expr:href='data:post.url'><data:post.title/></a></h2>
+<b:if cond='data:post.firstImageUrl'><a class='thumb' expr:href='data:post.url'><img expr:alt='data:post.title' expr:src='resizeImage(data:post.firstImageUrl, 800, &quot;16:9&quot;)'/></a></b:if>
+<div class='excerpt'><data:post.snippet/> <a class='read' expr:href='data:post.url'>Leia mais &#8250;</a></div>
+<div class='meta'><span>&#9998; <data:post.author/></span><span>&#9719; <data:post.timestamp/></span><b:if cond='data:post.labels'><span>🏷 <b:loop values='data:post.labels' var='label'><a expr:href='data:label.url'><data:label.name/></a> </b:loop></span></b:if></div>
+</article>
+</b:if>
+</b:includable>
+    <b:includable id='postQuickEdit' var='post'>
+  <b:if cond='data:post.editUrl'>
+    <span expr:class='&quot;item-control &quot; + data:post.adminClass'>
+      <a expr:href='data:post.editUrl' expr:title='data:top.editPostMsg'>
+        <img alt='' class='icon-action' height='18' src='https://resources.blogblog.com/img/icon18_edit_allbkg.gif' width='18'/>
+      </a>
+    </span>
+  </b:if>
+</b:includable>
+    <b:includable id='shareButtons' var='post'>
+  <b:if cond='data:top.showEmailButton'><a class='goog-inline-block share-button sb-email' expr:href='data:post.sharePostUrl + &quot;&amp;target=email&quot;' expr:title='data:top.emailThisMsg' target='_blank'><span class='share-button-link-text'><data:top.emailThisMsg/></span></a></b:if><b:if cond='data:top.showBlogThisButton'><a class='goog-inline-block share-button sb-blog' expr:href='data:post.sharePostUrl + &quot;&amp;target=blog&quot;' expr:onclick='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=270,width=475\&quot;); return false;&quot;' expr:title='data:top.blogThisMsg' target='_blank'><span class='share-button-link-text'><data:top.blogThisMsg/></span></a></b:if><b:if cond='data:top.showTwitterButton'><a class='goog-inline-block share-button sb-twitter' expr:href='data:post.sharePostUrl + &quot;&amp;target=twitter&quot;' expr:title='data:top.shareToTwitterMsg' target='_blank'><span class='share-button-link-text'><data:top.shareToTwitterMsg/></span></a></b:if><b:if cond='data:top.showFacebookButton'><a class='goog-inline-block share-button sb-facebook' expr:href='data:post.sharePostUrl + &quot;&amp;target=facebook&quot;' expr:onclick='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=430,width=640\&quot;); return false;&quot;' expr:title='data:top.shareToFacebookMsg' target='_blank'><span class='share-button-link-text'><data:top.shareToFacebookMsg/></span></a></b:if><b:if cond='data:top.showPinterestButton'><a class='goog-inline-block share-button sb-pinterest' expr:href='data:post.sharePostUrl + &quot;&amp;target=pinterest&quot;' expr:title='data:top.shareToPinterestMsg' target='_blank'><span class='share-button-link-text'><data:top.shareToPinterestMsg/></span></a></b:if>
+</b:includable>
+    <b:includable id='status-message'>
+  <b:if cond='data:navMessage'>
+  <div class='status-msg-wrap'>
+    <div class='status-msg-body'>
+      <data:navMessage/>
+    </div>
+    <div class='status-msg-border'>
+      <div class='status-msg-bg'>
+        <div class='status-msg-hidden'><data:navMessage/></div>
+      </div>
+    </div>
+  </div>
+  <div style='clear: both;'/>
+  </b:if>
+</b:includable>
+    <b:includable id='threaded-comment-form' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <b:if cond='data:mobile'>
+      <p><data:blogCommentMessage/></p>
+      <data:blogTeamBlogMessage/>
+      <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+      <iframe allowtransparency='true' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight' frameborder='0' id='comment-editor' name='comment-editor' src='' style='display: none' width='100%'/>
+    <b:else/>
+      <p><data:blogCommentMessage/></p>
+      <data:blogTeamBlogMessage/>
+      <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+      <iframe allowtransparency='true' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    </b:if>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+    <b:includable id='threaded_comment_js' var='post'>
+  <script async='async' expr:src='data:post.commentSrc' type='text/javascript'/>
+
+  <script type='text/javascript'>
+    (function() {
+      var items = <data:post.commentJso/>;
+      var msgs = <data:post.commentMsgs/>;
+      var config = <data:post.commentConfig/>;
+
+// <![CDATA[
+      var cursor = null;
+      if (items && items.length > 0) {
+        cursor = parseInt(items[items.length - 1].timestamp) + 1;
+      }
+
+      var bodyFromEntry = function(entry) {
+        var text = (entry &&
+                    ((entry.content && entry.content.$t) ||
+                     (entry.summary && entry.summary.$t))) ||
+            '';
+        if (entry && entry.gd$extendedProperty) {
+          for (var k in entry.gd$extendedProperty) {
+            if (entry.gd$extendedProperty[k].name == 'blogger.contentRemoved') {
+              return '<span class="deleted-comment">' + text + '</span>';
+            }
+          }
+        }
+        return text;
+      }
+
+      var parse = function(data) {
+        cursor = null;
+        var comments = [];
+        if (data && data.feed && data.feed.entry) {
+          for (var i = 0, entry; entry = data.feed.entry[i]; i++) {
+            var comment = {};
+            // comment ID, parsed out of the original id format
+            var id = /blog-(\d+).post-(\d+)/.exec(entry.id.$t);
+            comment.id = id ? id[2] : null;
+            comment.body = bodyFromEntry(entry);
+            comment.timestamp = Date.parse(entry.published.$t) + '';
+            if (entry.author && entry.author.constructor === Array) {
+              var auth = entry.author[0];
+              if (auth) {
+                comment.author = {
+                  name: (auth.name ? auth.name.$t : undefined),
+                  profileUrl: (auth.uri ? auth.uri.$t : undefined),
+                  avatarUrl: (auth.gd$image ? auth.gd$image.src : undefined)
+                };
+              }
+            }
+            if (entry.link) {
+              if (entry.link[2]) {
+                comment.link = comment.permalink = entry.link[2].href;
+              }
+              if (entry.link[3]) {
+                var pid = /.*comments\/default\/(\d+)\?.*/.exec(entry.link[3].href);
+                if (pid && pid[1]) {
+                  comment.parentId = pid[1];
+                }
+              }
+            }
+            comment.deleteclass = 'item-control blog-admin';
+            if (entry.gd$extendedProperty) {
+              for (var k in entry.gd$extendedProperty) {
+                if (entry.gd$extendedProperty[k].name == 'blogger.itemClass') {
+                  comment.deleteclass += ' ' + entry.gd$extendedProperty[k].value;
+                } else if (entry.gd$extendedProperty[k].name == 'blogger.displayTime') {
+                  comment.displayTime = entry.gd$extendedProperty[k].value;
+                }
+              }
+            }
+            comments.push(comment);
+          }
+        }
+        return comments;
+      };
+
+      var paginator = function(callback) {
+        if (hasMore()) {
+          var url = config.feed + '?alt=json&v=2&orderby=published&reverse=false&max-results=50';
+          if (cursor) {
+            url += '&published-min=' + new Date(cursor).toISOString();
+          }
+          window.bloggercomments = function(data) {
+            var parsed = parse(data);
+            cursor = parsed.length < 50 ? null
+                : parseInt(parsed[parsed.length - 1].timestamp) + 1
+            callback(parsed);
+            window.bloggercomments = null;
+          }
+          url += '&callback=bloggercomments';
+          var script = document.createElement('script');
+          script.type = 'text/javascript';
+          script.src = url;
+          document.getElementsByTagName('head')[0].appendChild(script);
+        }
+      };
+      var hasMore = function() {
+        return !!cursor;
+      };
+      var getMeta = function(key, comment) {
+        if ('iswriter' == key) {
+          var matches = !!comment.author
+              && comment.author.name == config.authorName
+              && comment.author.profileUrl == config.authorUrl;
+          return matches ? 'true' : '';
+        } else if ('deletelink' == key) {
+          return config.baseUri + '/comment/delete/'
+               + config.blogId + '/' + comment.id;
+        } else if ('deleteclass' == key) {
+          return comment.deleteclass;
+        }
+        return '';
+      };
+
+      var replybox = null;
+      var replyUrlParts = null;
+      var replyParent = undefined;
+
+      var onReply = function(commentId, domId) {
+        if (replybox == null) {
+          // lazily cache replybox, and adjust to suit this style:
+          replybox = document.getElementById('comment-editor');
+          if (replybox != null) {
+            replybox.height = '250px';
+            replybox.style.display = 'block';
+            replyUrlParts = replybox.src.split('#');
+          }
+        }
+        if (replybox && (commentId !== replyParent)) {
+          replybox.src = '';
+          document.getElementById(domId).insertBefore(replybox, null);
+          replybox.src = replyUrlParts[0]
+              + (commentId ? '&parentID=' + commentId : '')
+              + '#' + replyUrlParts[1];
+          replyParent = commentId;
+        }
+      };
+
+      var hash = (window.location.hash || '#').substring(1);
+      var startThread, targetComment;
+      if (/^comment-form_/.test(hash)) {
+        startThread = hash.substring('comment-form_'.length);
+      } else if (/^c[0-9]+$/.test(hash)) {
+        targetComment = hash.substring(1);
+      }
+
+      // Configure commenting API:
+      var configJso = {
+        'maxDepth': config.maxThreadDepth
+      };
+      var provider = {
+        'id': config.postId,
+        'data': items,
+        'loadNext': paginator,
+        'hasMore': hasMore,
+        'getMeta': getMeta,
+        'onReply': onReply,
+        'rendered': true,
+        'initComment': targetComment,
+        'initReplyThread': startThread,
+        'config': configJso,
+        'messages': msgs
+      };
+
+      var render = function() {
+        if (window.goog && window.goog.comments) {
+          var holder = document.getElementById('comment-holder');
+          window.goog.comments.render(holder, provider);
+        }
+      };
+
+      // render now, or queue to render when library loads:
+      if (window.goog && window.goog.comments) {
+        render();
+      } else {
+        window.goog = window.goog || {};
+        window.goog.comments = window.goog.comments || {};
+        window.goog.comments.loadQueue = window.goog.comments.loadQueue || [];
+        window.goog.comments.loadQueue.push(render);
+      }
+    })();
+// ]]>
+  </script>
+</b:includable>
+    <b:includable id='threaded_comments' var='post'>
+  <div class='comments' id='comments'>
+    <a name='comments'/>
+    <h4><data:post.commentLabelFull/>:</h4>
+
+    <div class='comments-content'>
+      <b:include cond='data:post.embedCommentForm' data='post' name='threaded_comment_js'/>
+      <div id='comment-holder'>
+         <data:post.commentHtml/>
+      </div>
+    </div>
+
+    <p class='comment-footer'>
+      <b:if cond='data:post.allowNewComments'>
+        <b:include data='post' name='threaded-comment-form'/>
+      <b:else/>
+        <data:post.noNewCommentsText/>
+      </b:if>
+    </p>
+
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='true' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+
+    <div id='backlinks-container'>
+    <div expr:id='data:widget.instanceId + &quot;_backlinks-container&quot;'>
+    </div>
+    </div>
+  </div>
+</b:includable>
+  </b:widget>
+</b:section>
+</main>
+<aside class='sidebar'>
+<b:section class='sidebar-sec' id='sidebar' showaddelement='yes'>
+  <b:widget id='PopularPosts1' locked='false' title='Postagens populares' type='PopularPosts'>
+    <b:widget-settings>
+      <b:widget-setting name='numItemsToShow'>3</b:widget-setting>
+      <b:widget-setting name='showThumbnails'>true</b:widget-setting>
+      <b:widget-setting name='showSnippets'>true</b:widget-setting>
+      <b:widget-setting name='timeRange'>LAST_YEAR</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'><h2><data:title/></h2></b:if>
+  <div class='widget-content popular-posts'>
+    <ul>
+      <b:loop values='data:posts' var='post'>
+      <li>
+        <b:if cond='!data:showThumbnails'>
+          <b:if cond='!data:showSnippets'>
+            <!-- (1) No snippet/thumbnail -->
+            <a expr:href='data:post.href'><data:post.title/></a>
+          <b:else/>
+            <!-- (2) Show only snippets -->
+            <div class='item-title'><a expr:href='data:post.href'><data:post.title/></a></div>
+            <div class='item-snippet'><data:post.snippet/></div>
+          </b:if>
+        <b:else/>
+          <!-- (3) Show only thumbnails or (4) Snippets and thumbnails. -->
+          <div expr:class='data:showSnippets ? &quot;item-content&quot; : &quot;item-thumbnail-only&quot;'>
+            <b:if cond='data:post.featuredImage.isResizable or data:post.thumbnail'>
+              <div class='item-thumbnail'>
+                <a expr:href='data:post.href' target='_blank'>
+                  <b:with value='data:post.featuredImage.isResizable                                  ? resizeImage(data:post.featuredImage, 72, &quot;1:1&quot;)                                  : data:post.thumbnail' var='image'>
+                    <img alt='' border='0' expr:src='data:image'/>
+                  </b:with>
+                </a>
+              </div>
+            </b:if>
+            <div class='item-title'><a expr:href='data:post.href'><data:post.title/></a></div>
+            <b:if cond='data:showSnippets'>
+              <div class='item-snippet'><data:post.snippet/></div>
+            </b:if>
+          </div>
+          <div style='clear: both;'/>
+        </b:if>
+      </li>
+      </b:loop>
+    </ul>
+    <b:include name='quickedit'/>
+  </div>
+</b:includable>
+  </b:widget>
+  <b:widget id='Label1' locked='false' title='Marcadores' type='Label'>
+    <b:widget-settings>
+      <b:widget-setting name='sorting'>ALPHA</b:widget-setting>
+      <b:widget-setting name='display'>LIST</b:widget-setting>
+      <b:widget-setting name='selectedLabelsList'/>
+      <b:widget-setting name='showType'>ALL</b:widget-setting>
+      <b:widget-setting name='showFreqNumbers'>false</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2><data:title/></h2>
+  </b:if>
+  <div expr:class='&quot;widget-content &quot; + data:display + &quot;-label-widget-content&quot;'>
+    <b:if cond='data:display == &quot;list&quot;'>
+      <ul>
+        <b:loop values='data:labels' var='label'>
+          <li>
+            <b:if cond='data:blog.url == data:label.url'>
+              <span expr:dir='data:blog.languageDirection'><data:label.name/></span>
+            <b:else/>
+              <a expr:dir='data:blog.languageDirection' expr:href='data:label.url'><data:label.name/></a>
+            </b:if>
+            <b:if cond='data:showFreqNumbers'>
+              <span dir='ltr'>(<data:label.count/>)</span>
+            </b:if>
+          </li>
+        </b:loop>
+      </ul>
+    <b:else/>
+      <b:loop values='data:labels' var='label'>
+        <span expr:class='&quot;label-size label-size-&quot; + data:label.cssSize'>
+          <b:if cond='data:blog.url == data:label.url'>
+            <span expr:dir='data:blog.languageDirection'><data:label.name/></span>
+          <b:else/>
+            <a expr:dir='data:blog.languageDirection' expr:href='data:label.url'><data:label.name/></a>
+          </b:if>
+          <b:if cond='data:showFreqNumbers'>
+            <span class='label-count' dir='ltr'>(<data:label.count/>)</span>
+          </b:if>
+        </span>
+      </b:loop>
+    </b:if>
+    <b:include name='quickedit'/>
+  </div>
+</b:includable>
+  </b:widget>
+  <b:widget id='BlogArchive1' locked='false' title='Arquivo do blog' type='BlogArchive'>
+    <b:widget-settings>
+      <b:widget-setting name='showStyle'>FLAT</b:widget-setting>
+      <b:widget-setting name='yearPattern'>yyyy</b:widget-setting>
+      <b:widget-setting name='showWeekEnd'>true</b:widget-setting>
+      <b:widget-setting name='monthPattern'>MMMM yyyy</b:widget-setting>
+      <b:widget-setting name='dayPattern'>MMM dd</b:widget-setting>
+      <b:widget-setting name='weekPattern'>MM/dd</b:widget-setting>
+      <b:widget-setting name='chronological'>false</b:widget-setting>
+      <b:widget-setting name='showPosts'>true</b:widget-setting>
+      <b:widget-setting name='frequency'>MONTHLY</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+  <div id='ArchiveList'>
+  <div expr:id='data:widget.instanceId + &quot;_ArchiveList&quot;'>
+    <b:include cond='data:style == &quot;HIERARCHY&quot;' data='data' name='interval'/>
+    <b:include cond='data:style == &quot;FLAT&quot;' data='data' name='flat'/>
+    <b:include cond='data:style == &quot;MENU&quot;' data='data' name='menu'/>
+  </div>
+  </div>
+  <b:include name='quickedit'/>
+  </div>
+</b:includable>
+    <b:includable id='flat' var='data'>
+  <ul class='flat'>
+    <b:loop values='data:data' var='i'>
+      <li class='archivedate'>
+        <a expr:href='data:i.url'><data:i.name/></a> (<data:i.post-count/>)
+      </li>
+    </b:loop>
+  </ul>
+</b:includable>
+    <b:includable id='interval' var='intervalData'>
+  <b:loop values='data:intervalData' var='interval'>
+    <ul class='hierarchy'>
+      <li expr:class='&quot;archivedate &quot; + data:interval.expclass'>
+        <b:include cond='data:interval.toggleId' data='interval' name='toggle'/>
+        <a class='post-count-link' expr:href='data:interval.url'>
+          <data:interval.name/>
+        </a>
+        <span class='post-count' dir='ltr'>(<data:interval.post-count/>)</span>
+        <b:include cond='data:interval.data' data='interval.data' name='interval'/>
+        <b:include cond='data:interval.posts' data='interval.posts' name='posts'/>
+      </li>
+    </ul>
+  </b:loop>
+</b:includable>
+    <b:includable id='menu' var='data'>
+  <select expr:id='data:widget.instanceId + &quot;_ArchiveMenu&quot;'>
+    <option value=''><data:title/></option>
+    <b:loop values='data:data' var='i'>
+      <option expr:value='data:i.url'><data:i.name/> (<data:i.post-count/>)</option>
+    </b:loop>
+  </select>
+</b:includable>
+    <b:includable id='posts' var='posts'>
+  <ul class='posts'>
+    <b:loop values='data:posts' var='post'>
+      <li><a expr:href='data:post.url'><data:post.title/></a></li>
+    </b:loop>
+  </ul>
+</b:includable>
+    <b:includable id='toggle' var='interval'>
+  <a class='toggle' href='javascript:void(0)'>
+    <span expr:class='&quot;zippy&quot; + (data:interval.expclass == &quot;expanded&quot; ? &quot; toggle-open&quot; : &quot;&quot;)'>
+      <b:if cond='data:interval.expclass == &quot;expanded&quot;'>
+        &#9660;&#160;
+      <b:elseif cond='data:blog.languageDirection == &quot;rtl&quot;'/>
+        &#9668;&#160;
+      <b:else/>
+        &#9658;&#160;
+      </b:if>
+    </span>
+  </a>
+</b:includable>
+  </b:widget>
+</b:section>
+</aside>
+</div>
+<footer class='footer'>
+<div class='footcol'><h3>Blogroll</h3><ul><li><a expr:href='data:blog.homepageUrl'>Página inicial</a></li><li><a href='/search?q=teste'>Postagens de teste</a></li><li><a href='/feeds/posts/default'>Feed do blog</a></li></ul></div>
+<div class='footcol'><h3>Sobre a equipe</h3><p>Cinco heróis, uma torre e muitas missões. Layout de teste inspirado nos clássicos templates de anime, recriado com código original e as cores dos Jovens Titãs.</p></div>
+<div class='footcol'><h3>Destaques da semana</h3>
+<b:section id='footer-sec' showaddelement='yes'>
+  <b:widget id='HTML1' locked='false' title='' type='HTML'>
+    <b:widget-settings>
+      <b:widget-setting name='content'><![CDATA[<!-- EDITAR: troque a foto (src), o nome, a descrição e os links # das redes sociais. -->
+<section class="lider-sec" aria-label="Conheça o líder da equipe">
+<style>
+.lider-sec{display:none;max-width:1140px;margin:34px auto 10px;padding:0 16px;box-sizing:border-box;font-family:Arial,sans-serif}
+.lider-card{position:relative;overflow:hidden;display:flex;align-items:center;gap:34px;padding:34px 40px;border-radius:28px;background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(237,231,255,.72));border:1px solid rgba(124,92,255,.28);box-shadow:0 18px 45px rgba(80,55,160,.16);backdrop-filter:blur(6px)}
+.lider-card:before{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:conic-gradient(#e63946 0 72deg,#ff8c42 72deg 144deg,#3a86ff 144deg 216deg,#7b2cbf 216deg 288deg,#2eb85c 288deg 360deg);opacity:.16}
+.lider-foto{position:relative;flex:0 0 auto;width:190px;height:190px}
+.lider-anel{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#e63946 0 72deg,#ff8c42 72deg 144deg,#3a86ff 144deg 216deg,#7b2cbf 216deg 288deg,#2eb85c 288deg 360deg);animation:liderGirar 14s linear infinite;box-shadow:0 12px 30px rgba(80,55,160,.25)}
+@keyframes liderGirar{to{transform:rotate(360deg)}}
+.lider-foto img{position:absolute;inset:10px;width:170px;height:170px;border-radius:50%;object-fit:cover;border:5px solid #fff;box-sizing:border-box;background:#e9e2ff}
+.lider-ponto{position:absolute;width:22px;height:22px;border-radius:50%;border:3px solid #fff;z-index:2;box-shadow:0 4px 10px rgba(0,0,0,.22)}
+.lider-texto{position:relative;z-index:1;color:#342a52}
+.lider-selo{display:inline-block;padding:6px 12px;border-radius:999px;background:#342a52;color:#fff;font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}
+.lider-texto h2{margin:14px 0 4px;font-size:34px;line-height:1.1;color:#2d2150}
+.lider-texto h3{margin:0;font-size:22px;color:#6d28d9}
+.lider-cargo{margin:4px 0 12px;font-weight:bold;color:#7a6ca3}
+.lider-texto p{margin:0;max-width:640px;font-size:16px;line-height:1.65}
+.lider-cores{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.lider-cores span{padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid rgba(124,92,255,.25);font-size:13px;font-weight:bold}
+.lider-cores i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.lider-redes{display:flex;flex-wrap:wrap;gap:10px}
+.lider-redes a{padding:10px 16px;border-radius:999px;background:#342a52;color:#fff!important;text-decoration:none;font-weight:bold;font-size:14px;transition:.2s}
+.lider-redes a:hover{transform:translateY(-2px);background:#6d28d9}
+@media(max-width:700px){.lider-card{flex-direction:column;text-align:center;padding:30px 22px;gap:24px}.lider-foto{width:170px;height:170px}.lider-foto img{width:150px;height:150px}.lider-texto h2{font-size:28px}.lider-cores,.lider-redes{justify-content:center}}
+</style>
+<div class="lider-card">
+<div class="lider-foto"><div class="lider-anel"></div><img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='480'%20height='480'%3E%3Crect%20width='480'%20height='480'%20fill='%23e9e2ff'/%3E%3Ccircle%20cx='240'%20cy='180'%20r='82'%20fill='%236d28d9'/%3E%3Cpath%20d='M85%20480c18-100%2082-148%20155-148s137%2048%20155%20148z'%20fill='%23342a52'/%3E%3Ctext%20x='240'%20y='438'%20font-family='Arial'%20font-size='27'%20fill='white'%20text-anchor='middle'%3EFoto%20do%20autor%3C/text%3E%3C/svg%3E" alt="Foto do líder da equipe"/><span class="lider-ponto" style="background:#e63946;top:-4px;left:84px" title="Robin"></span><span class="lider-ponto" style="background:#ff8c42;top:48px;right:-4px" title="Estelar"></span><span class="lider-ponto" style="background:#3a86ff;bottom:18px;right:18px" title="Ciborgue"></span><span class="lider-ponto" style="background:#7b2cbf;bottom:18px;left:18px" title="Ravena"></span><span class="lider-ponto" style="background:#2eb85c;top:48px;left:-4px" title="Mutano"></span></div>
+<div class="lider-texto"><span class="lider-selo">Liderança</span><h2>Conheça o líder da equipe</h2><h3>Nome do autor</h3><div class="lider-cargo">Fundador e editor-chefe</div><p>Descrição editável do autor: conte aqui, em poucas linhas, quem lidera a equipe, o que ele cria e por que os leitores podem confiar no seu trabalho.</p><div class="lider-cores"><span><i style="background:#e63946"></i>Robin</span><span><i style="background:#ff8c42"></i>Estelar</span><span><i style="background:#3a86ff"></i>Ciborgue</span><span><i style="background:#7b2cbf"></i>Ravena</span><span><i style="background:#2eb85c"></i>Mutano</span></div><div class="lider-redes"><a href="#" aria-label="Instagram do autor">◎ Instagram</a><a href="#" aria-label="YouTube do autor">▶ YouTube</a><a href="#" aria-label="TikTok do autor">♪ TikTok</a><a href="#" aria-label="X do autor">𝕏 X</a></div></div>
+</div>
+</section>
+<script>(function(){var s=document.querySelector('.lider-sec');var f=document.querySelector('.footer');if(s&&f&&(location.pathname==='/'||location.pathname==='/index.html')){f.parentNode.insertBefore(s,f);s.style.display='block';}})();</script><style>*:has(>img[src*="ciborgue.png"]),*:has(>img[src*="ravena.png"]){overflow:hidden!important}img[src*="ciborgue.png"]{transform:scale(1.22)}img[src*="ravena.png"]{transform:scale(1.3);transform-origin:50% 0}</style><style>img[src*="ciborgue.png"]{transform:none!important;clip-path:inset(5% 7% 9% 7%)}img[src*="ravena.png"]{transform:none!important;clip-path:inset(0 12% 22% 12%)}</style><style>img[src*="ciborgue.png"]{transform:none!important;clip-path:inset(5% 7% 9% 7%)!important}img[src*="ravena.png"]{transform:none!important;clip-path:inset(0 12% 22% 12%)!important}</style><style>.titans-sec div,.titans-sec a,.titans-sec .widget,.titans-sec .widget-content{overflow:hidden!important}img[src*="ciborgue.png"]{transform:scale(1.25)!important}img[src*="ravena.png"]{transform:scale(1.35)!important;transform-origin:50% 0!important}</style><script>(function(){function fix(){document.querySelectorAll('img[src*="ciborgue.png"],img[src*="ravena.png"]').forEach(function(i){var p=i.parentElement;if(!p||!i.offsetHeight)return;p.style.overflow='hidden';p.style.height=i.offsetHeight+'px';p.style.display='block';var r=i.src.indexOf('ravena')>-1;i.style.transform=r?'scale(1.35)':'scale(1.18)';i.style.transformOrigin=r?'50% 0':'50% 35%'})}fix();window.addEventListener('load',fix)})();</script><script>(function(){function fix(){document.querySelectorAll('img[src*="ciborgue.png"],img[src*="ravena.png"]').forEach(function(i){var p=i.parentElement;if(!p||!i.offsetHeight)return;var r=i.src.indexOf('ravena')>-1;p.style.overflow='hidden';p.style.height=(i.offsetHeight*(r?0.78:0.86))+'px';if(p.parentElement)p.parentElement.style.overflow='hidden';i.style.transform=r?'scale(1.35)':'scale(1.18)';i.style.transformOrigin=r?'50% 0':'50% 35%'})}fix();window.addEventListener('load',function(){setTimeout(fix,50)})})();</script><script>(function(){function fix(){document.querySelectorAll('img[src*="ciborgue.png"]').forEach(function(i){var p=i.parentElement;if(!p||!i.offsetHeight)return;p.style.overflow='hidden';p.style.height=(i.offsetHeight*0.82)+'px';i.style.transform='scale(1.25)';i.style.transformOrigin='50% 15%'})}fix();window.addEventListener('load',function(){setTimeout(fix,120)})})();</script><script>(function(){function fix(){document.querySelectorAll('img[src*="ciborgue.png"]').forEach(function(i){var p=i.parentElement;if(!p||!i.offsetHeight)return;p.style.height=(i.offsetHeight*0.76)+'px'})}fix();window.addEventListener('load',function(){setTimeout(fix,200)})})();</script>]]></b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <!-- only display title if it's non-empty -->
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+
+  <b:include name='quickedit'/>
+</b:includable>
+  </b:widget>
+  <b:widget id='PopularPosts2' locked='false' title='Destaques da semana' type='PopularPosts'>
+    <b:widget-settings>
+      <b:widget-setting name='numItemsToShow'>10</b:widget-setting>
+      <b:widget-setting name='showThumbnails'>true</b:widget-setting>
+      <b:widget-setting name='showSnippets'>true</b:widget-setting>
+      <b:widget-setting name='timeRange'>LAST_YEAR</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'><h2><data:title/></h2></b:if>
+  <div class='widget-content popular-posts'>
+    <ul>
+      <b:loop values='data:posts' var='post'>
+      <li>
+        <b:if cond='!data:showThumbnails'>
+          <b:if cond='!data:showSnippets'>
+            <!-- (1) No snippet/thumbnail -->
+            <a expr:href='data:post.href'><data:post.title/></a>
+          <b:else/>
+            <!-- (2) Show only snippets -->
+            <div class='item-title'><a expr:href='data:post.href'><data:post.title/></a></div>
+            <div class='item-snippet'><data:post.snippet/></div>
+          </b:if>
+        <b:else/>
+          <!-- (3) Show only thumbnails or (4) Snippets and thumbnails. -->
+          <div expr:class='data:showSnippets ? &quot;item-content&quot; : &quot;item-thumbnail-only&quot;'>
+            <b:if cond='data:post.featuredImage.isResizable or data:post.thumbnail'>
+              <div class='item-thumbnail'>
+                <a expr:href='data:post.href' target='_blank'>
+                  <b:with value='data:post.featuredImage.isResizable                                  ? resizeImage(data:post.featuredImage, 72, &quot;1:1&quot;)                                  : data:post.thumbnail' var='image'>
+                    <img alt='' border='0' expr:src='data:image'/>
+                  </b:with>
+                </a>
+              </div>
+            </b:if>
+            <div class='item-title'><a expr:href='data:post.href'><data:post.title/></a></div>
+            <b:if cond='data:showSnippets'>
+              <div class='item-snippet'><data:post.snippet/></div>
+            </b:if>
+          </div>
+          <div style='clear: both;'/>
+        </b:if>
+      </li>
+      </b:loop>
+    </ul>
+    <b:include name='quickedit'/>
+  </div>
+</b:includable>
+  </b:widget>
+</b:section></div>
+</footer>
+<div class='copy'><data:blog.title/> &#8226; Tema de teste Jovens Titãs &#8226; Feito com Blogger</div>
+  </div>
+<style>.banner{border:0;box-shadow:0 12px 36px rgba(29,17,69,.30);background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 34px,transparent 34px 68px),repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 34px,transparent 34px 68px),linear-gradient(100deg,#1d1145 0%,#4b238f 58%,#7b3fa8 100%)}.banner-in{position:relative;display:block;min-height:400px;padding:56px 18px}.banner-in&gt;div:first-child{position:relative;z-index:3;max-width:560px}.banner .widget{position:absolute;inset:0;z-index:1}.banner .widget img{position:absolute;right:0;top:0;width:68%;height:100%!important;max-width:none;object-fit:cover;object-position:center 20%;border:0;border-radius:0;box-shadow:none;transform:none;opacity:.97;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 36%);mask-image:linear-gradient(90deg,transparent 0,#000 36%)}.banner:after{content:&#39;&#39;;position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(29,17,69,.90) 0%,rgba(75,35,143,.55) 42%,rgba(75,35,143,.04) 74%),linear-gradient(0deg,rgba(29,17,69,.42),transparent 48%);pointer-events:none}@media(max-width:900px){.banner-in{min-height:360px;padding:42px 20px;text-align:left}.banner-in&gt;div:first-child{max-width:80%}.banner .widget img{width:100%;object-position:center 16%;opacity:.92;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 58%);mask-image:linear-gradient(90deg,transparent 0,#000 58%)}.banner:after{background:linear-gradient(90deg,rgba(29,17,69,.92) 0%,rgba(75,35,143,.38) 78%),linear-gradient(0deg,rgba(29,17,69,.45),transparent 50%)}}</style>
+<style>.banner{background-color:#2b1b5e;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 34px,transparent 34px 68px),repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 34px,transparent 34px 68px),linear-gradient(90deg,rgba(29,17,69,.96) 0%,rgba(75,35,143,.82) 38%,rgba(75,35,143,.18) 68%,rgba(75,35,143,.05) 100%),linear-gradient(0deg,rgba(29,17,69,.55),transparent 45%),url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEipGEGZ7R3FoePOfEPTNqAWYM2D0IzbRbN6kco2F5cOYQHZhPPiYC-ZDOsytOtrcLNmhrfxk0B2Ifi9v-Rd5CRDdj5fO_VnD7KQ3TsvNGg3xIn2XKjOxgvG-l3mWJ0ML9l6LrUqYxwF5e0kyxD9Iz0_0c6vSs2cGivlp92w3Vc10V1ttKd99_S5ETUWZDJx/s1024/1001332954_1_524i.jpg);background-size:auto,auto,cover,cover,cover;background-position:center,center,center,center,right 18%;background-repeat:repeat,repeat,no-repeat,no-repeat,no-repeat}.banner .widget{display:none}.banner-in div:first-child{position:relative;z-index:3;max-width:560px}@media(max-width:900px){.banner{background-position:center,center,center,center,68% 12%}.banner-in div:first-child{max-width:82%}}</style>
+  
+
+<style>html{background:#c3b2ec}body{background-color:#c3b2ec;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.38) 0 34px,transparent 34px 68px),repeating-linear-gradient(0deg,rgba(92,62,170,.22) 0 34px,transparent 34px 68px);background-attachment:fixed}.frame{background-color:#e0d4fa;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.45) 0 34px,transparent 34px 68px),repeating-linear-gradient(0deg,rgba(92,62,170,.15) 0 34px,transparent 34px 68px);border-color:#9a7ede;box-shadow:0 18px 44px rgba(29,17,69,.38)}</style>
+  
+
+<style><![CDATA[.card{border-width:3px}.card h2::before{display:block;width:fit-content;margin-bottom:7px;padding:4px 10px;border-radius:999px;color:#fff;font-size:10px;font-weight:800;letter-spacing:.16em}.card:nth-child(5n+1){border-color:#c1272d;box-shadow:6px 6px 0 #ffd23f}.card:nth-child(5n+1) h2{background:linear-gradient(90deg,#fde3e3,#fff6e5)}.card:nth-child(5n+1) h2::before{content:'★ ROBIN';background:#c1272d}.card:nth-child(5n+1) .bubble{background:#c1272d}.card:nth-child(5n+1) .meta{background:#5c0e14}.card:nth-child(5n+1) .thumb img{border-bottom:5px solid #c1272d}.card:nth-child(5n+2){border-color:#5b2a86;box-shadow:6px 6px 0 #b794e6}.card:nth-child(5n+2) h2{background:linear-gradient(90deg,#e7dcf7,#f6f0ff)}.card:nth-child(5n+2) h2::before{content:'◆ RAVENA';background:#5b2a86}.card:nth-child(5n+2) .bubble{background:#5b2a86}.card:nth-child(5n+2) .meta{background:#2a1245}.card:nth-child(5n+2) .thumb img{border-bottom:5px solid #5b2a86}.card:nth-child(5n+3){border-color:#e86a17;box-shadow:6px 6px 0 #ff8fab}.card:nth-child(5n+3) h2{background:linear-gradient(90deg,#ffe9d6,#ffeef4)}.card:nth-child(5n+3) h2::before{content:'✦ ESTELAR';background:#e86a17}.card:nth-child(5n+3) .bubble{background:#e86a17}.card:nth-child(5n+3) .meta{background:#6b2a00}.card:nth-child(5n+3) .thumb img{border-bottom:5px solid #e86a17}.card:nth-child(5n+4){border-color:#2e9e4f;box-shadow:6px 6px 0 #9be15d}.card:nth-child(5n+4) h2{background:linear-gradient(90deg,#dcf5e2,#f4ffe9)}.card:nth-child(5n+4) h2::before{content:'♣ MUTANO';background:#2e9e4f}.card:nth-child(5n+4) .bubble{background:#2e9e4f}.card:nth-child(5n+4) .meta{background:#123d20}.card:nth-child(5n+4) .thumb img{border-bottom:5px solid #2e9e4f}.card:nth-child(5n+5){border-color:#2b6cb0;box-shadow:6px 6px 0 #90cdf4}.card:nth-child(5n+5) h2{background:linear-gradient(90deg,#dbeafe,#eef6ff)}.card:nth-child(5n+5) h2::before{content:'⬢ CIBORGUE';background:#2b6cb0}.card:nth-child(5n+5) .bubble{background:#2b6cb0}.card:nth-child(5n+5) .meta{background:#16283d}.card:nth-child(5n+5) .thumb img{border-bottom:5px solid #2b6cb0}.copy::after{display:block;content:url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEipGEGZ7R3FoePOfEPTNqAWYM2D0IzbRbN6kco2F5cOYQHZhPPiYC-ZDOsytOtrcLNmhrfxk0B2Ifi9v-Rd5CRDdj5fO_VnD7KQ3TsvNGg3xIn2XKjOxgvG-l3mWJ0ML9l6LrUqYxwF5e0kyxD9Iz0_0c6vSs2cGivlp92w3Vc10V1ttKd99_S5ETUWZDJx/s400/1001332954_1_524i.jpg);width:230px;height:150px;object-fit:cover;object-position:center 18%;margin:18px auto 4px;border:4px solid #ffd23f;border-radius:20px;box-shadow:7px 7px 0 rgba(75,35,143,.45)}]]></style>
+  
+
+  
+
+<style>.card{border-width:3px}.card h2::before{display:block;width:fit-content;margin-bottom:7px;padding:4px 10px;border-radius:999px;color:#fff;font-size:10px;font-weight:800;letter-spacing:.16em}.card:nth-child(5n+1){border-color:#c1272d;box-shadow:6px 6px 0 #ffd23f}.card:nth-child(5n+1) h2{background:linear-gradient(90deg,#fde3e3,#fff6e5)}.card:nth-child(5n+1) h2::before{content:&quot;&#9733; ROBIN&quot;;background:#c1272d}.card:nth-child(5n+1) .bubble{background:#c1272d}.card:nth-child(5n+1) .meta{background:#5c0e14}.card:nth-child(5n+1) .thumb img{border-bottom:5px solid #c1272d}.card:nth-child(5n+2){border-color:#5b2a86;box-shadow:6px 6px 0 #b794e6}.card:nth-child(5n+2) h2{background:linear-gradient(90deg,#e7dcf7,#f6f0ff)}.card:nth-child(5n+2) h2::before{content:&quot;&#9670; RAVENA&quot;;background:#5b2a86}.card:nth-child(5n+2) .bubble{background:#5b2a86}.card:nth-child(5n+2) .meta{background:#2a1245}.card:nth-child(5n+2) .thumb img{border-bottom:5px solid #5b2a86}.card:nth-child(5n+3){border-color:#e86a17;box-shadow:6px 6px 0 #ff8fab}.card:nth-child(5n+3) h2{background:linear-gradient(90deg,#ffe9d6,#ffeef4)}.card:nth-child(5n+3) h2::before{content:&quot;&#10022; ESTELAR&quot;;background:#e86a17}.card:nth-child(5n+3) .bubble{background:#e86a17}.card:nth-child(5n+3) .meta{background:#6b2a00}.card:nth-child(5n+3) .thumb img{border-bottom:5px solid #e86a17}.card:nth-child(5n+4){border-color:#2e9e4f;box-shadow:6px 6px 0 #9be15d}.card:nth-child(5n+4) h2{background:linear-gradient(90deg,#dcf5e2,#f4ffe9)}.card:nth-child(5n+4) h2::before{content:&quot;&#9827; MUTANO&quot;;background:#2e9e4f}.card:nth-child(5n+4) .bubble{background:#2e9e4f}.card:nth-child(5n+4) .meta{background:#123d20}.card:nth-child(5n+4) .thumb img{border-bottom:5px solid #2e9e4f}.card:nth-child(5n+5){border-color:#2b6cb0;box-shadow:6px 6px 0 #90cdf4}.card:nth-child(5n+5) h2{background:linear-gradient(90deg,#dbeafe,#eef6ff)}.card:nth-child(5n+5) h2::before{content:&quot;&#11042; CIBORGUE&quot;;background:#2b6cb0}.card:nth-child(5n+5) .bubble{background:#2b6cb0}.card:nth-child(5n+5) .meta{background:#16283d}.card:nth-child(5n+5) .thumb img{border-bottom:5px solid #2b6cb0}.copy::after{display:block;content:url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEipGEGZ7R3FoePOfEPTNqAWYM2D0IzbRbN6kco2F5cOYQHZhPPiYC-ZDOsytOtrcLNmhrfxk0B2Ifi9v-Rd5CRDdj5fO_VnD7KQ3TsvNGg3xIn2XKjOxgvG-l3mWJ0ML9l6LrUqYxwF5e0kyxD9Iz0_0c6vSs2cGivlp92w3Vc10V1ttKd99_S5ETUWZDJx/s400/1001332954_1_524i.jpg);width:230px;height:150px;object-fit:cover;object-position:center 18%;margin:18px auto 4px;border:4px solid #ffd23f;border-radius:20px;box-shadow:7px 7px 0 rgba(75,35,143,.45)}</style>
+  
+
+<style>.card:nth-child(5n+1) h2::before{content:&quot;ROBIN&quot;}.card:nth-child(5n+2) h2::before{content:&quot;RAVENA&quot;}.card:nth-child(5n+3) h2::before{content:&quot;ESTELAR&quot;}.card:nth-child(5n+4) h2::before{content:&quot;MUTANO&quot;}.card:nth-child(5n+5) h2::before{content:&quot;CIBORGUE&quot;}.copy::after{content:open-quote;color:transparent;background-image:url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEipGEGZ7R3FoePOfEPTNqAWYM2D0IzbRbN6kco2F5cOYQHZhPPiYC-ZDOsytOtrcLNmhrfxk0B2Ifi9v-Rd5CRDdj5fO_VnD7KQ3TsvNGg3xIn2XKjOxgvG-l3mWJ0ML9l6LrUqYxwF5e0kyxD9Iz0_0c6vSs2cGivlp92w3Vc10V1ttKd99_S5ETUWZDJx/s400/1001332954_1_524i.jpg);background-size:cover;background-position:center 18%;width:230px;height:150px;max-width:72vw}</style>
+  
+
+<b:section class='titans-strip' id='titans-sec' showaddelement='yes'>
+  <b:widget id='Image1' locked='false' title='ROBIN' type='Image'>
+    <b:widget-settings>
+      <b:widget-setting name='displayUrl'>https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi3T5k1i4YroZN_IxDWl6p3okPaOIU3aROlC7DEPl2AMv6me9oEwJw0twfRQCYYOkO8MgXFlrOasjYp3Nle-23BVzGOSWxleqLrmc8yLRplhur3F30Ot_vcUgyyl8ELco7O5YjtuHv8TmFZHg-onhQP94dZkN5qf1wMllaF7BIXX8H9HGP_xaWxVomVvdbC/s1600/robin.png</b:widget-setting>
+      <b:widget-setting name='displayHeight'>600</b:widget-setting>
+      <b:widget-setting name='sectionWidth'>0</b:widget-setting>
+      <b:widget-setting name='shrinkToFit'>false</b:widget-setting>
+      <b:widget-setting name='displayWidth'>600</b:widget-setting>
+      <b:widget-setting name='link'/>
+      <b:widget-setting name='caption'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+    <b:if cond='data:title != &quot;&quot;'>
+      <h2><data:title/></h2>
+    </b:if>
+    <div class='widget-content'>
+      <b:tag cond='data:link' expr:href='data:link' name='a'>
+        <img expr:alt='data:title' expr:height='data:height' expr:id='data:widget.instanceId + &quot;_img&quot;' expr:src='data:sourceUrl' expr:width='data:width'>
+          <b:attr cond='data:sourceSet' expr:value='data:sourceSet' name='srcset'/>
+          <b:attr cond='data:sourceSet' name='sizes' value='auto, 100vw'/>
+          <b:attr cond='data:sourceSet' name='loading' value='lazy'/>
+          <b:attr cond='data:shrinkToFit' name='class' value='image-widget-shrink-to-fit'/>
+        </img>
+      </b:tag>
+      <br/>
+      <b:if cond='data:caption'>
+        <span class='caption'><data:caption/></span>
+      </b:if>
+    </div>
+    <b:include name='quickedit'/>
+    <b:include cond='data:shrinkToFit' name='shrinkToFitStyle'/>
+  </b:includable>
+    <b:includable id='shrinkToFitStyle'>
+    <style type='text/css'>
+      .image-widget-shrink-to-fit {
+        max-width: 100%;
+        height: auto;
+        object-fit: scale-down;
+      }
+    </style>
+  </b:includable>
+  </b:widget>
+  <b:widget id='Image2' locked='false' title='ESTELAR' type='Image'>
+    <b:widget-settings>
+      <b:widget-setting name='displayUrl'>https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg0F-ZS7CgrL_vigurau6vz43wsQFfo0hYTyPs4FjwMA_MwCf2KR5nheaInnVTQGToeef3JWzs5nS-pw_PHknCNcdLm0YWD0gmjRYJ_d6ci8G22KreFHDKdfSHUpanPHGbvWCoSNSIoHEmqCkcdFbSl0pcoqekSEHtQtKWZev-kVVcatiDpla2PoS9qafYB/s1600/estelar.png</b:widget-setting>
+      <b:widget-setting name='displayHeight'>600</b:widget-setting>
+      <b:widget-setting name='sectionWidth'>0</b:widget-setting>
+      <b:widget-setting name='shrinkToFit'>false</b:widget-setting>
+      <b:widget-setting name='displayWidth'>600</b:widget-setting>
+      <b:widget-setting name='link'/>
+      <b:widget-setting name='caption'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+    <b:if cond='data:title != &quot;&quot;'>
+      <h2><data:title/></h2>
+    </b:if>
+    <div class='widget-content'>
+      <b:tag cond='data:link' expr:href='data:link' name='a'>
+        <img expr:alt='data:title' expr:height='data:height' expr:id='data:widget.instanceId + &quot;_img&quot;' expr:src='data:sourceUrl' expr:width='data:width'>
+          <b:attr cond='data:sourceSet' expr:value='data:sourceSet' name='srcset'/>
+          <b:attr cond='data:sourceSet' name='sizes' value='auto, 100vw'/>
+          <b:attr cond='data:sourceSet' name='loading' value='lazy'/>
+          <b:attr cond='data:shrinkToFit' name='class' value='image-widget-shrink-to-fit'/>
+        </img>
+      </b:tag>
+      <br/>
+      <b:if cond='data:caption'>
+        <span class='caption'><data:caption/></span>
+      </b:if>
+    </div>
+    <b:include name='quickedit'/>
+    <b:include cond='data:shrinkToFit' name='shrinkToFitStyle'/>
+  </b:includable>
+    <b:includable id='shrinkToFitStyle'>
+    <style type='text/css'>
+      .image-widget-shrink-to-fit {
+        max-width: 100%;
+        height: auto;
+        object-fit: scale-down;
+      }
+    </style>
+  </b:includable>
+  </b:widget>
+  <b:widget id='Image3' locked='false' title='CIBORGUE' type='Image'>
+    <b:widget-settings>
+      <b:widget-setting name='displayUrl'>https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj5FdmzuidDEMQPqZz5yme0Nn1sv4k7QTrwCg6SqdeRAVLIsES41udKn2zKpG0hUCtghYFX4l_Q3nLzfJ0gmTfzabl7-uhuaJCpKR_ABiiMq9wTVptCYAnpCv2KA4D2Fo4EQfpZDb6aVxUEhHHqTE8rFxX-sxPuhMtiVD92c-9yJyy90VLjeKGOArqgSjAu/s1600/ciborgue.png</b:widget-setting>
+      <b:widget-setting name='displayHeight'>600</b:widget-setting>
+      <b:widget-setting name='sectionWidth'>0</b:widget-setting>
+      <b:widget-setting name='shrinkToFit'>true</b:widget-setting>
+      <b:widget-setting name='displayWidth'>600</b:widget-setting>
+      <b:widget-setting name='link'/>
+      <b:widget-setting name='caption'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+    <b:if cond='data:title != &quot;&quot;'>
+      <h2><data:title/></h2>
+    </b:if>
+    <div class='widget-content'>
+      <b:tag cond='data:link' expr:href='data:link' name='a'>
+        <img expr:alt='data:title' expr:height='data:height' expr:id='data:widget.instanceId + &quot;_img&quot;' expr:src='data:sourceUrl' expr:width='data:width'>
+          <b:attr cond='data:sourceSet' expr:value='data:sourceSet' name='srcset'/>
+          <b:attr cond='data:sourceSet' name='sizes' value='auto, 100vw'/>
+          <b:attr cond='data:sourceSet' name='loading' value='lazy'/>
+          <b:attr cond='data:shrinkToFit' name='class' value='image-widget-shrink-to-fit'/>
+        </img>
+      </b:tag>
+      <br/>
+      <b:if cond='data:caption'>
+        <span class='caption'><data:caption/></span>
+      </b:if>
+    </div>
+    <b:include name='quickedit'/>
+    <b:include cond='data:shrinkToFit' name='shrinkToFitStyle'/>
+  </b:includable>
+    <b:includable id='shrinkToFitStyle'>
+    <style type='text/css'>
+      .image-widget-shrink-to-fit {
+        max-width: 100%;
+        height: auto;
+        object-fit: scale-down;
+      }
+    </style>
+  </b:includable>
+  </b:widget>
+  <b:widget id='Image4' locked='false' title='RAVENA' type='Image'>
+    <b:widget-settings>
+      <b:widget-setting name='displayUrl'>https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhtJMSCkMa7E_lJHUh2OPmUKEzcCX7Agj2g_N22EltcifKFHFpem8vHCo1RWgS3K4SCBRYCmj3ir7oMRh5R7RNQ508InAy8KWwdcNUxrsjtAKa-8_oFz1PmqWLcDekk9A2t8RazxKuLL9dGWLTU2SF8vgIhyphenhyphenscSqXDI-Th5SRcYpgfggy4fFbuFdO_m7W5K/s1600/ravena.png</b:widget-setting>
+      <b:widget-setting name='displayHeight'>600</b:widget-setting>
+      <b:widget-setting name='sectionWidth'>0</b:widget-setting>
+      <b:widget-setting name='shrinkToFit'>true</b:widget-setting>
+      <b:widget-setting name='displayWidth'>600</b:widget-setting>
+      <b:widget-setting name='link'/>
+      <b:widget-setting name='caption'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+    <b:if cond='data:title != &quot;&quot;'>
+      <h2><data:title/></h2>
+    </b:if>
+    <div class='widget-content'>
+      <b:tag cond='data:link' expr:href='data:link' name='a'>
+        <img expr:alt='data:title' expr:height='data:height' expr:id='data:widget.instanceId + &quot;_img&quot;' expr:src='data:sourceUrl' expr:width='data:width'>
+          <b:attr cond='data:sourceSet' expr:value='data:sourceSet' name='srcset'/>
+          <b:attr cond='data:sourceSet' name='sizes' value='auto, 100vw'/>
+          <b:attr cond='data:sourceSet' name='loading' value='lazy'/>
+          <b:attr cond='data:shrinkToFit' name='class' value='image-widget-shrink-to-fit'/>
+        </img>
+      </b:tag>
+      <br/>
+      <b:if cond='data:caption'>
+        <span class='caption'><data:caption/></span>
+      </b:if>
+    </div>
+    <b:include name='quickedit'/>
+    <b:include cond='data:shrinkToFit' name='shrinkToFitStyle'/>
+  </b:includable>
+    <b:includable id='shrinkToFitStyle'>
+    <style type='text/css'>
+      .image-widget-shrink-to-fit {
+        max-width: 100%;
+        height: auto;
+        object-fit: scale-down;
+      }
+    </style>
+  </b:includable>
+  </b:widget>
+  <b:widget id='Image5' locked='false' title='MUTANO' type='Image'>
+    <b:widget-settings>
+      <b:widget-setting name='displayUrl'>https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjpfn5vI4oQCC4v-b02jUkaiOlRzo0mhrFr4cypmExBY-aoxi-JyjYwo5rLJKFF6_FSXizI_AsaJAfNePQymKeuyChDmQ29aLHCbCEc7flMybk7Zu7G6NSrgr2-K8_FTKua8euob97J0XfUoIuWJRQpdMQf1fcxtb9pxMt3_BQJmd7DIxIpTmUAP4dh2xIR/s1600/mutano.png</b:widget-setting>
+      <b:widget-setting name='displayHeight'>600</b:widget-setting>
+      <b:widget-setting name='sectionWidth'>0</b:widget-setting>
+      <b:widget-setting name='shrinkToFit'>false</b:widget-setting>
+      <b:widget-setting name='displayWidth'>600</b:widget-setting>
+      <b:widget-setting name='link'/>
+      <b:widget-setting name='caption'/>
+    </b:widget-settings>
+    <b:includable id='main'>
+    <b:if cond='data:title != &quot;&quot;'>
+      <h2><data:title/></h2>
+    </b:if>
+    <div class='widget-content'>
+      <b:tag cond='data:link' expr:href='data:link' name='a'>
+        <img expr:alt='data:title' expr:height='data:height' expr:id='data:widget.instanceId + &quot;_img&quot;' expr:src='data:sourceUrl' expr:width='data:width'>
+          <b:attr cond='data:sourceSet' expr:value='data:sourceSet' name='srcset'/>
+          <b:attr cond='data:sourceSet' name='sizes' value='auto, 100vw'/>
+          <b:attr cond='data:sourceSet' name='loading' value='lazy'/>
+          <b:attr cond='data:shrinkToFit' name='class' value='image-widget-shrink-to-fit'/>
+        </img>
+      </b:tag>
+      <br/>
+      <b:if cond='data:caption'>
+        <span class='caption'><data:caption/></span>
+      </b:if>
+    </div>
+    <b:include name='quickedit'/>
+    <b:include cond='data:shrinkToFit' name='shrinkToFitStyle'/>
+  </b:includable>
+    <b:includable id='shrinkToFitStyle'>
+    <style type='text/css'>
+      .image-widget-shrink-to-fit {
+        max-width: 100%;
+        height: auto;
+        object-fit: scale-down;
+      }
+    </style>
+  </b:includable>
+  </b:widget>
+</b:section><style>.copy::after{display:none}.frame{padding:20px}.layout{grid-template-columns:minmax(0,1fr) 258px;gap:20px}.posts{gap:18px}.footer{gap:14px;margin-top:22px;padding-top:18px}.footcol{padding:12px;font-size:12px;line-height:1.5}.footcol h3{margin:-12px -12px 10px;padding:8px 12px;font-size:12px}.footcol li{padding:3px 0}.footcol .item-thumbnail img{width:42px;height:42px}.footcol .item-snippet{display:none}.titans-strip{max-width:1180px;margin:0 auto 34px;padding:4px 18px 2px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap}.titans-strip .widget{margin:0;width:132px;text-align:center;background:#f1ebff;border:3px solid #9a7ede;border-radius:16px;padding:8px;box-shadow:5px 5px 0 rgba(75,35,143,.35)}.titans-strip .widget img{width:100%;height:132px;object-fit:cover;object-position:center 15%;border-radius:10px;display:block}.titans-strip .widget h2{margin:7px 0 0;font-size:11px;font-weight:800;letter-spacing:.12em;color:#fff;border-radius:999px;padding:4px 6px;background:#5b2a86}.titans-strip .widget:nth-child(1){border-color:#c1272d}.titans-strip .widget:nth-child(1) h2{background:#c1272d}.titans-strip .widget:nth-child(2){border-color:#e86a17}.titans-strip .widget:nth-child(2) h2{background:#e86a17}.titans-strip .widget:nth-child(3){border-color:#2b6cb0}.titans-strip .widget:nth-child(3) h2{background:#2b6cb0}.titans-strip .widget:nth-child(4){border-color:#5b2a86}.titans-strip .widget:nth-child(4) h2{background:#5b2a86}.titans-strip .widget:nth-child(5){border-color:#2e9e4f}.titans-strip .widget:nth-child(5) h2{background:#2e9e4f}@media(max-width:900px){.frame{margin:6px 6px 26px;padding:12px}.layout{grid-template-columns:1fr}.footer{grid-template-columns:1fr 1fr 1fr;gap:8px}.footcol{padding:9px;font-size:11px}.footcol h3{margin:-9px -9px 8px;padding:7px 8px;font-size:10px}.titans-strip{gap:8px;padding:4px 8px}.titans-strip .widget{width:calc(20% - 8px);padding:5px;border-width:2px}.titans-strip .widget img{height:82px}.titans-strip .widget h2{font-size:9px;letter-spacing:.04em}}</style>
+  
+
+<style>@media(max-width:900px){.footer{grid-template-columns:1fr;gap:12px}.footcol{padding:11px;font-size:12px}.footcol h3{margin:-11px -11px 9px;padding:8px 11px;font-size:12px}.titans-strip .widget h2{font-size:8px;letter-spacing:0;white-space:nowrap;overflow:hidden;padding:4px 2px}}</style>
+  
+
+<style>.titans-strip{background:transparent}.titans-strip .widget{display:flex;flex-direction:column;background:transparent;border:0;box-shadow:none;padding:0;border-radius:0}.titans-strip .widget .widget-content{order:1}.titans-strip .widget img{width:100%;height:185px;object-fit:contain;background:transparent;border-radius:0;filter:drop-shadow(0 8px 8px rgba(43,16,85,.35))}.titans-strip .widget h2{order:2;margin:6px auto 0;width:fit-content;padding:4px 10px}@media(max-width:900px){.titans-strip .widget{width:calc(20% - 6px);padding:0;border-width:0}.titans-strip .widget img{height:114px}.titans-strip .widget h2{padding:3px 5px}}</style>
+  
+
+
+<style>.titans-strip{display:flex;flex-wrap:nowrap;gap:6px;align-items:flex-end}.titans-strip .widget{flex:1 1 0;width:auto;min-width:0;max-width:170px}.titans-strip .widget img{height:190px}@media(max-width:900px){.titans-strip{gap:2px;padding:4px 6px}.titans-strip .widget{width:auto}.titans-strip .widget img{height:108px}.titans-strip .widget h2{font-size:8px;padding:3px 4px}}</style>
+  
+<script>(function(){function f(){document.querySelectorAll(&#39;.titans-strip img&#39;).forEach(function(i){var s=i.src||&#39;&#39;;if(s.indexOf(&#39;ciborgue.png&#39;)==-1)if(s.indexOf(&#39;ravena.png&#39;)==-1)return;var p=i.parentElement;if(p){p.style.setProperty(&#39;height&#39;,&#39;auto&#39;,&#39;important&#39;);p.style.setProperty(&#39;overflow&#39;,&#39;visible&#39;,&#39;important&#39;);}i.style.setProperty(&#39;clip-path&#39;,&#39;inset(0 11% 7% 11%)&#39;,&#39;important&#39;);i.style.setProperty(&#39;transform&#39;,&#39;none&#39;,&#39;important&#39;);i.style.setProperty(&#39;width&#39;,&#39;170%&#39;,&#39;important&#39;);i.style.setProperty(&#39;max-width&#39;,&#39;none&#39;,&#39;important&#39;);i.style.setProperty(&#39;margin-left&#39;,&#39;-35%&#39;,&#39;important&#39;);i.style.setProperty(&#39;object-fit&#39;,&#39;contain&#39;,&#39;important&#39;);i.style.setProperty(&#39;object-position&#39;,&#39;center bottom&#39;,&#39;important&#39;);i.style.removeProperty(&#39;height&#39;);});}f();setTimeout(f,900);setTimeout(f,1700);})();</script>
+
+<style>.titans-strip{align-items:flex-end!important}.titans-strip .widget{display:flex!important;flex-direction:column!important;justify-content:flex-end!important;overflow:visible!important}.titans-strip .widget img{width:100%!important;max-width:100%!important;height:auto!important;aspect-ratio:1/1!important;object-fit:contain!important;object-position:center bottom!important;transform:none!important;clip-path:none!important;margin:0!important;background:transparent!important;display:block!important}</style><script>(function(){function g(){document.querySelectorAll(&#39;.titans-strip img&#39;).forEach(function(i){var p=i.parentElement;if(p){p.style.setProperty(&#39;height&#39;,&#39;auto&#39;,&#39;important&#39;);p.style.setProperty(&#39;overflow&#39;,&#39;visible&#39;,&#39;important&#39;);}i.style.setProperty(&#39;width&#39;,&#39;100%&#39;,&#39;important&#39;);i.style.setProperty(&#39;max-width&#39;,&#39;100%&#39;,&#39;important&#39;);i.style.setProperty(&#39;margin-left&#39;,&#39;0&#39;,&#39;important&#39;);i.style.setProperty(&#39;clip-path&#39;,&#39;none&#39;,&#39;important&#39;);i.style.setProperty(&#39;transform&#39;,&#39;none&#39;,&#39;important&#39;);i.style.setProperty(&#39;height&#39;,&#39;auto&#39;,&#39;important&#39;);i.style.setProperty(&#39;object-fit&#39;,&#39;contain&#39;,&#39;important&#39;);i.style.setProperty(&#39;object-position&#39;,&#39;center bottom&#39;,&#39;important&#39;);});}g();setTimeout(g,2000);setTimeout(g,2800);})();</script>
+  
+<style>.titans-strip .widget img[alt=&quot;CIBORGUE&quot;]{transform:scale(1.35)!important;transform-origin:center bottom!important}.titans-strip .widget img[alt=&quot;RAVENA&quot;]{transform:scale(1.44)!important;transform-origin:center bottom!important}.titans-strip .widget img[alt=&quot;MUTANO&quot;]{transform:scale(1.44)!important;transform-origin:center bottom!important}</style><script>(function(){var s={&#39;CIBORGUE&#39;:1.35,&#39;RAVENA&#39;:1.44,&#39;MUTANO&#39;:1.44};function h(){document.querySelectorAll(&#39;.titans-strip img&#39;).forEach(function(i){if(s[i.alt]){i.style.setProperty(&#39;transform&#39;,&#39;scale(&#39;+s[i.alt]+&#39;)&#39;,&#39;important&#39;);i.style.setProperty(&#39;transform-origin&#39;,&#39;center bottom&#39;,&#39;important&#39;);}});}h();setTimeout(h,3200);setTimeout(h,4200);})();</script>
+
+<style>.titans-strip{margin-top:34px!important}.titans-strip .widget{overflow:visible!important}.titans-strip .widget img[alt=&quot;ROBIN&quot;]{transform:scale(1.45)!important;transform-origin:center bottom!important}.titans-strip .widget img[alt=&quot;ESTELAR&quot;]{transform:scale(1.45)!important;transform-origin:center bottom!important}.titans-strip .widget img[alt=&quot;CIBORGUE&quot;]{transform:scale(1.96)!important;transform-origin:center bottom!important}.titans-strip .widget img[alt=&quot;RAVENA&quot;]{transform:scale(2.09)!important;transform-origin:center bottom!important}.titans-strip .widget img[alt=&quot;MUTANO&quot;]{transform:scale(2.09)!important;transform-origin:center bottom!important}</style><script>(function(){var s={&#39;ROBIN&#39;:1.45,&#39;ESTELAR&#39;:1.45,&#39;CIBORGUE&#39;:1.96,&#39;RAVENA&#39;:2.09,&#39;MUTANO&#39;:2.09};function h(){document.querySelectorAll(&#39;.titans-strip img&#39;).forEach(function(i){if(s[i.alt]){i.style.setProperty(&#39;transform&#39;,&#39;scale(&#39;+s[i.alt]+&#39;)&#39;,&#39;important&#39;);i.style.setProperty(&#39;transform-origin&#39;,&#39;center bottom&#39;,&#39;important&#39;);i.style.setProperty(&#39;clip-path&#39;,&#39;none&#39;,&#39;important&#39;);}});}h();setTimeout(h,5000);setTimeout(h,6200);})();</script>
+
+<style>.titans-strip .widget img[alt=&quot;ROBIN&quot;]{transform:scale(1.95)!important;transform-origin:center bottom!important}.titans-strip .widget img[alt=&quot;ESTELAR&quot;]{transform:scale(1.95)!important;transform-origin:center bottom!important}</style><script>(function(){var s={&#39;ROBIN&#39;:1.95,&#39;ESTELAR&#39;:1.95};function h(){document.querySelectorAll(&#39;.titans-strip img&#39;).forEach(function(i){if(s[i.alt]){i.style.setProperty(&#39;transform&#39;,&#39;scale(&#39;+s[i.alt]+&#39;)&#39;,&#39;important&#39;);i.style.setProperty(&#39;transform-origin&#39;,&#39;center bottom&#39;,&#39;important&#39;);i.style.setProperty(&#39;clip-path&#39;,&#39;none&#39;,&#39;important&#39;);}});}h();setTimeout(h,7000);setTimeout(h,8200);})();</script>
+
+<style>.titans-strip .widget:has(img[alt=&quot;RAVENA&quot;]){order:1!important}.titans-strip .widget:has(img[alt=&quot;MUTANO&quot;]){order:2!important}.titans-strip .widget:has(img[alt=&quot;ROBIN&quot;]){order:3!important}.titans-strip .widget:has(img[alt=&quot;CIBORGUE&quot;]){order:4!important}.titans-strip .widget:has(img[alt=&quot;ESTELAR&quot;]){order:5!important}.titans-strip .widget img[alt=&quot;RAVENA&quot;]{transform:translateX(9px) scale(2.09)!important;transform-origin:center bottom!important}</style><script>(function(){var o={&#39;RAVENA&#39;:1,&#39;MUTANO&#39;:2,&#39;ROBIN&#39;:3,&#39;CIBORGUE&#39;:4,&#39;ESTELAR&#39;:5};function h(){document.querySelectorAll(&#39;.titans-strip img&#39;).forEach(function(i){var w=i.closest(&#39;.widget&#39;);if(o[i.alt])w.style.setProperty(&#39;order&#39;,o[i.alt],&#39;important&#39;);if(i.alt==&#39;RAVENA&#39;){i.style.setProperty(&#39;transform&#39;,&#39;translateX(9px) scale(2.09)&#39;,&#39;important&#39;);i.style.setProperty(&#39;transform-origin&#39;,&#39;center bottom&#39;,&#39;important&#39;);}});}h();setTimeout(h,9000);setTimeout(h,10200);})();</script>
+
+<style>.titans-strip .widget img[alt=&quot;RAVENA&quot;]{transform:translateX(17px) scale(2.09)!important;transform-origin:center bottom!important}</style><script>(function(){function h(){document.querySelectorAll(&#39;.titans-strip img&#39;).forEach(function(i){if(i.alt==&#39;RAVENA&#39;){i.style.setProperty(&#39;transform&#39;,&#39;translateX(17px) scale(2.09)&#39;,&#39;important&#39;);i.style.setProperty(&#39;transform-origin&#39;,&#39;center bottom&#39;,&#39;important&#39;);}});}h();setTimeout(h,11000);setTimeout(h,12200);})();</script>
+
+<style>.titans-strip .widget img[alt=&quot;RAVENA&quot;]{transform:translateX(26px) scale(2)!important;transform-origin:center bottom!important}</style><script>(function(){function h(){document.querySelectorAll(&#39;.titans-strip img&#39;).forEach(function(i){if(i.alt==&#39;RAVENA&#39;){i.style.setProperty(&#39;transform&#39;,&#39;translateX(26px) scale(2)&#39;,&#39;important&#39;);i.style.setProperty(&#39;transform-origin&#39;,&#39;center bottom&#39;,&#39;important&#39;);}});}h();setTimeout(h,13000);setTimeout(h,14200);})();</script>
+</body>
+</html>
