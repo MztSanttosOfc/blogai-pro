@@ -50,7 +50,7 @@ export const Route = createFileRoute("/_authenticated/templates")({
 
 /* JM Templates Pro: Comprar leva ao post de venda; Baixar baixa o XML direto;
    a prévia (print ao vivo) vem do blog de teste testetemplatespro1234. */
-const TUTORIAL_URL = "https://blog.monzart.com.br/2026/12/template-monzart-v1-para-blogger.html"; const JM_DESKTOP="/previews/jm-desktop.png";const JM_CELULAR="/previews/jm-celular.jpg";const TITAS_DESKTOP="/previews/titas-desktop.jpg";const TITAS_CELULAR="/previews/titas-celular.jpg"; const DOWNLOAD_URL = "/downloads/jm-templates-pro.xml";
+const TUTORIAL_URL = "https://blog.monzart.com.br/2026/12/template-monzart-v1-para-blogger.html"; const JM_DESKTOP="/previews/jm-desktop.png";const JM_CELULAR="/previews/jm-celular.jpg";const TITAS_DESKTOP="/previews/titas-desktop.jpg";const TITAS_CELULAR="/previews/titas-celular.jpg"; const DOWNLOAD_URL = "/downloads/jm-templates-pro.xml"; const TITAS_DOWNLOAD_URL = "/downloads/jovens-titas.xml"; const buyUrl = (id: string) => `/comprar-template?template=${id === "titas" ? "titas" : "jm"}`; const downloadUrl = (id: string) => (id === "titas" ? TITAS_DOWNLOAD_URL : DOWNLOAD_URL);
 
 /* Fotos reais (Unsplash) para a prévia parecer um blog vivo, como numa loja */
 const img = (id: string, w = 900) =>
@@ -442,10 +442,12 @@ function TemplatesPage() {
   });
   const isOwner = roleData?.isAdmin === true;
 
-  async function handleOwnerDownload() {
+  async function handleOwnerDownload(tplId: string) {
     setDownloadingPro(true);
     try {
-      const { downloadUrl } = await ownerDownload();
+      const { downloadUrl } = await ownerDownload({
+        data: { template: tplId === "titas" ? "titas" : "jm" },
+      });
       window.location.href = downloadUrl;
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Falha ao baixar o Template Pro.");
@@ -510,13 +512,13 @@ function TemplatesPage() {
                     Ver ao vivo
                   </Button>
                   <Button asChild className="h-12 w-full bg-red-500 text-base font-semibold text-white shadow hover:bg-red-600">
-                    <a href={tpl.id === "titas" ? tpl.demoUrl : TUTORIAL_URL} target="_blank" rel="noopener noreferrer">
+                    <a href={buyUrl(tpl.id)}>
                       <ShoppingCart className="mr-2 h-5 w-5" />
                       Comprar
                     </a>
                   </Button>
                   <Button asChild className="h-12 w-full bg-emerald-500 text-base font-semibold text-white shadow hover:bg-emerald-600">
-                    <a href={tpl.id === "titas" ? tpl.demoUrl : DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">
+                    <a href={downloadUrl(tpl.id)} download>
                       <Download className="mr-2 h-5 w-5" />
                       Baixar
                     </a>
@@ -524,7 +526,7 @@ function TemplatesPage() {
                   {isOwner && (
                     <Button
                       className="h-12 w-full bg-[#673ab7] text-base font-semibold text-white shadow hover:bg-[#5a33aa]"
-                      onClick={handleOwnerDownload}
+                      onClick={() => handleOwnerDownload(tpl.id)}
                       disabled={downloadingPro}
                     >
                       <Download className="mr-2 h-5 w-5" />
@@ -566,7 +568,7 @@ function TemplatesPage() {
               Fechar
             </Button>
             <Button asChild className="h-11 bg-emerald-500 px-6 text-base font-semibold text-white shadow hover:bg-emerald-600">
-              <a href={preview?.id === "titas" ? preview.demoUrl : DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">
+              <a href={downloadUrl(preview?.id ?? "jm")} download>
                 <Download className="mr-2 h-5 w-5" />
                 Baixar
               </a>

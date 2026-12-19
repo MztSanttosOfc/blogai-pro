@@ -14,7 +14,31 @@ import {
   checkTemplateOrderStatus,
 } from "@/lib/template-checkout.functions";
 
+type TemplateSlug = "jm" | "titas";
+
+const PRODUCT_COPY: Record<
+  TemplateSlug,
+  { name: string; blurb: string; freeUrl: string }
+> = {
+  jm: {
+    name: "JM Templates Pro",
+    blurb:
+      "Compra única, sem assinatura e sem créditos: pague, receba o JM Templates Pro sem o crédito no rodapé, com todas as alterações liberadas e suporte de instalação.",
+    freeUrl: "https://blog.monzart.com.br/2026/12/template-monzart-v1-para-blogger.html",
+  },
+  titas: {
+    name: "Jovens Titãs Template Pro",
+    blurb:
+      "Compra única, sem assinatura e sem créditos: pague, receba o template Jovens Titãs completo para Blogger, com todas as alterações liberadas e suporte de instalação.",
+    freeUrl:
+      "https://blog.monzart.com.br/2026/12/jovens-titas-template-pro-para-blogger.html",
+  },
+};
+
 export const Route = createFileRoute("/comprar-template")({
+  validateSearch: (search: Record<string, unknown>): { template: TemplateSlug } => ({
+    template: search.template === "titas" ? "titas" : "jm",
+  }),
   component: ComprarTemplatePage,
 });
 
@@ -31,6 +55,8 @@ interface PixData {
 }
 
 function ComprarTemplatePage() {
+  const { template } = Route.useSearch();
+  const copy = PRODUCT_COPY[template];
   const getInfo = useServerFn(getTemplateCheckoutInfo);
   const createPix = useServerFn(createTemplatePixPayment);
   const checkStatus = useServerFn(checkTemplateOrderStatus);
@@ -49,7 +75,7 @@ function ComprarTemplatePage() {
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
-    getInfo()
+    getInfo({ data: { template } })
       .then((info) => {
         setAmountCents(info.amountCents);
         setAmountUsdCents(info.amountUsdCents);
@@ -71,7 +97,7 @@ function ComprarTemplatePage() {
           if (pollRef.current) clearInterval(pollRef.current);
           setDownloadUrl(res.downloadUrl);
           setPaid(true);
-          toast.success("Pagamento confirmado! Template Pro liberado.");
+          toast.success(`Pagamento confirmado! ${copy.name} liberado.`);
         } else if (res.status === "failed") {
           if (pollRef.current) clearInterval(pollRef.current);
           toast.error("Pagamento não foi concluído. Tente novamente.");
@@ -91,7 +117,7 @@ function ComprarTemplatePage() {
     setLoading(true);
     try {
       const res = await createPix({
-        data: { name: name.trim(), email: email.trim(), cpf: onlyDigits(cpf), phone: onlyDigits(phone) },
+        data: { template, name: name.trim(), email: email.trim(), cpf: onlyDigits(cpf), phone: onlyDigits(phone) },
       });
       setPix(res);
       startPolling(res.orderId);
@@ -115,7 +141,7 @@ function ComprarTemplatePage() {
       if (res.status === "paid") {
         setDownloadUrl(res.downloadUrl);
         setPaid(true);
-        toast.success("Pagamento confirmado! Template Pro liberado.");
+        toast.success(`Pagamento confirmado! ${copy.name} liberado.`);
       } else {
         toast.info("Ainda não identificamos o pagamento. Aguarde alguns instantes.");
       }
@@ -131,11 +157,8 @@ function ComprarTemplatePage() {
           <LayoutTemplate className="h-6 w-6" />
         </div>
         <div className="space-y-1">
-          <h1 className="text-3xl font-bold tracking-tight">Template MonZart v1 Pro</h1>
-          <p className="text-muted-foreground">
-            Compra única, sem assinatura e sem créditos: pague, receba o template sem o crédito no
-            rodapé, com todas as alterações liberadas e suporte de instalação.
-          </p>
+          <h1 className="text-3xl font-bold tracking-tight">{copy.name}</h1>
+<p className="text-muted-foreground">{copy.blurb}</p>
         </div>
       </header>
 
@@ -156,13 +179,13 @@ function ComprarTemplatePage() {
             <CheckCircle2 className="h-16 w-16 text-success" />
             <p className="font-semibold">Pagamento confirmado!</p>
             <p className="text-sm text-muted-foreground">
-              Seu Template MonZart v1 Pro está liberado. Guarde o comprovante e o e-mail da compra
-              para o suporte.
+              Seu {copy.name} está liberado. Guarde o comprovante e o e-mail da compra para o
+              suporte.
             </p>
             {downloadUrl ? (
               <Button asChild className="w-full" variant="hero">
                 <a href={downloadUrl}>
-                  <Download className="mr-2 h-4 w-4" /> Baixar o Template Pro
+                  <Download className="mr-2 h-4 w-4" /> Baixar o {copy.name}
                 </a>
               </Button>
             ) : (
@@ -257,7 +280,7 @@ function ComprarTemplatePage() {
 
       <p className="text-center text-sm text-muted-foreground">
         Prefere começar grátis?{" "}
-        <a className="font-medium text-primary underline" href="https://blog.monzart.com.br/search/label/Templates">
+        <a className="font-medium text-primary underline" href={copy.freeUrl}>
           Baixe a versão gratuita no blog
         </a>
         .

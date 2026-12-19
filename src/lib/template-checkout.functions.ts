@@ -4,32 +4,88 @@ import { getRequestUrl } from "@tanstack/react-start/server";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 /**
- * Independent checkout for the Template MonZart v1 Pro.
+ * Independent checkout for the Blogger templates sold by Junnior:
+ *   /comprar-template            -> JM Templates Pro (default)
+ *   /comprar-template?template=titas -> Jovens Titãs Template Pro
  *
  * Uses the same SyncPay Pix integration as the BlogAI Pro plans
  * (src/lib/syncpay.server.ts), but orders live in public.template_orders and
  * NEVER touch subscriptions, plans or credits. Buyers coming from the blog
- * do not need a BlogAI Pro account.
+ * do not need a BlogAI Pro account. Each order stores its own product_id,
+ * and delivery is resolved from that product_id, so a Titãs buyer can never
+ * receive the JM file (and vice versa).
  *
- * Price is configurable via TEMPLATE_PRO_PRICE_CENTS (default
- * R$ 25,00, defined by Junnior; USD equivalent via TEMPLATE_PRO_PRICE_USD_CENTS).
- * Delivery after payment: short-lived signed URL (1h) for the Pro XML in
- * the private Supabase Storage bucket "template-pro" (the file itself is
- * never in this public repo). Falls back to TEMPLATE_PRO_DOWNLOAD_URL.
+ * Prices default to R$ 25,00 each (defined by Junnior) and are configurable
+ * per product via env. Delivery after payment: short-lived signed URL (1h)
+ * for that product's Pro XML in the private Supabase Storage bucket
+ * "template-pro". Falls back to the product's *_DOWNLOAD_URL env; the Titãs
+ * fallback defaults to its own public XML so a paid Titãs order always
+ * delivers the Titãs file, never the JM one.
  */
 
-export const TEMPLATE_PRODUCT_ID = "template-monzart-v1-pro";
-export const TEMPLATE_PRODUCT_NAME = "Template MonZart v1 Pro";
+export type TemplateSlug = "jm" | "titas";
 
-function priceCents(): number {
-  const raw = Number(process.env.TEMPLATE_PRO_PRICE_CENTS);
+interface TemplateProduct {
+  slug: TemplateSlug;
+  productId: string;
+  productName: string;
+  priceEnv: string;
+  priceUsdEnv: string;
+  storageFile: string;
+  downloadUrlEnv: string;
+  fallbackDownloadUrl: string | null;
+}
+
+const PRODUCTS: Record<TemplateSlug, TemplateProduct> = {
+  jm: {
+    slug: "jm",
+    // Legacy product_id kept so existing JM orders keep delivering the JM file.
+    productId: "template-monzart-v1-pro",
+    productName: "JM Templates Pro",
+    priceEnv: "TEMPLATE_PRO_PRICE_CENTS",
+    priceUsdEnv: "TEMPLATE_PRO_PRICE_USD_CENTS",
+    storageFile: "monzart-template-v1-pro.xml",
+    downloadUrlEnv: "TEMPLATE_PRO_DOWNLOAD_URL",
+    fallbackDownloadUrl: null,
+  },
+  titas: {
+    slug: "titas",
+    productId: "jovens-titas-template-pro",
+    productName: "Jovens Titãs Template Pro",
+    priceEnv: "TEMPLATE_TITAS_PRICE_CENTS",
+    priceUsdEnv: "TEMPLATE_TITAS_PRICE_USD_CENTS",
+    storageFile: "jovens-titas-pro.xml",
+    downloadUrlEnv: "TEMPLATE_TITAS_DOWNLOAD_URL",
+    fallbackDownloadUrl: "/downloads/jovens-titas.xml",
+  },
+};
+
+export const TEMPLATE_PRODUCT_ID = PRODUCTS.jm.productId;
+export const TEMPLATE_PRODUCT_NAME = PRODUCTS.jm.productName;
+
+function productForSlug(slug: TemplateSlug | undefined): TemplateProduct {
+  return PRODUCTS[slug ?? "jm"];
+}
+
+function productForProductId(productId: string | null | undefined): TemplateProduct {
+  return (
+    Object.values(PRODUCTS).find((p) => p.productId === productId) ?? PRODUCTS.jm
+  );
+}
+
+function priceCents(product: TemplateProduct): number {
+  const raw = Number(process.env[product.priceEnv]);
   return Number.isInteger(raw) && raw > 0 ? raw : 2500;
 }
 
-function priceUsdCents(): number {
-  const raw = Number(process.env.TEMPLATE_PRO_PRICE_USD_CENTS);
+function priceUsdCents(product: TemplateProduct): number {
+  const raw = Number(process.env[product.priceUsdEnv]);
   return Number.isInteger(raw) && raw > 0 ? raw : 490; // ~US$ 4.90 equivalent, configurable
 }
+
+const TemplateSlugInput = z.object({
+  template: z.enum(["jm", "titas"]).optional(),
+});
 
 function syncpayConfigured(): boolean {
   return Boolean(process.env.SYNCPAY_CLIENT_ID && process.env.SYNCPAY_CLIENT_SECRET);
@@ -44,16 +100,21 @@ async function ordersTable(): Promise<any> {
   return (supabaseAdmin as any).from("template_orders");
 }
 
-export const getTemplateCheckoutInfo = createServerFn({ method: "GET" }).handler(async () => {
-  return {
-    productName: TEMPLATE_PRODUCT_NAME,
-    amountCents: priceCents(),
-    amountUsdCents: priceUsdCents(),
-    paymentReady: syncpayConfigured(),
-  };
-});
+export const getTemplateCheckoutInfo = createServerFn({ method: "GET" })
+  .inputValidator((input: unknown) => TemplateSlugInput.parse(input ?? {}))
+  .handler(async ({ data }) => {
+    const product = productForSlug(data.template);
+    return {
+      template: product.slug,
+      productName: product.productName,
+      amountCents: priceCents(product),
+      amountUsdCents: priceUsdCents(product),
+      paymentReady: syncpayConfigured(),
+    };
+  });
 
 const CreateInput = z.object({
+  template: z.enum(["jm", "titas"]).optional(),
   name: z.string().trim().min(3, "Informe seu nome completo."),
   email: z.string().trim().email("Informe um e-mail válido."),
   cpf: z
@@ -76,12 +137,13 @@ export const createTemplatePixPayment = createServerFn({ method: "POST" })
       );
     }
     const { createCashIn } = await import("./syncpay.server");
-    const amountCents = priceCents();
+    const product = productForSlug(data.template);
+    const amountCents = priceCents(product);
     const origin = new URL(getRequestUrl()).origin;
 
     const charge = await createCashIn({
       amount: amountCents / 100,
-      description: `${TEMPLATE_PRODUCT_NAME} — MonZart Santtos`,
+      description: `${product.productName} — MonZart Santtos`,
       webhookUrl: `${origin}/api/public/webhooks/syncpay`,
       client: { name: data.name, cpf: data.cpf, email: data.email, phone: data.phone },
     });
@@ -89,7 +151,7 @@ export const createTemplatePixPayment = createServerFn({ method: "POST" })
     const orders = await ordersTable();
     const { data: order, error } = await orders
       .insert({
-        product_id: TEMPLATE_PRODUCT_ID,
+        product_id: product.productId,
         buyer_name: data.name,
         buyer_email: data.email,
         buyer_cpf: data.cpf,
@@ -99,7 +161,7 @@ export const createTemplatePixPayment = createServerFn({ method: "POST" })
         status: "pending",
         external_id: charge.identifier,
         pix_copy_paste: charge.pixCode,
-        metadata: { provider: "syncpay", source: "template-checkout" },
+        metadata: { provider: "syncpay", source: "template-checkout", template: product.slug },
       })
       .select("id")
       .single();
@@ -110,14 +172,14 @@ export const createTemplatePixPayment = createServerFn({ method: "POST" })
     await supabaseAdmin.from("financial_logs").insert({
       event: "template_order.created",
       level: "info",
-      payload: { order_id: order.id, identifier: charge.identifier, amount_cents: amountCents },
+      payload: { order_id: order.id, identifier: charge.identifier, amount_cents: amountCents, product_id: product.productId },
     });
 
     return {
       orderId: order.id as string,
       pixCode: charge.pixCode,
       amountCents,
-      productName: TEMPLATE_PRODUCT_NAME,
+      productName: product.productName,
     };
   });
 
@@ -129,13 +191,14 @@ const CheckInput = z.object({ orderId: z.string().uuid() });
  * generated on every status check, so an expired link is fixed by simply
  * reloading the checkout page. Falls back to TEMPLATE_PRO_DOWNLOAD_URL.
  */
-async function signedProDownloadUrl(): Promise<string | null> {
-  const fallback = process.env.TEMPLATE_PRO_DOWNLOAD_URL?.trim() || null;
+async function signedProDownloadUrl(product: TemplateProduct): Promise<string | null> {
+  const fallback =
+    process.env[product.downloadUrlEnv]?.trim() || product.fallbackDownloadUrl;
   try {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data, error } = await supabaseAdmin.storage
       .from("template-pro")
-      .createSignedUrl("monzart-template-v1-pro.xml", 3600, { download: true });
+      .createSignedUrl(product.storageFile, 3600, { download: true });
     if (!error && data?.signedUrl) return data.signedUrl;
     if (error) console.error("[template-checkout] signed url failed", error.message);
   } catch (err) {
@@ -147,8 +210,12 @@ async function signedProDownloadUrl(): Promise<string | null> {
   return fallback;
 }
 
-async function paidResult() {
-  return { status: "paid" as const, downloadUrl: await signedProDownloadUrl() };
+async function paidResult(product: TemplateProduct) {
+  return {
+    status: "paid" as const,
+    productName: product.productName,
+    downloadUrl: await signedProDownloadUrl(product),
+  };
 }
 
 /**
@@ -158,7 +225,8 @@ async function paidResult() {
  */
 export const getOwnerTemplateProDownload = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
+  .inputValidator((input: unknown) => TemplateSlugInput.parse(input ?? {}))
+  .handler(async ({ context, data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: roleRows, error } = await supabaseAdmin
       .from("user_roles")
@@ -167,7 +235,7 @@ export const getOwnerTemplateProDownload = createServerFn({ method: "POST" })
     if (error) throw new Error("Não foi possível validar seu acesso.");
     const isOwner = (roleRows ?? []).some((r) => r.role === "owner" || r.role === "admin");
     if (!isOwner) throw new Error("Download livre apenas para o dono.");
-    const downloadUrl = await signedProDownloadUrl();
+    const downloadUrl = await signedProDownloadUrl(productForSlug(data.template));
     if (!downloadUrl) throw new Error("Arquivo Pro ainda não disponível para download.");
     return { downloadUrl };
   });
@@ -182,14 +250,16 @@ export const checkTemplateOrderStatus = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const orders = await ordersTable();
     const { data: order } = await orders
-      .select("id, status, external_id")
+      .select("id, status, external_id, product_id")
       .eq("id", data.orderId)
       .maybeSingle();
 
     if (!order) throw new Error("Pedido não encontrado.");
 
-    if (order.status === "paid") return paidResult();
-    if (!order.external_id) return { status: "pending" as const, downloadUrl: null };
+    const product = productForProductId(order.product_id);
+    if (order.status === "paid") return paidResult(product);
+    if (!order.external_id)
+      return { status: "pending" as const, productName: product.productName, downloadUrl: null };
 
     const { getTransaction } = await import("./syncpay.server");
     const tx = await getTransaction(order.external_id);
@@ -198,13 +268,13 @@ export const checkTemplateOrderStatus = createServerFn({ method: "POST" })
       await orders
         .update({ status: "paid", paid_at: new Date().toISOString(), updated_at: new Date().toISOString() })
         .eq("id", order.id);
-      return paidResult();
+      return paidResult(product);
     }
     if (tx.status === "failed" || tx.status === "refunded") {
       await orders
         .update({ status: "failed", updated_at: new Date().toISOString() })
         .eq("id", order.id);
-      return { status: "failed" as const, downloadUrl: null };
+      return { status: "failed" as const, productName: product.productName, downloadUrl: null };
     }
-    return { status: "pending" as const, downloadUrl: null };
+    return { status: "pending" as const, productName: product.productName, downloadUrl: null };
   });
