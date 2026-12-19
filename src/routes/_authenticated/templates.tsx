@@ -76,7 +76,7 @@ type BlogTemplate = {
 
 const TEMPLATES: BlogTemplate[] = [
   {
-    id: "jm-templates-pro", previewDesktop: JM_DESKTOP, previewCelular: JM_CELULAR, demoUrl: "https://jmtemplatesproteste123.blogspot.com/?m=0",
+    id: "jm-templates-pro", previewDesktop: JM_DESKTOP, previewCelular: JM_CELULAR, demoUrl: "/demo/jm.html",
     name: "JM Templates Pro",
     description:
       "Template Blogger profissional estilo magazine em preto, branco e cinza: topo com logo central, menu em pílula com busca, slider de destaques, grid de posts, sidebar completa e rodapé rico. prévia desktop e celular do blog de teste, com download direto do XML.",
@@ -87,7 +87,7 @@ const TEMPLATES: BlogTemplate[] = [
       "Sidebar com sociais, populares e inscrição",
       "Rodapé rico em 4 colunas",
       "Menu em pílula com busca + prévia desktop/celular",
-      "Cores editáveis no personalizador"],}, {id:"titas", previewDesktop:TITAS_DESKTOP, previewCelular:TITAS_CELULAR, demoUrl:"https://testetemplatespro1234.blogspot.com/?m=0", name:"Jovens Titãs", description:"Template Blogger temático roxo e colorido, com capa de personagens, menu de episódios, busca e sidebar de populares.", badge:"Novo", features:["Capa roxa com personagens e chamada","Menu Início, Personagens, Missões e Episódios","Busca + redes sociais em destaque","Cards coloridos com marcadores","Sidebar com populares e marcadores","Prévia desktop/celular"]},];
+      "Cores editáveis no personalizador"],}, {id:"titas", previewDesktop:TITAS_DESKTOP, previewCelular:TITAS_CELULAR, demoUrl:"/demo/titas.html", name:"Jovens Titãs", description:"Template Blogger temático roxo e colorido, com capa de personagens, menu de episódios, busca e sidebar de populares.", badge:"Novo", features:["Capa roxa com personagens e chamada","Menu Início, Personagens, Missões e Episódios","Busca + redes sociais em destaque","Cards coloridos com marcadores","Sidebar com populares e marcadores","Prévia desktop/celular"]},];
 
 type PreviewMode = "desktop" | "mobile";
 
@@ -503,11 +503,11 @@ function TemplatesPage() {
                     className="h-12 w-full bg-sky-500 text-base font-semibold text-white shadow hover:bg-sky-600"
                     onClick={() => {
                       setMode(window.innerWidth < 768 ? "mobile" : "desktop");
-                      setPreview(tpl);
+                      window.open(tpl.demoUrl, "_blank", "noopener");
                     }}
                   >
                     <Eye className="mr-2 h-5 w-5" />
-                    Visualização
+                    Ver ao vivo
                   </Button>
                   <Button asChild className="h-12 w-full bg-red-500 text-base font-semibold text-white shadow hover:bg-red-600">
                     <a href={tpl.id === "titas" ? tpl.demoUrl : TUTORIAL_URL} target="_blank" rel="noopener noreferrer">
