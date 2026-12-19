@@ -41,7 +41,7 @@ export const Route = createFileRoute("/_authenticated/templates")({
       {
         name: "description",
         content:
-          "JM Templates Pro para Blogger: prévia ao vivo desktop e celular, download e tutorial de instalação.",
+          "JM Templates Pro para Blogger: prévia desktop e celular, download e tutorial de instalação.",
       },
     ],
   }),
@@ -50,7 +50,7 @@ export const Route = createFileRoute("/_authenticated/templates")({
 
 /* JM Templates Pro: Comprar leva ao post de venda; Baixar baixa o XML direto;
    a prévia (print ao vivo) vem do blog de teste testetemplatespro1234. */
-const TUTORIAL_URL = "https://blog.monzart.com.br/2026/12/template-monzart-v1-para-blogger.html"; const PREVIEW_URL = "https://testetemplatespro1234.blogspot.com/"; const DOWNLOAD_URL = "https://muse.ai/files/1501703789684194/1695303415385118/im0vlra54ws4a564ji07u0yb/jm-templates-pro.xml";
+const TUTORIAL_URL = "https://blog.monzart.com.br/2026/12/template-monzart-v1-para-blogger.html"; const JM_DESKTOP="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEij-zakMhDl4QZxlCfGr7ot5e2YP6wiIx31MuDHAxjIcyjgNX3QM-SYcbSVZYJmuGI6r_NXCtkhIVZ0r93ClpF5q1JJn_QO9zhgbnOvPiAZ0tdnT5UJbaivl-u2OHhsgizntmt_E9LDsWlamz23cDNu_rNTbhrJn_X8oLkA1UHg9qmoTha856tov-OTGoDp/s1280/jm-desktop.png";const JM_CELULAR="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhb9bI643PfK1dYS9aLzBKyRgmP728kPNP-Hk1XO2T3BN5IaqJSXbZRUe78PspYaib8Nsfz25hJPlNLNiDXdTC-FpOy8bniOUrquWA_UrykU49gAwihd1JgpOutOlzuRx1X6zn9ZNZYq9AkfzYMCT6fxbz_XXSeQvuwjeisPR6PH01v6PQq7ENDwaKXIWXI/s568/jm-celular.jpg";const TITAS_DESKTOP="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhYHlG1D_3QYRD8Fgzf1fYNWV8RBj5ZWLHc3AU1MUwEaarHQUqSPy2ucBrjrpJg6FBSghOHad_b36JYyCKscjTqppgguIbadcMhv9P5ZQjRym1E56ByKkONOWbTb3H7ohcBk3K57nb5D0gIwgFyRmb9ohZe8RNK2jrFqBXomPwtod/s1200/titas-desktop.jpg";const TITAS_CELULAR="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjCR-x9k9lRnGHvpTdEHI4RhtuBDH5BhuEt0jbz4Nha3YgC3xV6EOTs4ADVE5R7OOGw7jgZsdw7rrA5n9vS_j0z8arwpcAbecemeSb11mbhgE3rv1mojYXUidI7IpDokAIOl0lwHDpDXTW04JRJOpHd5SUBBhunCPjf-5o5chqKQDToFNUpJCG_8Ca/s568/titas-celular.jpg"; const DOWNLOAD_URL = "/downloads/jm-templates-pro.xml";
 
 /* Fotos reais (Unsplash) para a prévia parecer um blog vivo, como numa loja */
 const img = (id: string, w = 900) =>
@@ -71,15 +71,15 @@ type BlogTemplate = {
   name: string;
   description: string;
   badge: string;
-  features: string[];
+  features: string[]; previewDesktop: string; previewCelular: string; demoUrl: string;
 };
 
 const TEMPLATES: BlogTemplate[] = [
   {
-    id: "jm-templates-pro",
+    id: "jm-templates-pro", previewDesktop: JM_DESKTOP, previewCelular: JM_CELULAR, demoUrl: "https://jmtemplatesproteste123.blogspot.com/?m=0",
     name: "JM Templates Pro",
     description:
-      "Template Blogger profissional estilo magazine em preto, branco e cinza: topo com logo central, menu em pílula com busca, slider de destaques, grid de posts, sidebar completa e rodapé rico. Prévia ao vivo desktop e celular do blog de teste, com download direto do XML.",
+      "Template Blogger profissional estilo magazine em preto, branco e cinza: topo com logo central, menu em pílula com busca, slider de destaques, grid de posts, sidebar completa e rodapé rico. prévia desktop e celular do blog de teste, com download direto do XML.",
     badge: "Grátis",
     features: [
       "Topo preto com logo central e redes sociais",
@@ -87,10 +87,7 @@ const TEMPLATES: BlogTemplate[] = [
       "Sidebar com sociais, populares e inscrição",
       "Rodapé rico em 4 colunas",
       "Menu em pílula com busca + prévia desktop/celular",
-      "Cores editáveis no personalizador",
-    ],
-  },
-];
+      "Cores editáveis no personalizador"],}, {id:"titas", previewDesktop:TITAS_DESKTOP, previewCelular:TITAS_CELULAR, demoUrl:"https://testetemplatespro1234.blogspot.com/?m=0", name:"Jovens Titãs", description:"Template Blogger temático roxo e colorido, com capa de personagens, menu de episódios, busca e sidebar de populares.", badge:"Novo", features:["Capa roxa com personagens e chamada","Menu Início, Personagens, Missões e Episódios","Busca + redes sociais em destaque","Cards coloridos com marcadores","Sidebar com populares e marcadores","Prévia desktop/celular"]},];
 
 type PreviewMode = "desktop" | "mobile";
 
@@ -226,8 +223,8 @@ function Sidebar({ belowPosts = false }: { belowPosts?: boolean }) {
   );
 }
 
-function TemplateMockup({ mode }: { mode: PreviewMode }) {
-  const mobile = mode === "mobile"; return (<iframe src={PREVIEW_URL} title="Prévia ao vivo do JM Templates Pro" loading="lazy" className={mobile ? "block h-full min-h-[640px] w-full border-0 bg-white" : "pointer-events-none block h-[900px] w-full border-0 bg-white"} />);
+function TemplateMockup({ mode, tpl }: { mode: PreviewMode; tpl: BlogTemplate }) {
+  const mobile = mode === "mobile"; return (<img src={mobile ? tpl.previewCelular : tpl.previewDesktop} alt={`Prévia ${mobile ? "celular" : "desktop"} do template ${tpl.name}`} className="h-full w-full object-cover object-top" loading="lazy" />);
   return (
     <div
       className={`mx-auto overflow-hidden bg-[#f6f6fa] text-left shadow-xl ring-1 ring-black/10 ${
@@ -362,7 +359,7 @@ function TemplateMockup({ mode }: { mode: PreviewMode }) {
 
 const DESKTOP_DESIGN_WIDTH = 1100;
 
-function ScaledDesktopPreview({ interactive = false }: { interactive?: boolean }) {
+function ScaledDesktopPreview({ tpl, interactive = false }: { tpl: BlogTemplate; interactive?: boolean }) {
   const outerRef = useRef<HTMLDivElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
   const [fitScale, setFitScale] = useState(0.5);
@@ -399,7 +396,7 @@ function ScaledDesktopPreview({ interactive = false }: { interactive?: boolean }
             ref={innerRef}
             style={{ width: DESKTOP_DESIGN_WIDTH, transform: `scale(${scale})`, transformOrigin: "top left" }}
           >
-            <TemplateMockup mode="desktop" />
+            <TemplateMockup mode="desktop" tpl={tpl} />
           </div>
         </div>
       </div>
@@ -423,11 +420,11 @@ function ScaledDesktopPreview({ interactive = false }: { interactive?: boolean }
   );
 }
 
-function MobilePreview() {
+function MobilePreview({ tpl }: { tpl: BlogTemplate }) {
   return (
     <div className="flex h-full min-h-0 w-full justify-center overflow-hidden">
       <div className="h-full max-h-full w-[min(340px,calc(100vw-3rem))] overflow-y-auto overscroll-contain rounded-[2rem] shadow-xl [scrollbar-width:thin]">
-        <TemplateMockup mode="mobile" />
+        <TemplateMockup mode="mobile" tpl={tpl} />
       </div>
     </div>
   );
@@ -465,7 +462,7 @@ function TemplatesPage() {
           Templates
         </h1>
         <p className="text-sm text-muted-foreground">
-          JM Templates Pro para Blogger. Veja a prévia ao vivo desktop e celular, baixe o XML e aprenda a instalar
+          JM Templates Pro para Blogger. Veja a prévia desktop e celular, baixe o XML e aprenda a instalar
           e editar no blog MonZart.
         </p>
       </header>
@@ -476,7 +473,7 @@ function TemplatesPage() {
             <div className="grid lg:grid-cols-[1.85fr_1fr]">
               {/* vitrine: prévia com fotos reais */}
               <div className="h-[380px] min-w-0 bg-[#efe9fb]/60 p-3 sm:h-[520px] sm:p-5">
-                <ScaledDesktopPreview />
+                <ScaledDesktopPreview tpl={tpl} />
               </div>
               {/* detalhes + botões de loja */}
               <div className="flex flex-col gap-4 p-5">
@@ -544,7 +541,7 @@ function TemplatesPage() {
       <Dialog open={!!preview} onOpenChange={(open) => !open && setPreview(null)}>
         <DialogContent className="flex h-[92dvh] max-h-[92dvh] w-[calc(100vw-1rem)] flex-col overflow-hidden p-4 sm:max-w-6xl sm:p-6">
           <DialogHeader className="pr-10 text-left">
-            <DialogTitle className="pr-2 leading-snug">{preview?.name} — prévia ao vivo</DialogTitle>
+            <DialogTitle className="pr-2 leading-snug">{preview?.name} — prévia</DialogTitle>
             <DialogDescription>
               Assim fica a página inicial do seu blog com este template. Gostou? Baixe e aprenda a
               instalar e editar passo a passo no blog MonZart.
@@ -561,7 +558,7 @@ function TemplatesPage() {
             </Button>
           </div>
           <div className="min-h-0 flex-1">
-            {mode === "desktop" ? <ScaledDesktopPreview interactive /> : <MobilePreview />}
+            {mode === "desktop" ? <ScaledDesktopPreview tpl={preview} interactive /> : <MobilePreview tpl={preview} />}
           </div>
           <div className="flex shrink-0 flex-wrap justify-end gap-2 pt-2">
             <Button variant="ghost" onClick={() => setPreview(null)}>
