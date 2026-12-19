@@ -224,7 +224,7 @@ function Sidebar({ belowPosts = false }: { belowPosts?: boolean }) {
 }
 
 function TemplateMockup({ mode, tpl }: { mode: PreviewMode; tpl: BlogTemplate }) {
-  const mobile = mode === "mobile"; return (<img src={mobile ? tpl.previewCelular : tpl.previewDesktop} alt={`Prévia ${mobile ? "celular" : "desktop"} do template ${tpl.name}`} className="h-full w-full object-cover object-top" loading="lazy" />);
+  const mobile = mode === "mobile"; return (<img src={mobile ? tpl.previewCelular : tpl.previewDesktop} alt={`Prévia ${mobile ? "celular" : "desktop"} do template ${tpl.name}`} className="block w-full object-cover object-top" loading="lazy" />);
   return (
     <div
       className={`mx-auto overflow-hidden bg-[#f6f6fa] text-left shadow-xl ring-1 ring-black/10 ${
@@ -507,16 +507,16 @@ function TemplatesPage() {
                     }}
                   >
                     <Eye className="mr-2 h-5 w-5" />
-                    Visualização ao vivo
+                    Visualização
                   </Button>
                   <Button asChild className="h-12 w-full bg-red-500 text-base font-semibold text-white shadow hover:bg-red-600">
-                    <a href={TUTORIAL_URL} target="_blank" rel="noopener noreferrer">
+                    <a href={tpl.id === "titas" ? tpl.demoUrl : TUTORIAL_URL} target="_blank" rel="noopener noreferrer">
                       <ShoppingCart className="mr-2 h-5 w-5" />
                       Comprar
                     </a>
                   </Button>
                   <Button asChild className="h-12 w-full bg-emerald-500 text-base font-semibold text-white shadow hover:bg-emerald-600">
-                    <a href={DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">
+                    <a href={tpl.id === "titas" ? tpl.demoUrl : DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">
                       <Download className="mr-2 h-5 w-5" />
                       Baixar
                     </a>
@@ -558,7 +558,7 @@ function TemplatesPage() {
             </Button>
           </div>
           <div className="min-h-0 flex-1">
-            {mode === "desktop" ? <ScaledDesktopPreview tpl={preview} interactive /> : <MobilePreview tpl={preview} />}
+            {mode === "desktop" ? <ScaledDesktopPreview tpl={preview ?? TEMPLATES[0]} interactive /> : <MobilePreview tpl={preview ?? TEMPLATES[0]} />}
           </div>
           <div className="flex shrink-0 flex-wrap justify-end gap-2 pt-2">
             <Button variant="ghost" onClick={() => setPreview(null)}>
@@ -566,7 +566,7 @@ function TemplatesPage() {
               Fechar
             </Button>
             <Button asChild className="h-11 bg-emerald-500 px-6 text-base font-semibold text-white shadow hover:bg-emerald-600">
-              <a href={DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">
+              <a href={preview?.id === "titas" ? preview.demoUrl : DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">
                 <Download className="mr-2 h-5 w-5" />
                 Baixar
               </a>
