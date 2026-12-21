@@ -1,0 +1,533 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:version='2' class='v2' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<meta content='width=device-width,initial-scale=1' name='viewport'/>
+<b:include data='blog' name='all-head-content'/>
+<title><data:view.title.escaped/></title>
+<link href='https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&amp;family=Quicksand:wght@400;600;700&amp;display=swap' rel='stylesheet'/>
+<b:skin><![CDATA[
+/* Moranguinho de Papel - Kawaii/Goodies - codigo original JM Templates Pro (teste) */
+*{box-sizing:border-box}body{margin:0;font-family:Quicksand,Arial,sans-serif;color:#6b4256;background:#fff0f6;background-image:radial-gradient(#ffd6e8 2.2px,transparent 2.3px),radial-gradient(#ffe3ef 2.2px,transparent 2.3px);background-size:34px 34px;background-position:0 0,17px 17px}a{color:#d63384;text-decoration:none}
+.topbar{background:#ff8fbf;color:#fff;text-align:center;font-weight:700;font-size:13px;letter-spacing:.06em;padding:9px 14px}.topbar span{opacity:.85;font-weight:600}
+.hero{padding:42px 18px 26px;text-align:center}.hero-in{max-width:820px;margin:auto;background:rgba(255,255,255,.78);border:3px dashed #ffb3d1;border-radius:38px;padding:30px 22px 26px;box-shadow:0 14px 34px rgba(214,51,132,.14)}
+.stickers{font-size:30px;letter-spacing:12px}.logo{display:block;font-family:'Baloo 2',cursive;font-size:64px;line-height:1.02;font-weight:800;color:#d63384;text-shadow:3px 3px 0 #ffe0ee}.logo span{color:#ff8fbf;margin-left:10px}.hero p{margin:10px 0 16px;font-size:17px;color:#8a5a70;font-weight:600}
+.hero-tags i{font-style:normal;background:#fff;border:2px solid #ffc7dd;color:#c2256b;border-radius:999px;padding:5px 13px;margin:3px;display:inline-block;font-weight:700;font-size:13px}
+.menu{position:sticky;top:12px;z-index:20;max-width:980px;margin:4px auto 28px;padding:8px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;background:rgba(255,255,255,.94);border:2px solid #ffc7dd;border-radius:999px;box-shadow:0 10px 24px rgba(214,51,132,.14)}
+.menu a{padding:9px 18px;border-radius:999px;font-weight:700;color:#8a3a5f;background:#fff0f6;transition:.2s}.menu a:hover{background:#ff8fbf;color:#fff;transform:translateY(-2px)}
+.wrap{max-width:1120px;margin:auto;padding:0 18px 44px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:24px}.card{background:#fff;border:2px solid #ffd6e8;border-radius:30px;overflow:hidden;box-shadow:0 12px 28px rgba(214,51,132,.12);transition:.25s}.card:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:0 18px 34px rgba(214,51,132,.18)}
+.thumb{display:block;height:200px;overflow:hidden;background:linear-gradient(135deg,#ffb3d1,#ffe3ef 55%,#fff3c9)}.thumb img{width:100%;height:100%;object-fit:cover;display:block}.noimg{height:100%;display:grid;place-items:center;font-size:64px}
+.card-in{padding:20px 22px 24px}.meta{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#c77a9b}.card h2{font-family:'Baloo 2',cursive;font-size:27px;line-height:1.15;margin:8px 0}.card h2 a{color:#7a2d4f}.card h2 a:hover{color:#d63384}.snippet{color:#7c5a6a;line-height:1.65;font-size:15px}
+.chips{margin:12px 0}.chips a{background:#fff0f6;border:1.5px solid #ffc7dd;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:700;margin:2px;display:inline-block}
+.read{display:inline-block;margin-top:8px;background:#ff6fae;color:#fff!important;font-weight:700;padding:10px 20px;border-radius:999px;box-shadow:0 6px 0 #e0508f}.read:hover{background:#ff8fbf}
+.single{grid-column:1/-1;padding:34px}.single:hover{transform:none}.single h1{font-family:'Baloo 2',cursive;font-size:42px;line-height:1.1;color:#7a2d4f;margin:10px 0 18px}.post-body{line-height:1.85;font-size:17px;color:#664455}.post-body img{max-width:100%;height:auto;border-radius:22px;border:3px solid #ffd6e8}.post-body h3{font-family:'Baloo 2',cursive}
+.status{background:#fff;border:2px dashed #ff8fbf;border-radius:22px;padding:16px 20px;margin-bottom:22px;font-weight:700;color:#a03a68}
+.search-head{font-family:'Baloo 2',cursive;color:#d63384;font-size:32px;margin:0 0 16px}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px;flex-wrap:wrap}.pager a{background:#fff;border:2px solid #ffc7dd;border-radius:999px;padding:11px 20px;font-weight:700;box-shadow:0 5px 0 #ffd6e8}.pager a:hover{background:#ff8fbf;color:#fff}.pager .home-pill{background:#fff0f6}
+.side{display:grid;gap:24px}.box{background:#fff;border:2px solid #ffd6e8;border-radius:30px;padding:24px 22px;box-shadow:0 12px 28px rgba(214,51,132,.11);text-align:center}.box h3{font-family:'Baloo 2',cursive;color:#d63384;font-size:23px;margin:0 0 12px}.avatar{width:104px;height:104px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font-size:54px;background:linear-gradient(135deg,#ffe0ee,#fff3c9);border:4px solid #ffb3d1}.box p{color:#7c5a6a;line-height:1.65;font-size:14.5px}
+.social a{display:inline-grid;place-items:center;width:42px;height:42px;margin:4px;border-radius:50%;background:#fff0f6;border:2px solid #ffc7dd;font-size:19px}
+.search{display:flex;background:#fff0f6;border:2px solid #ffc7dd;border-radius:999px;overflow:hidden}.search input{flex:1;border:0;background:transparent;padding:12px 16px;font:inherit;min-width:0;outline:0}.search button{border:0;background:#ff6fae;color:#fff;padding:0 18px;font-size:17px;cursor:pointer}
+.goodie{display:flex;align-items:center;gap:12px;text-align:left;background:#fff7fb;border:2px dashed #ffc7dd;border-radius:20px;padding:11px 14px;margin:10px 0;font-weight:700;color:#8a3a5f}.goodie b{font-size:24px}.goodie small{display:block;color:#b07a93;font-weight:600}
+.popitem{display:flex;align-items:center;gap:13px;text-align:left;padding:10px;border-radius:20px;margin:6px 0;background:#fff7fb;border:2px solid #ffe3ef;font-weight:700;color:#7a2d4f;line-height:1.35}.popitem:hover{border-color:#ffb3d1;background:#fff0f6}.popitem img{width:62px;height:62px;border-radius:16px;object-fit:cover;flex:0 0 62px;border:2px solid #ffd6e8}.popitem .pnoimg{width:62px;height:62px;border-radius:16px;flex:0 0 62px;display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,#ffb3d1,#fff3c9)}
+.news{background:linear-gradient(160deg,#ff8fbf,#ffb3d1);border-color:#ff8fbf}.news h3,.news p{color:#fff}.news .search{background:#fff;border-color:#fff}.news small{color:#fff;opacity:.9;display:block;margin-top:10px;line-height:1.5}.news-ok{display:none;background:#fff;color:#c2256b;border-radius:18px;padding:12px;font-weight:700;margin-top:12px}
+.ContactForm{background:#fff;border:2px solid #ffd6e8;border-radius:30px;padding:24px 22px;box-shadow:0 12px 28px rgba(214,51,132,.11)}.ContactForm .title{font-family:'Baloo 2',cursive;color:#d63384;font-size:23px;text-align:center;margin:0 0 12px}.contact-form-widget input,.contact-form-widget textarea{width:100%;border:2px solid #ffc7dd;border-radius:16px;background:#fff7fb;padding:11px 14px;font:inherit;margin:5px 0 10px;outline:0}.contact-form-button-submit{background:#ff6fae!important;color:#fff!important;border:0!important;border-radius:999px!important;font-weight:700;cursor:pointer;box-shadow:0 5px 0 #e0508f}
+.comments{margin-top:36px;border-top:3px dashed #ffc7dd;padding-top:24px}.comments h3,.comments .title{font-family:'Baloo 2',cursive;color:#d63384;font-size:28px;margin:0 0 16px}.comments .comment,.comment-thread .comment{background:#fff7fb;border:2px solid #ffe3ef;border-radius:24px;padding:16px 18px;margin:14px 0}.comments .avatar-image-container img,.comments img.avatar{width:46px;height:46px;border-radius:50%;border:3px solid #ffb3d1;float:left;margin-right:12px}.comments .comment-header{font-weight:700;color:#7a2d4f}.comments .datetime{color:#c77a9b;font-size:12.5px;font-weight:600}.comments .comment-content{color:#664455;line-height:1.7;clear:both;padding-top:8px}.comments .comment-actions a{background:#fff;border:1.5px solid #ffc7dd;border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:700;margin-right:6px}.comment-form{background:#fff0f6;border:2px dashed #ffb3d1;border-radius:24px;padding:18px;margin-top:20px}.comment-form iframe{width:100%;border:0;border-radius:16px;background:#fff}
+.notfound{grid-column:1/-1;text-align:center;padding:52px 26px}.notfound .big{font-family:'Baloo 2',cursive;font-size:96px;line-height:1;color:#ff6fae;text-shadow:4px 4px 0 #ffe0ee}.notfound h2{font-family:'Baloo 2',cursive;color:#7a2d4f;font-size:34px;margin:12px 0 8px}.notfound p{color:#7c5a6a;line-height:1.7}.notfound .faces{font-size:40px;letter-spacing:10px}
+footer{background:#ff8fbf;color:#fff;text-align:center;padding:34px 18px 40px;border-radius:44px 44px 0 0}footer .flogo{font-family:'Baloo 2',cursive;font-size:34px;font-weight:800}footer p{opacity:.92;line-height:1.7}footer a{color:#fff;font-weight:700;text-decoration:underline}
+.widget{margin:0}.section{margin:0}
+@media(max-width:920px){.wrap{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.logo{font-size:50px}}
+@media(max-width:620px){.cards{grid-template-columns:1fr}.side{grid-template-columns:1fr}.logo{font-size:40px}.logo span{display:block;margin:0}.hero{padding-top:24px}.menu{border-radius:28px;margin:0 14px 24px}.menu a{padding:8px 13px;font-size:14px}.single{padding:24px 20px}.single h1{font-size:32px}.thumb{height:190px}.notfound .big{font-size:70px}.pager{justify-content:center}}
+]]></b:skin>
+</head>
+<body>
+<div class='topbar'>&#9825; bem-vinda ao cantinho &#9825; <span>&#8226; template de teste</span></div>
+<header class='hero'><div class='hero-in'><div class='stickers'>🍓 🧁 🌸</div><a class='logo' expr:href='data:blog.homepageUrl'>Moranguinho<span>de Papel</span></a><p>um diário fofo de coisinhas boas, papelaria e dias cor-de-rosa &#10047;</p><div class='hero-tags'><i>🧁 goodies</i><i>🎀 papelaria</i><i>🌸 diário</i><i>🍓 receitinhas</i></div></div></header>
+<nav class='menu'><a expr:href='data:blog.homepageUrl'>&#8962; Início</a><a href='/search/label/Goodies'>🧁 Goodies</a><a href='/search/label/Papelaria'>🎀 Papelaria</a><a href='/search/label/Diario'>🌸 Diário</a><a href='/p/sobre.html'>&#9825; Sobre</a><a href='/p/contato.html'>💌 Contato</a></nav>
+<div class='wrap'><main>
+<b:section class='main' id='main' maxwidgets='1' showaddelement='no'>
+  <b:widget id='Blog1' locked='true' title='Postagens no blog' type='Blog' version='2' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='showDateHeader'>false</b:widget-setting>
+      <b:widget-setting name='showShareButtons'>true</b:widget-setting>
+      <b:widget-setting name='showCommentLink'>true</b:widget-setting>
+      <b:widget-setting name='showAuthor'>false</b:widget-setting>
+      <b:widget-setting name='style.unittype'>TextAndImage</b:widget-setting>
+      <b:widget-setting name='timestampLabel'/>
+      <b:widget-setting name='reactionsLabel'/>
+      <b:widget-setting name='showAuthorProfile'>false</b:widget-setting>
+      <b:widget-setting name='style.layout'>1x1</b:widget-setting>
+      <b:widget-setting name='showLabels'>true</b:widget-setting>
+      <b:widget-setting name='showLocation'>true</b:widget-setting>
+      <b:widget-setting name='postLabelsLabel'/>
+      <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+      <b:widget-setting name='postsPerAd'>3</b:widget-setting>
+      <b:widget-setting name='showBacklinks'>false</b:widget-setting>
+      <b:widget-setting name='showInlineAds'>true</b:widget-setting>
+      <b:widget-setting name='showReactions'>false</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main' var='top'><b:if cond='data:view.isError'><div class='cards'><article class='card notfound'><div class='faces'>🧁 🍓 🌸</div><div class='big'>404</div><h2>ops! essa página se perdeu no caminho...</h2><p>talvez ela tenha ido comprar adesivos e não voltou &#9825;<br/>que tal voltar para o início ou buscar um goodie?</p><a class='read' expr:href='data:blog.homepageUrl'>&#8592; voltar ao início</a></article></div><b:else/><b:if cond='data:view.isSearch'><h2 class='search-head'>resultados da busca 🔎</h2></b:if><b:if cond='data:navMessage'><div class='status'><data:navMessage/></div></b:if><div class='cards'><b:loop values='data:posts' var='post'><b:include data='post' name='post'/></b:loop></div><b:include name='nextprev'/></b:if></b:includable>
+    <b:includable id='aboutPostAuthor'>
+  <div class='author-name'>
+    <a class='g-profile' expr:href='data:post.author.profileUrl' rel='author' title='author profile'>
+      <span>
+        <data:post.author.name/>
+      </span>
+    </a>
+  </div>
+  <div>
+    <span class='author-desc'>
+      <data:post.author.aboutMe/>
+    </span>
+  </div>
+</b:includable>
+    <b:includable id='addComments'>
+  <a expr:href='data:post.commentsUrl' expr:onclick='data:post.commentsUrlOnclick'>
+    <b:message name='messages.postAComment'/>
+  </a>
+</b:includable>
+    <b:includable id='commentAuthorAvatar'>
+  <div class='avatar-image-container'>
+    <img class='author-avatar' expr:src='data:comment.authorAvatarSrc' height='35' width='35'/>
+  </div>
+</b:includable>
+    <b:includable id='commentDeleteIcon' var='comment'>
+  <span expr:class='&quot;item-control &quot; + data:comment.adminClass'>
+    <b:if cond='data:showCmtPopup'>
+      <div class='goog-toggle-button'>
+        <div class='goog-inline-block comment-action-icon'/>
+      </div>
+    <b:else/>
+      <a class='comment-delete' expr:href='data:comment.deleteUrl' expr:title='data:messages.deleteComment'>
+        <img src='https://resources.blogblog.com/img/icon_delete13.gif'/>
+      </a>
+    </b:if>
+  </span>
+</b:includable>
+    <b:includable id='commentForm' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <h4 id='comment-post-message'><data:messages.postAComment/></h4>
+    <b:if cond='data:this.messages.blogComment != &quot;&quot;'>
+      <p><data:this.messages.blogComment/></p>
+    </b:if>
+    <b:include data='post' name='commentFormIframeSrc'/>
+    <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+    <b:includable id='commentFormIframeSrc' var='post'>
+  <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+</b:includable>
+    <b:includable id='commentItem' var='comment'>
+  <div class='comment' expr:id='&quot;c&quot; + data:comment.id'>
+    <b:include cond='data:blog.enabledCommentProfileImages' name='commentAuthorAvatar'/>
+
+    <div class='comment-block'>
+      <div class='comment-author'>
+        <b:if cond='data:comment.authorUrl'>
+          <b:message name='messages.authorSaidWithLink'>
+            <b:param expr:value='data:comment.author' name='authorName'/>
+            <b:param expr:value='data:comment.authorUrl' name='authorUrl'/>
+          </b:message>
+        <b:else/>
+          <b:message name='messages.authorSaid'>
+            <b:param expr:value='data:comment.author' name='authorName'/>
+          </b:message>
+        </b:if>
+      </div>
+      <div expr:class='&quot;comment-body&quot; + (data:comment.isDeleted ? &quot; deleted&quot; : &quot;&quot;)'>
+        <data:comment.body/>
+      </div>
+      <div class='comment-footer'>
+        <span class='comment-timestamp'>
+          <a expr:href='data:comment.url' title='comment permalink'>
+            <data:comment.timestamp/>
+          </a>
+          <b:include data='comment' name='commentDeleteIcon'/>
+        </span>
+      </div>
+    </div>
+  </div>
+</b:includable>
+    <b:includable id='commentList' var='comments'>
+  <div id='comments-block'>
+    <b:loop values='data:comments' var='comment'>
+      <b:include data='comment' name='commentItem'/>
+    </b:loop>
+  </div>
+</b:includable>
+    <b:includable id='commentPicker' var='post'>
+  <b:if cond='data:post.showThreadedComments'>
+    <b:include data='post' name='threadedComments'/>
+  <b:else/>
+    <b:include data='post' name='comments'/>
+  </b:if>
+</b:includable>
+    <b:includable id='comments' var='post'>
+  <section expr:class='&quot;comments&quot; + (data:post.embedCommentForm ? &quot; embed&quot; : &quot;&quot;)' expr:data-num-comments='data:post.numberOfComments' id='comments'>
+    <a name='comments'/>
+    <b:if cond='data:post.allowComments'>
+
+      <b:include name='commentsTitle'/>
+
+      <div expr:id='data:widget.instanceId + &quot;_comments-block-wrapper&quot;'>
+        <b:include cond='data:post.comments' data='post.comments' name='commentList'/>
+      </div>
+
+      <b:if cond='data:post.commentPagingRequired'>
+        <div class='paging-control-container'>
+          <b:if cond='data:post.hasOlderLinks'>
+            <a expr:class='data:post.oldLinkClass' expr:href='data:post.oldestLinkUrl'>
+              <data:messages.oldest/>
+            </a>
+            <a expr:class='data:post.oldLinkClass' expr:href='data:post.olderLinkUrl'>
+              <data:messages.older/>
+            </a>
+          </b:if>
+
+          <span class='comment-range-text'>
+            <data:post.commentRangeText/>
+          </span>
+
+          <b:if cond='data:post.hasNewerLinks'>
+            <a expr:class='data:post.newLinkClass' expr:href='data:post.newerLinkUrl'>
+              <data:messages.newer/>
+            </a>
+            <a expr:class='data:post.newLinkClass' expr:href='data:post.newestLinkUrl'>
+              <data:messages.newest/>
+            </a>
+          </b:if>
+        </div>
+      </b:if>
+
+      <div class='footer'>
+        <b:if cond='data:post.embedCommentForm'>
+          <b:if cond='data:post.allowNewComments'>
+            <b:include data='post' name='commentForm'/>
+          <b:else/>
+            <data:post.noNewCommentsText/>
+          </b:if>
+        <b:else/>
+          <b:if cond='data:post.allowComments'>
+            <b:include data='post' name='addComments'/>
+          </b:if>
+        </b:if>
+      </div>
+    </b:if>
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='allowtransparency' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+  </section>
+</b:includable>
+    <b:includable id='commentsTitle'>
+  <h3 class='title'><data:messages.comments/></h3>
+</b:includable>
+    <b:includable id='feedLinks'>
+  <b:if cond='!data:view.isPost'> <!-- Blog feed links -->
+    <b:if cond='data:feedLinks'>
+      <div class='blog-feeds'>
+        <b:include data='feedLinks' name='feedLinksBody'/>
+      </div>
+    </b:if>
+  <b:else/> <!--Post feed links -->
+    <div class='post-feeds'>
+      <b:loop values='data:posts' var='post'>
+        <b:if cond='data:post.allowComments and data:post.feedLinks'>
+          <b:include data='post.feedLinks' name='feedLinksBody'/>
+        </b:if>
+      </b:loop>
+    </div>
+  </b:if>
+</b:includable>
+    <b:includable id='feedLinksBody' var='links'>
+  <div class='feed-links'>
+  <data:messages.subscribeTo/>
+  <b:loop values='data:links' var='f'>
+     <a class='feed-link' expr:href='data:f.url' expr:type='data:f.mimeType' target='_blank'><data:f.name/> (<data:f.feedType/>)</a>
+  </b:loop>
+  </div>
+</b:includable>
+    <b:includable id='homePageLink'>
+  <a class='home-link' expr:href='data:blog.homepageUrl'>
+    <data:messages.home/>
+  </a>
+</b:includable>
+    <b:includable id='iframeComments' var='post'>
+  <!-- G+ comments, no longer available. The includable is retained for backwards-compatibility. -->
+</b:includable>
+    <b:includable id='inlineAd' var='post'>
+  <b:if cond='!data:view.isPreview'>
+    <b:if cond='data:this.adCode or data:this.adClientId or data:blog.adsenseClientId'>
+      <!-- Ad -->
+      <div class='inline-ad'>
+        <b:if cond='data:this.adCode != &quot;&quot;'>
+          <data:this.adCode/>
+        <b:else/>
+          <b:include cond='data:this.adClientId or data:blog.adsenseClientId' name='defaultAdUnit'/>
+        </b:if>
+      </div>
+    </b:if>
+  <b:else/>
+    <div class='inline-ad'>
+      <div class='inline-ad-placeholder'>
+        <span><b:message name='messages.adsGoHere'/></span>
+      </div>
+    </div>
+  </b:if>
+</b:includable>
+    <b:includable id='nextPageLink'>
+  <a class='blog-pager-older-link' expr:href='data:olderPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-older-link&quot;' expr:title='data:messages.olderPosts'>
+    <data:messages.olderPosts/>
+  </a>
+</b:includable>
+    <b:includable id='nextprev'><div class='pager'><b:if cond='data:newerPageUrl'><a expr:href='data:newerPageUrl'>&#8592; mais novas</a><b:else/><span/></b:if><a class='home-pill' expr:href='data:blog.homepageUrl'>&#8962; início</a><b:if cond='data:olderPageUrl'><a expr:href='data:olderPageUrl'>mais antigas &#8594;</a><b:else/><span/></b:if></div></b:includable>
+    <b:includable id='post' var='post'><b:if cond='data:view.isSingleItem'><article class='card single'><div class='meta'><data:post.date/> &#9825; <data:post.author.name/></div><h1><data:post.title/></h1><div class='post-body'><data:post.body/></div><div class='chips'><b:loop values='data:post.labels' var='label'><a expr:href='data:label.url'><data:label.name/></a></b:loop></div><a class='read' expr:href='data:blog.homepageUrl'>&#8592; voltar ao início</a><b:if cond='data:view.isPost'><b:include data='post' name='comments'/></b:if></article><b:else/><article class='card'><a class='thumb' expr:href='data:post.url'><b:if cond='data:post.featuredImage'><img expr:alt='data:post.title' expr:src='data:post.featuredImage'/><b:else/><span class='noimg'>🍓</span></b:if></a><div class='card-in'><div class='meta'><data:post.date/></div><h2><a expr:href='data:post.url'><data:post.title/></a></h2><div class='snippet'><data:post.snippets.long/></div><div class='chips'><b:loop values='data:post.labels' var='label'><a expr:href='data:label.url'><data:label.name/></a></b:loop></div><a class='read' expr:href='data:post.url'>ler mais &#9825;</a></div></article></b:if></b:includable>
+    <b:includable id='postBody' var='post'>
+  <!-- If metaDescription is empty, use the post body as the schema.org description too, for G+/FB snippeting. -->
+  <div class='post-body entry-content float-container' expr:id='&quot;post-body-&quot; + data:post.id'>
+    <data:post.body/>
+  </div>
+</b:includable>
+    <b:includable id='postBodySnippet' var='post'>
+  <b:include data='post' name='postBody'/>
+</b:includable>
+    <b:includable id='postCommentsAndAd' var='post'>
+  <article class='post-outer-container'>
+    <!-- Post title and body -->
+    <div class='post-outer'>
+      <b:include data='post' name='post'/>
+    </div>
+
+    <!-- Comments -->
+    <b:include cond='data:view.isSingleItem' data='post' name='commentPicker'/>
+
+    <!-- Show ad inside post container, after comments, if single item. -->
+    <b:include cond='data:view.isSingleItem and data:post.includeAd' data='post' name='inlineAd'/>
+  </article>
+
+  <!-- Show ad outside post container (between posts) for feed pages. -->
+  <b:include cond='data:view.isMultipleItems and data:post.includeAd' data='post' name='inlineAd'/>
+</b:includable>
+    <b:includable id='postCommentsLink'>
+  <b:if cond='data:view.isMultipleItems'>
+    <span class='byline post-comment-link container'>
+      <b:include cond='data:post.commentSource != 1' name='commentsLink'/>
+    </span>
+  </b:if>
+</b:includable>
+    <b:includable id='postFooter' var='post'>
+  <div class='post-footer'>
+    <b:include name='footerBylines'/>
+    <b:include data='post' name='postFooterAuthorProfile'/>
+  </div>
+</b:includable>
+    <b:includable id='postFooterAuthorProfile' var='post'>
+  <b:if cond='data:post.author.aboutMe and data:view.isPost'>
+    <div class='author-profile'>
+      <b:if cond='data:post.author.authorPhoto.url'>
+        <img class='author-image' expr:src='data:post.author.authorPhoto.url' width='50px'/>
+        <div class='author-about'>
+          <b:include data='post' name='aboutPostAuthor'/>
+        </div>
+      <b:else/>
+        <b:include data='post' name='aboutPostAuthor'/>
+      </b:if>
+    </div>
+  </b:if>
+</b:includable>
+    <b:includable id='postHeader' var='post'>
+  <b:include name='headerByline'/>
+</b:includable>
+    <b:includable id='postMeta' var='post'>
+  <b:include data='post' name='postMetadataJSON'/>
+</b:includable>
+    <b:includable id='postPagination'>
+  <div class='blog-pager container' id='blog-pager'>
+    <b:include cond='data:newerPageUrl' name='previousPageLink'/>
+    <b:include cond='data:olderPageUrl' name='nextPageLink'/>
+    <b:include cond='data:view.url != data:blog.homepageUrl' name='homePageLink'/>
+  </div>
+</b:includable>
+    <b:includable id='postTitle' var='post'>
+  <a expr:name='data:post.id'/>
+  <b:if cond='data:post.title != &quot;&quot;'>
+    <h3 class='post-title entry-title'>
+      <b:if cond='data:post.link or (data:post.url and data:view.url != data:post.url)'>
+        <a expr:href='data:post.link ?: data:post.url'><data:post.title/></a>
+      <b:else/>
+        <data:post.title/>
+      </b:if>
+    </h3>
+  </b:if>
+</b:includable>
+    <b:includable id='previousPageLink'>
+  <a class='blog-pager-newer-link' expr:href='data:newerPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-newer-link&quot;' expr:title='data:messages.newerPosts'>
+    <data:messages.newerPosts/>
+  </a>
+</b:includable>
+    <b:includable id='threadedCommentForm' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <h4 id='comment-post-message'><data:messages.postAComment/></h4>
+    <b:if cond='data:this.messages.blogComment != &quot;&quot;'>
+      <p><data:this.messages.blogComment/></p>
+    </b:if>
+    <b:include data='post' name='commentFormIframeSrc'/>
+    <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+    <b:includable id='threadedCommentJs' var='post'>
+  <script async='async' expr:src='data:post.commentSrc' type='text/javascript'/>
+  <b:template-script inline='true' name='threaded_comments'/>
+  <script type='text/javascript'>
+    blogger.widgets.blog.initThreadedComments(
+        <data:post.commentJso/>,
+        <data:post.commentMsgs/>,
+        <data:post.commentConfig/>);
+  </script>
+</b:includable>
+    <b:includable id='threadedComments' var='post'>
+  <section class='comments threaded' expr:data-embed='data:post.embedCommentForm' expr:data-num-comments='data:post.numberOfComments' id='comments'>
+    <a name='comments'/>
+
+    <b:include name='commentsTitle'/>
+
+    <div class='comments-content'>
+      <b:if cond='data:post.embedCommentForm'>
+        <b:include data='post' name='threadedCommentJs'/>
+      </b:if>
+      <div id='comment-holder'>
+         <data:post.commentHtml/>
+      </div>
+    </div>
+
+    <p class='comment-footer'>
+      <b:if cond='data:post.allowNewComments'>
+        <b:include data='post' name='threadedCommentForm'/>
+      <b:else/>
+        <data:post.noNewCommentsText/>
+      </b:if>
+      <b:if cond='data:post.showManageComments'>
+        <b:include data='post' name='manageComments'/>
+      </b:if>
+    </p>
+
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='allowtransparency' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+  </section>
+</b:includable>
+    <b:includable id='tooltipCss'>
+  <style>
+    .post-body a.b-tooltip-container {
+      position: relative;
+      display: inline-block;
+    }
+
+    .post-body a.b-tooltip-container .b-tooltip {
+      display: block !important;
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translate(-20%, 1px);
+      visibility: hidden;
+      opacity: 0;
+      z-index: 1;
+      transition: opacity 0.2s ease-in-out;
+    }
+
+    .post-body a.b-tooltip-container .b-tooltip iframe {
+      width: 200px;
+      height: 198px;
+      max-width: none;
+      border: none;
+      border-radius: 20px;
+      box-shadow: 1px 1px 3px 1px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (hover: hover) {
+      .post-body a.b-tooltip-container:hover .b-tooltip {
+        visibility: visible;
+        opacity: 1;
+      }
+    }
+  </style>
+</b:includable>
+  </b:widget>
+</b:section></main>
+<aside class='side'>
+<div class='box' id='sobre'><div class='avatar'>🧁</div><h3>oi, eu sou a Lili!</h3><p>coleciono adesivos, chá de morango e tardes de papelaria. aqui guardo meus goodies favoritos &#9825;</p><div class='social'><a href='/p/contato.html' title='Instagram'>📷</a><a href='/p/contato.html' title='Pinterest'>📌</a><a href='/p/contato.html' title='YouTube'>&#9654;&#65039;</a><a href='/p/contato.html' title='E-mail'>💌</a></div></div>
+<div class='box'><h3>buscar no cantinho 🔎</h3><form action='/search' class='search' method='get'><input name='q' placeholder='procurar um goodie...' type='text'/><button type='submit'>&#9825;</button></form></div>
+<b:section id='sidebar' showaddelement='yes'>
+  <b:widget id='PopularPosts1' locked='false' title='mais amados ♡' type='PopularPosts' version='2' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='numItemsToShow'>4</b:widget-setting>
+      <b:widget-setting name='showThumbnails'>true</b:widget-setting>
+      <b:widget-setting name='showSnippets'>false</b:widget-setting>
+      <b:widget-setting name='timeRange'>ALL_TIME</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'><div class='box'><h3>mais amados &#9825;</h3><b:loop values='data:posts' var='post'><a class='popitem' expr:href='data:post.url'><b:if cond='data:post.thumbnail'><img expr:alt='data:post.title' expr:src='data:post.thumbnail'/><b:else/><span class='pnoimg'>🍓</span></b:if><span><data:post.title/></span></a></b:loop></div></b:includable>
+  </b:widget>
+</b:section>
+<div class='box news'><h3>cartinha da Lili 💌</h3><p>receba os goodies novos direto no seu e-mail, uma vez por semana, sem spam &#9825;</p><form class='search' onsubmit='return joinNews(event)'><input id='news-email' placeholder='seu e-mail fofo...' required='required' type='email'/><button type='submit'>&#9825;</button></form><div class='news-ok' id='news-ok'>prontinho! você entrou para a cartinha 🍓</div><small>formulário de demonstração do template &#8212; conectar ao serviço de e-mail real na versão final.</small></div>
+<div class='box'><h3>caixinha de goodies 🎁</h3><a class='goodie' href='/search/label/Goodies'><b>🧁</b><span>Goodies<small>achadinhos fofos</small></span></a><a class='goodie' href='/search/label/Papelaria'><b>🎀</b><span>Papelaria<small>cadernos e adesivos</small></span></a><a class='goodie' href='/search/label/Diario'><b>🌸</b><span>Diário<small>dias cor-de-rosa</small></span></a></div>
+<b:section id='sidebar2' showaddelement='yes'>
+  <b:widget id='ContactForm1' locked='false' title='manda um recadinho 💌' type='ContactForm' visible='true'>
+    <b:includable id='main'>
+  <b:include name='widget-title'/>
+  <b:include name='content'/>
+</b:includable>
+    <b:includable id='content'>
+  <div class='contact-form-widget'>
+    <div class='form'>
+      <form name='contact-form'>
+        <p/>
+        <data:contactFormNameMsg/>
+        <br/>
+        <input class='contact-form-name' expr:id='data:widget.instanceId + &quot;_contact-form-name&quot;' name='name' size='30' type='text' value=''/>
+        <p/>
+        <data:contactFormEmailMsg/> <span style='font-weight: bolder;'>*</span>
+        <br/>
+        <input class='contact-form-email' expr:id='data:widget.instanceId + &quot;_contact-form-email&quot;' name='email' size='30' type='text' value=''/>
+        <p/>
+        <data:contactFormMessageMsg/> <span style='font-weight: bolder;'>*</span>
+        <br/>
+        <textarea class='contact-form-email-message' cols='25' expr:id='data:widget.instanceId + &quot;_contact-form-email-message&quot;' name='email-message' rows='5'/>
+        <p/>
+        <input class='contact-form-button contact-form-button-submit' expr:id='data:widget.instanceId + &quot;_contact-form-submit&quot;' expr:value='data:contactFormSendMsg' type='button'/>
+        <p/>
+        <div style='text-align: center; max-width: 222px; width: 100%'>
+          <p class='contact-form-error-message' expr:id='data:widget.instanceId + &quot;_contact-form-error-message&quot;'/>
+          <p class='contact-form-success-message' expr:id='data:widget.instanceId + &quot;_contact-form-success-message&quot;'/>
+        </div>
+      </form>
+    </div>
+  </div>
+</b:includable>
+  </b:widget>
+</b:section>
+</aside></div>
+<footer><div class='flogo'>Moranguinho de Papel 🍓</div><p>feito com carinho, chá de morango e muitos adesivos &#9825;<br/>template de teste &#8226; <a expr:href='data:blog.homepageUrl'>início</a> &#8226; <a href='/p/sobre.html'>sobre</a> &#8226; <a href='/p/contato.html'>contato</a></p></footer>
+<div id='jm-credit' style='background:#e0508f;color:#fff;text-align:center;padding:12px;font-weight:700;font-size:14px'><a href='https://blog.monzart.com.br' style='color:#fff;text-decoration:underline'>Template por Júnnior MonZart</a> <span style='opacity:.85'>&#8226; versão grátis</span></div>
+<script type='text/javascript'>//<![CDATA[
+(function(){function check(){var c=document.getElementById('jm-credit');var ok=false;if(c){var a=c.querySelector('a');var s=getComputedStyle(c);ok=a&&a.href.indexOf('blog.monzart.com.br')>-1&&a.textContent.indexOf('Template por Júnnior MonZart')>-1&&s.display!=='none'&&s.visibility!=='hidden'&&parseFloat(s.opacity)>0.5&&c.offsetHeight>10;}if(!ok){if(!document.getElementById('jm-lock-warn')){var w=document.createElement('div');w.id='jm-lock-warn';w.innerHTML='⚠ Crédito do template removido ou alterado. Na versão grátis, mantenha “Template por Júnnior MonZart” visível, ou adquira a versão Pro em <a href="https://blog.monzart.com.br" style="color:#fff;text-decoration:underline">blog.monzart.com.br</a>.';w.style.cssText='position:fixed;inset:auto 12px 12px 12px;z-index:99999;background:#c2256b;color:#fff;padding:16px 20px;border-radius:18px;font:700 15px Quicksand,Arial;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.3)';document.body.appendChild(w);}document.body.style.filter='grayscale(1) blur(2px)';}else{var w2=document.getElementById('jm-lock-warn');if(w2)w2.remove();document.body.style.filter='';}}
+window.addEventListener('load',check);setInterval(check,1500);if(window.MutationObserver){new MutationObserver(check).observe(document.body,{childList:true,subtree:true,attributes:true});}})();
+//]]></script>
+<script type='text/javascript'>//<![CDATA[
+function joinNews(e){e.preventDefault();var em=document.getElementById('news-email');if(em&&em.value){document.getElementById('news-ok').style.display='block';em.value='';}return false;}
+//]]></script>
+</body></html>

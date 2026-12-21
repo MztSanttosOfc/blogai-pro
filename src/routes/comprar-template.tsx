@@ -14,7 +14,7 @@ import {
   checkTemplateOrderStatus,
 } from "@/lib/template-checkout.functions";
 
-type TemplateSlug = "jm" | "titas";
+type TemplateSlug = "jm" | "titas" | "kawaii";
 
 const PRODUCT_COPY: Record<
   TemplateSlug,
@@ -33,11 +33,17 @@ const PRODUCT_COPY: Record<
     freeUrl:
       "https://blog.monzart.com.br/2026/12/jovens-titas-template-pro-para-blogger.html",
   },
+  kawaii: {
+    name: "Kawaii/Goodies Template Pro",
+    blurb:
+      "Compra única, sem assinatura e sem créditos: pague, receba o template Kawaii/Goodies completo para Blogger, sem a trava de crédito da versão grátis e com todas as alterações liberadas.",
+    freeUrl: "https://blog.monzart.com.br/",
+  },
 };
 
 export const Route = createFileRoute("/comprar-template")({
   validateSearch: (search: Record<string, unknown>): { template: TemplateSlug } => ({
-    template: search.template === "titas" ? "titas" : "jm",
+    template: search.template === "titas" || search.template === "kawaii" ? search.template : "jm",
   }),
   component: ComprarTemplatePage,
 });

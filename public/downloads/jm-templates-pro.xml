@@ -2138,7 +2138,9 @@ document.addEventListener('DOMContentLoaded',function(){if(location.pathname!=='
         document.body.className = document.body.className.replace(&#39;loading&#39;, &#39;&#39;);
       }, 10);
   </script>
-</body>
+<div id="mz-credito" style="text-align:center;padding:14px;font-family:Arial,sans-serif;font-size:13px">Template por <a href="https://blog.monzart.com.br" target="_blank" rel="noopener">Júnnior MonZart</a> • versão grátis</div><script>//<![CDATA[
+setInterval(function(){var c=document.getElementById('mz-credito');if(!c||c.offsetParent===null||c.textContent.indexOf('Júnnior MonZart')<0){document.body.style.filter='grayscale(1) blur(2px)';if(!document.getElementById('mz-aviso')){var a=document.createElement('div');a.id='mz-aviso';a.textContent='Restaure o crédito do template ou adquira a versão Pro.';a.style.cssText='position:fixed;inset:auto 10px 10px 10px;background:#c62828;color:#fff;padding:14px;z-index:99999;text-align:center;border-radius:10px';document.body.appendChild(a);}}},1500);
+//]]></script></body>
 
 <macro:includable id='sections' var='col'>
   <macro:if cond='data:col.num == 0'>
