@@ -71,12 +71,12 @@ type BlogTemplate = {
   name: string;
   description: string;
   badge: string;
-  features: string[]; previewDesktop: string; previewCelular: string; demoUrl: string;
+  features: string[]; previewDesktop: string; previewCelular: string; demoUrl: string; blogUrl: string;
 };
 
 const TEMPLATES: BlogTemplate[] = [
   {
-    id: "jm-templates-pro", previewDesktop: JM_DESKTOP, previewCelular: JM_CELULAR, demoUrl: "/demo/jm.html",
+    id: "jm-templates-pro", blogUrl: "https://blog.monzart.com.br/2026/12/template-monzart-v1-para-blogger.html", previewDesktop: JM_DESKTOP, previewCelular: JM_CELULAR, demoUrl: "/demo/jm.html",
     name: "JM Templates Pro",
     description:
       "Template Blogger profissional estilo magazine em preto, branco e cinza: topo com logo central, menu em pílula com busca, slider de destaques, grid de posts, sidebar completa e rodapé rico. prévia desktop e celular do blog de teste, com download direto do XML.",
@@ -87,7 +87,7 @@ const TEMPLATES: BlogTemplate[] = [
       "Sidebar com sociais, populares e inscrição",
       "Rodapé rico em 4 colunas",
       "Menu em pílula com busca + prévia desktop/celular",
-      "Cores editáveis no personalizador"],}, {id:"titas", previewDesktop:TITAS_DESKTOP, previewCelular:TITAS_CELULAR, demoUrl:"/demo/titas.html", name:"Jovens Titãs", description:"Template Blogger temático roxo e colorido, com capa de personagens, menu de episódios, busca e sidebar de populares.", badge:"Novo", features:["Capa roxa com personagens e chamada","Menu Início, Personagens, Missões e Episódios","Busca + redes sociais em destaque","Cards coloridos com marcadores","Sidebar com populares e marcadores","Prévia desktop/celular"]}, {id:"kawaii", previewDesktop:"/previews/kawaii-desktop.svg", previewCelular:"/previews/kawaii-celular.svg", demoUrl:"/demo/kawaii.html", name:"Kawaii/Goodies", description:"Template Blogger pastel rosa estilo kawaii/goodies: cabeçalho fofo, menu em pílula, cards arredondados, sidebar goodies, comentários e 404 fofa. Grátis com crédito travado; Pro sem trava.", badge:"Novo", features:["Pastel rosa com bolinhas e fontes arredondadas","Menu pílula + cards com foto","Sidebar goodies, populares e newsletter","Páginas Sobre/Contato e comentários fofos","404 fofa e busca estilizada","Grátis com crédito • Pro R$ 25 sem trava"]}, {id:"cidadehoje", previewDesktop:"/previews/cidadehoje-desktop.svg", previewCelular:"/previews/cidadehoje-celular.svg", demoUrl:"/demo/cidadehoje.html", name:"CidadeHoje", description:"Template Blogger de Notícias/Magazine: faixa de últimas notícias, manchete grande, categorias coloridas, mais lidas, vídeos e newsletter. Grátis com crédito travado; Pro sem trava.", badge:"Novo", features:["Faixa animada de últimas notícias","Manchete + grade por categoria","Mais lidas, vídeos e newsletter","Sidebar com publicidade 300×250","Busca, comentários e 404 personalizada","Grátis com crédito • Pro R$ 25 sem trava"]},];
+      "Cores editáveis no personalizador"],}, {id:"titas", blogUrl:"https://blog.monzart.com.br/2026/12/jovens-titas-template-pro-para-blogger.html", previewDesktop:TITAS_DESKTOP, previewCelular:TITAS_CELULAR, demoUrl:"/demo/titas.html", name:"Jovens Titãs", description:"Template Blogger temático roxo e colorido, com capa de personagens, menu de episódios, busca e sidebar de populares.", badge:"Novo", features:["Capa roxa com personagens e chamada","Menu Início, Personagens, Missões e Episódios","Busca + redes sociais em destaque","Cards coloridos com marcadores","Sidebar com populares e marcadores","Prévia desktop/celular"]}, {id:"kawaii", blogUrl:"https://blog.monzart.com.br/2026/12/kawaiigoodies-template-pro-para-blogger.html", previewDesktop:"/previews/kawaii-desktop.jpg", previewCelular:"/previews/kawaii-celular.svg", demoUrl:"/demo/kawaii.html", name:"Kawaii/Goodies", description:"Template Blogger pastel rosa estilo kawaii/goodies: cabeçalho fofo, menu em pílula, cards arredondados, sidebar goodies, comentários e 404 fofa. Grátis com crédito travado; Pro sem trava.", badge:"Novo", features:["Pastel rosa com bolinhas e fontes arredondadas","Menu pílula + cards com foto","Sidebar goodies, populares e newsletter","Páginas Sobre/Contato e comentários fofos","404 fofa e busca estilizada","Grátis com crédito • Pro R$ 25 sem trava"]}, {id:"cidadehoje", blogUrl:"https://blog.monzart.com.br/2026/12/cidadehoje-template-pro-para-blogger.html", previewDesktop:"/previews/cidadehoje-desktop.svg", previewCelular:"/previews/cidadehoje-celular.svg", demoUrl:"/demo/cidadehoje.html", name:"CidadeHoje", description:"Template Blogger de Notícias/Magazine: faixa de últimas notícias, manchete grande, categorias coloridas, mais lidas, vídeos e newsletter. Grátis com crédito travado; Pro sem trava.", badge:"Novo", features:["Faixa animada de últimas notícias","Manchete + grade por categoria","Mais lidas, vídeos e newsletter","Sidebar com publicidade 300×250","Busca, comentários e 404 personalizada","Grátis com crédito • Pro R$ 25 sem trava"]},];
 
 type PreviewMode = "desktop" | "mobile";
 
@@ -457,89 +457,29 @@ function TemplatesPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-6 p-4 sm:p-6">
+    <div className="mx-auto w-full max-w-5xl space-y-5 p-4 sm:p-6">
       <header className="space-y-2">
-        <h1 className="flex items-center gap-2 text-2xl font-bold">
-          <LayoutTemplate className="h-6 w-6 text-primary" />
-          Templates
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          JM Templates Pro para Blogger. Veja a prévia desktop e celular, baixe o XML e aprenda a instalar
-          e editar no blog MonZart.
-        </p>
+        <h1 className="flex items-center gap-2 text-2xl font-bold"><LayoutTemplate className="h-6 w-6 text-primary" />Templates</h1>
+        <p className="text-base text-muted-foreground">Descubra {TEMPLATES.length} modelos para Blogger e Blogspot. Toque num tema para ver no blog: apresentação, tutorial, download grátis e Pro.</p>
       </header>
-
-      <div className="grid gap-5">
-        {TEMPLATES.map((tpl) => (
-          <Card key={tpl.id} className="overflow-hidden">
-            <div className="grid lg:grid-cols-[1.85fr_1fr]">
-              {/* vitrine: prévia com fotos reais */}
-              <div className="h-[380px] min-w-0 bg-[#efe9fb]/60 p-3 sm:h-[520px] sm:p-5">
-                <ScaledDesktopPreview tpl={tpl} />
+      <section className="rounded-2xl border bg-card p-3 sm:p-5">
+        <h2 className="mb-4 text-lg font-bold">{TEMPLATES.length} temas nesta lista <span className="ml-2 text-sm font-normal text-muted-foreground">Ir para um tema</span></h2>
+        <div className="grid grid-cols-2 gap-3 sm:gap-5">
+          {TEMPLATES.map((tpl,i)=>(
+            <article key={tpl.id} className="overflow-hidden rounded-xl border bg-background shadow-sm">
+              <a href={tpl.blogUrl} target="_blank" rel="noopener" className="block" aria-label={`Ver ${tpl.name} no blog`}>
+                <img src={tpl.previewDesktop} alt={`Captura do template ${tpl.name}`} loading="lazy" className="aspect-[16/10] w-full object-cover object-top" />
+                <div className="p-2.5 text-sm sm:p-3 sm:text-base"><span className="text-muted-foreground">{i+1}</span> <strong>{tpl.name}</strong></div>
+              </a>
+              <div className="flex flex-wrap gap-1.5 px-2.5 pb-3 sm:px-3">
+                <a className="rounded-full border px-2.5 py-1 text-xs font-semibold" href={tpl.demoUrl} target="_blank" rel="noopener">Demo</a>
+                <a className="rounded-full border px-2.5 py-1 text-xs font-semibold" href={downloadUrl(tpl.id)} download>Baixar grátis</a>
+                <a className="rounded-full bg-[#673ab7] px-2.5 py-1 text-xs font-semibold text-white" href={buyUrl(tpl.id)}>Comprar Pro</a>
+                {isOwner && <button className="rounded-full border px-2.5 py-1 text-xs font-semibold" onClick={()=>handleOwnerDownload(tpl.id)} disabled={downloadingPro}>Pro (dono)</button>}
               </div>
-              {/* detalhes + botões de loja */}
-              <div className="flex flex-col gap-4 p-5">
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <h2 className="text-xl font-bold">{tpl.name}</h2>
-                    <Badge className="bg-emerald-600 text-white hover:bg-emerald-600">{tpl.badge}</Badge>
-                  </div>
-                  <div className="flex items-center gap-1 text-amber-400" aria-label="Avaliação 5 de 5">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} className="h-4 w-4 fill-current" />
-                    ))}
-                    <span className="ml-1 text-xs font-medium text-muted-foreground">Template profissional</span>
-                  </div>
-                  <p className="text-sm text-muted-foreground">{tpl.description}</p>
-                  <ul className="space-y-1.5 text-sm text-muted-foreground">
-                    {tpl.features.map((f) => (
-                      <li key={f} className="flex items-start gap-2">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="mt-auto grid gap-2.5">
-                  <Button
-                    className="h-12 w-full bg-sky-500 text-base font-semibold text-white shadow hover:bg-sky-600"
-                    onClick={() => {
-                      setMode(window.innerWidth < 768 ? "mobile" : "desktop");
-                      window.open(tpl.demoUrl, "_blank", "noopener");
-                    }}
-                  >
-                    <Eye className="mr-2 h-5 w-5" />
-                    Ver ao vivo
-                  </Button>
-                  <Button asChild className="h-12 w-full bg-red-500 text-base font-semibold text-white shadow hover:bg-red-600">
-                    <a href={buyUrl(tpl.id)}>
-                      <ShoppingCart className="mr-2 h-5 w-5" />
-                      Comprar
-                    </a>
-                  </Button>
-                  <Button asChild className="h-12 w-full bg-emerald-500 text-base font-semibold text-white shadow hover:bg-emerald-600">
-                    <a href={downloadUrl(tpl.id)} download>
-                      <Download className="mr-2 h-5 w-5" />
-                      Baixar
-                    </a>
-                  </Button>
-                  {isOwner && (
-                    <Button
-                      className="h-12 w-full bg-[#673ab7] text-base font-semibold text-white shadow hover:bg-[#5a33aa]"
-                      onClick={() => handleOwnerDownload(tpl.id)}
-                      disabled={downloadingPro}
-                    >
-                      <Download className="mr-2 h-5 w-5" />
-                      {downloadingPro ? "Preparando..." : "Baixar Pro (dono)"}
-                    </Button>
-                  )}
-                </div>
-              </div>
-            </div>
-          </Card>
-        ))}
-      </div>
-
+            </article>))}
+        </div>
+      </section>
       <Dialog open={!!preview} onOpenChange={(open) => !open && setPreview(null)}>
         <DialogContent className="flex h-[92dvh] max-h-[92dvh] w-[calc(100vw-1rem)] flex-col overflow-hidden p-4 sm:max-w-6xl sm:p-6">
           <DialogHeader className="pr-10 text-left">
