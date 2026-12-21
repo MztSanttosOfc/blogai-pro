@@ -23,7 +23,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
  * delivers the Titãs file, never the JM one.
  */
 
-export type TemplateSlug = "jm" | "titas" | "kawaii" | "cidadehoje";
+export type TemplateSlug = "jm" | "titas" | "kawaii" | "cidadehoje" | "lojaviva";
 
 interface TemplateProduct {
   slug: TemplateSlug;
@@ -78,6 +78,16 @@ const PRODUCTS: Record<TemplateSlug, TemplateProduct> = {
     downloadUrlEnv: "TEMPLATE_CIDADEHOJE_DOWNLOAD_URL",
     fallbackDownloadUrl: "/downloads/cidadehoje.xml",
   },
+  lojaviva: {
+    slug: "lojaviva",
+    productId: "lojaviva-template-pro",
+    productName: "LojaViva Template Pro",
+    priceEnv: "TEMPLATE_LOJAVIVA_PRICE_CENTS",
+    priceUsdEnv: "TEMPLATE_LOJAVIVA_PRICE_USD_CENTS",
+    storageFile: "lojaviva-pro.xml",
+    downloadUrlEnv: "TEMPLATE_LOJAVIVA_DOWNLOAD_URL",
+    fallbackDownloadUrl: "/downloads/lojaviva.xml",
+  },
 };
 
 export const TEMPLATE_PRODUCT_ID = PRODUCTS.jm.productId;
@@ -104,7 +114,7 @@ function priceUsdCents(product: TemplateProduct): number {
 }
 
 const TemplateSlugInput = z.object({
-  template: z.enum(["jm", "titas", "kawaii", "cidadehoje"]).optional(),
+  template: z.enum(["jm", "titas", "kawaii", "cidadehoje", "lojaviva"]).optional(),
 });
 
 function syncpayConfigured(): boolean {
@@ -134,7 +144,7 @@ export const getTemplateCheckoutInfo = createServerFn({ method: "GET" })
   });
 
 const CreateInput = z.object({
-  template: z.enum(["jm", "titas", "kawaii", "cidadehoje"]).optional(),
+  template: z.enum(["jm", "titas", "kawaii", "cidadehoje", "lojaviva"]).optional(),
   name: z.string().trim().min(3, "Informe seu nome completo."),
   email: z.string().trim().email("Informe um e-mail válido."),
   cpf: z
