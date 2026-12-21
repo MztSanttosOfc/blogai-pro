@@ -1,0 +1,609 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<meta content='width=device-width, initial-scale=1' name='viewport'/>
+<title><data:view.title.escaped/></title>
+<b:include data='blog' name='all-head-content'/>
+<meta content='SaborCasa receitas caseiras. Template Blogger grátis por Júnnior MonZart.' name='description'/>
+<b:skin><![CDATA[
+/*
+<Variable name="keycolor" description="Laranja principal" type="color" default="#f4511e" value="#f4511e"/>
+<Variable name="body.background.color" description="Fundo" type="color" default="#fff8f1" value="#fff8f1"/>
+*/
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Verdana,Geneva,sans-serif;background:#fff8f1;color:#3e2723;line-height:1.65}a{color:#e64a19;text-decoration:none}a:hover{color:#bf360c}img{max-width:100%}
+.sc-top{background:#3e2723;color:#ffe0b2;text-align:center;padding:8px 14px;font-size:13px}.sc-top b{color:#ffab91}
+.sc-header{background:#fff;position:sticky;top:0;z-index:50;box-shadow:0 3px 18px rgba(62,39,35,.10)}
+.sc-headin{max-width:1180px;margin:auto;padding:16px 20px;display:flex;gap:22px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.sc-brand{font-family:Georgia,serif;font-size:38px;font-weight:900;color:#d84315;letter-spacing:-1px}.sc-brand span{color:#fb8c00}.sc-brand small{display:block;font-family:Verdana,sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#8d6e63;font-weight:700}
+.sc-search{display:flex;background:#fff3e0;border:2px solid #ffccbc;border-radius:999px;overflow:hidden;min-width:280px}.sc-search input{border:0;background:transparent;padding:12px 16px;flex:1;outline:0;font-size:15px;min-width:0}.sc-search button{border:0;background:linear-gradient(135deg,#fb8c00,#e64a19);color:#fff;padding:0 20px;font-size:18px;cursor:pointer}
+.sc-nav{background:linear-gradient(90deg,#e64a19,#fb8c00,#f4511e)}.sc-navin{max-width:1180px;margin:auto;padding:0 14px;display:flex;overflow-x:auto;white-space:nowrap}.sc-nav a{color:#fff;font-weight:700;padding:13px 16px;font-size:14px}.sc-nav a:hover{background:rgba(255,255,255,.18);color:#fff}
+.sc-hero{max-width:1180px;margin:26px auto 6px;padding:0 20px}.sc-hero-box{background:radial-gradient(circle at 88% 20%,#ffe082 0,#ffb74d 28%,transparent 29%),linear-gradient(135deg,#bf360c,#f4511e 55%,#fb8c00);color:#fff;border-radius:28px;padding:42px;box-shadow:0 18px 40px rgba(230,74,25,.25)}.sc-hero h1{font-family:Georgia,serif;font-size:48px;line-height:1.05;margin:0 0 12px;max-width:680px}.sc-hero p{max-width:620px;font-size:18px}.sc-btn{display:inline-block;background:#fff;color:#d84315!important;font-weight:900;padding:13px 22px;border-radius:999px;margin-top:10px}
+.sc-cats{max-width:1180px;margin:18px auto 0;padding:0 20px;display:flex;gap:10px;flex-wrap:wrap}.sc-cats a{background:#fff;border:1px solid #ffccbc;padding:8px 15px;border-radius:999px;font-weight:700;font-size:14px}
+.sc-wrap{max-width:1180px;margin:auto;padding:28px 20px 50px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:30px;align-items:start}
+.sc-section-title{font-family:Georgia,serif;font-size:32px;margin:4px 0 20px;color:#4e342e}.sc-section-title:after{content:'';display:block;width:72px;height:5px;border-radius:9px;background:linear-gradient(90deg,#fb8c00,#e64a19);margin-top:8px}
+.sc-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.sc-card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 28px rgba(62,39,35,.09);display:flex;flex-direction:column;transition:.25s}.sc-card:hover{transform:translateY(-5px)}
+.sc-thumb{display:block;aspect-ratio:16/10;background:linear-gradient(135deg,#ffcc80,#ff7043);overflow:hidden}.sc-thumb img{width:100%;height:100%;object-fit:cover;display:block}.sc-noimg{height:100%;display:grid;place-items:center;font-size:72px}
+.sc-cardbody{padding:20px;display:flex;flex-direction:column;flex:1}.sc-chip{display:inline-block;background:#fff3e0;color:#e65100;font-size:11px;font-weight:900;letter-spacing:1px;text-transform:uppercase;padding:5px 10px;border-radius:999px;margin:2px}.sc-card h2{font-family:Georgia,serif;font-size:24px;line-height:1.25;margin:12px 0 8px}.sc-card h2 a{color:#3e2723}.sc-card p{color:#6d4c41;font-size:14px;margin:0 0 16px}.sc-meta-line{margin-top:auto;display:flex;gap:14px;flex-wrap:wrap;border-top:1px dashed #ffccbc;padding-top:13px;font-size:13px;font-weight:700;color:#bf360c}
+.sc-side{display:grid;gap:24px;position:sticky;top:150px}.sc-box{background:#fff;border-radius:22px;padding:24px;box-shadow:0 10px 28px rgba(62,39,35,.08)}.sc-box h3,.sc-side .widget h2{font-family:Georgia,serif;font-size:23px;margin:0 0 16px;color:#4e342e}.sc-box h3:after,.sc-side .widget h2:after{content:'';display:block;width:48px;height:4px;background:#fb8c00;border-radius:8px;margin-top:7px}
+.sc-author{text-align:center}.sc-avatar{width:104px;height:104px;margin:auto;border-radius:50%;background:linear-gradient(135deg,#ffe0b2,#ff8a65);display:grid;place-items:center;font-size:54px;border:5px solid #fff3e0}.sc-author h3:after{margin:7px auto 0}.sc-social a{display:inline-block;background:#fff3e0;border-radius:999px;padding:7px 12px;margin:3px;font-weight:700;font-size:13px}
+.sc-side .widget{background:#fff;border-radius:22px;padding:24px;box-shadow:0 10px 28px rgba(62,39,35,.08);margin:0 0 24px}.sc-side ul{list-style:none;margin:0;padding:0}.sc-side li{padding:10px 0;border-bottom:1px dashed #ffe0b2;overflow:hidden}.PopularPosts .item-thumbnail{float:left;margin:0 12px 8px 0}.PopularPosts img{width:72px;height:58px;object-fit:cover;border-radius:12px}.PopularPosts .item-title{font-weight:700;line-height:1.35}.label-size{display:inline-block;background:#fff3e0;border-radius:999px;padding:6px 11px;margin:4px 2px;font-size:13px;font-weight:700}
+.sc-news{background:linear-gradient(150deg,#4e342e,#bf360c);color:#fff}.sc-news h3{color:#fff}.sc-news input{width:100%;border:0;border-radius:12px;padding:13px;margin:8px 0}.sc-news button{width:100%;border:0;border-radius:12px;padding:13px;background:#fb8c00;color:#fff;font-weight:900;cursor:pointer}.sc-news-ok{display:none;background:rgba(255,255,255,.16);padding:10px;border-radius:10px}
+.sc-article{background:#fff;border-radius:26px;padding:38px;box-shadow:0 12px 32px rgba(62,39,35,.09)}.sc-article h1{font-family:Georgia,serif;font-size:44px;line-height:1.12;margin:14px 0}.sc-byline{display:flex;gap:16px;flex-wrap:wrap;color:#795548;font-size:14px;border-bottom:1px dashed #ffccbc;padding-bottom:18px;margin-bottom:24px}.sc-content{font-size:17px}.sc-content img{border-radius:20px;height:auto}.sc-content h2{font-family:Georgia,serif;color:#bf360c;margin-top:34px}
+.sc-actions{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.sc-actions button,.sc-actions a{border:0;cursor:pointer;background:#f4511e;color:#fff!important;font-weight:900;padding:12px 18px;border-radius:999px;font-size:14px}.sc-actions a{background:#4e342e}
+.sc-recipe{border:2px solid #ffccbc;background:#fffaf5;border-radius:22px;padding:26px;margin:28px 0}.sc-recipe h2{margin-top:0}.sc-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.sc-meta div{background:#fff;border:1px solid #ffe0b2;border-radius:16px;padding:14px;text-align:center}.sc-meta b{display:block;color:#e64a19;font-size:18px}.sc-meta span{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#8d6e63}
+.sc-ingredientes{background:#fff3e0;border-radius:18px;padding:8px 24px}.sc-ingredientes li{margin:10px 0;cursor:pointer}.sc-ingredientes li.done{text-decoration:line-through;opacity:.55}.sc-preparo li{margin:14px 0}.sc-preparo li::marker{color:#e64a19;font-weight:900;font-size:20px}.sc-dica{background:#fff8e1;border-left:6px solid #fb8c00;padding:16px 20px;border-radius:12px}
+.sc-labels a{display:inline-block;background:#fff3e0;padding:6px 12px;border-radius:999px;margin:3px;font-weight:700;font-size:13px}
+.sc-comments{background:#fff;border-radius:24px;padding:30px;margin-top:26px;box-shadow:0 10px 28px rgba(62,39,35,.08)}.sc-comment{display:flex;gap:14px;padding:16px 0;border-bottom:1px dashed #ffccbc}.sc-comment img{width:48px;height:48px;border-radius:50%}.sc-comments iframe{width:100%;border:0;min-height:280px}
+.sc-pager{display:flex;justify-content:space-between;gap:14px;margin-top:28px}.sc-pager a{background:#fff;padding:12px 18px;border-radius:999px;font-weight:900}
+.sc-footer{background:#2d1b16;color:#ffccbc}.sc-footin{max-width:1180px;margin:auto;padding:42px 20px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}.sc-footer h3{color:#fff;font-family:Georgia,serif}.sc-footer a{color:#ffab91;display:block;margin:8px 0}.sc-credit{border-top:1px solid rgba(255,255,255,.14);text-align:center;padding:18px;font-size:14px;background:#2d1b16;color:#ffccbc}.sc-credit a{display:inline;color:#ffb74d;font-weight:900}
+#sc-top-btn{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border:0;border-radius:50%;background:#e64a19;color:#fff;font-size:20px;cursor:pointer;z-index:60}
+@media(max-width:920px){.sc-wrap{grid-template-columns:1fr}.sc-side{position:static}.sc-hero h1{font-size:36px}.sc-hero-box{padding:30px 24px}.sc-footin{grid-template-columns:1fr}}
+@media(max-width:620px){.sc-grid{grid-template-columns:1fr}.sc-headin{justify-content:center;text-align:center}.sc-search{min-width:100%}.sc-article{padding:24px 18px}.sc-article h1{font-size:34px}.sc-meta{grid-template-columns:1fr 1fr}.sc-wrap{padding:22px 14px 40px}.sc-hero,.sc-cats{padding:0 14px}}
+@media print{.sc-top,.sc-header,.sc-hero,.sc-cats,.sc-side,.sc-footer,.sc-actions,.sc-comments,.sc-pager,#sc-top-btn{display:none!important}.sc-wrap{display:block;padding:0}.sc-article{box-shadow:none;padding:0}body{background:#fff}}
+]]></b:skin>
+</head>
+<body>
+<div class='sc-top'>🍊 Receitas testadas e econômicas &#8212; <b>nova receita toda semana!</b></div>
+<header class='sc-header'><div class='sc-headin'>
+<a class='sc-brand' expr:href='data:blog.homepageUrl'>Sabor<span>Casa</span><small>Receitas com carinho</small></a>
+<form class='sc-search' expr:action='data:blog.homepageUrl + &quot;search&quot;' method='get'><input aria-label='Buscar receita' name='q' placeholder='Buscar bolo, frango, sobremesa...' type='search'/><button aria-label='Buscar' type='submit'>🔎</button></form>
+</div><nav class='sc-nav'><div class='sc-navin'>
+<a expr:href='data:blog.homepageUrl'>Início</a><a expr:href='data:blog.homepageUrl + &quot;search/label/Bolos&quot;'>🎂 Bolos</a><a expr:href='data:blog.homepageUrl + &quot;search/label/Salgados&quot;'>🥧 Salgados</a><a expr:href='data:blog.homepageUrl + &quot;search/label/Sobremesas&quot;'>🍮 Sobremesas</a><a expr:href='data:blog.homepageUrl + &quot;search/label/Almoço&quot;'>🍗 Almoço</a><a expr:href='data:blog.homepageUrl + &quot;search/label/Bebidas&quot;'>🥤 Bebidas</a><a expr:href='data:blog.homepageUrl + &quot;p/sobre.html&quot;'>Sobre</a><a expr:href='data:blog.homepageUrl + &quot;p/contato.html&quot;'>Contato</a>
+</div></nav></header>
+<b:if cond='data:view.isHomepage'><section class='sc-hero'><div class='sc-hero-box'><h1>Comida de casa, sabor de abraço.</h1><p>Receitas simples com foto, tempo, porções e passo a passo para cozinhar sem complicação.</p><a class='sc-btn' href='#receitas'>Ver receitas &#8595;</a></div></section>
+<div class='sc-cats'><a expr:href='data:blog.homepageUrl + &quot;search/label/Bolos&quot;'>🎂 Bolos</a><a expr:href='data:blog.homepageUrl + &quot;search/label/Salgados&quot;'>🥧 Salgados</a><a expr:href='data:blog.homepageUrl + &quot;search/label/Sobremesas&quot;'>🍮 Sobremesas</a><a expr:href='data:blog.homepageUrl + &quot;search/label/Almoço&quot;'>🍗 Almoço</a><a expr:href='data:blog.homepageUrl + &quot;search/label/Bebidas&quot;'>🥤 Bebidas</a></div></b:if>
+<div class='sc-wrap'><main id='receitas'>
+<b:section id='main' maxwidgets='1' showaddelement='no'>
+  <b:widget id='Blog1' locked='true' title='Postagens no blog' type='Blog' version='2' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='showDateHeader'>false</b:widget-setting>
+      <b:widget-setting name='showShareButtons'>true</b:widget-setting>
+      <b:widget-setting name='showCommentLink'>true</b:widget-setting>
+      <b:widget-setting name='showAuthor'>false</b:widget-setting>
+      <b:widget-setting name='style.unittype'>TextAndImage</b:widget-setting>
+      <b:widget-setting name='timestampLabel'/>
+      <b:widget-setting name='reactionsLabel'/>
+      <b:widget-setting name='showAuthorProfile'>false</b:widget-setting>
+      <b:widget-setting name='style.layout'>1x1</b:widget-setting>
+      <b:widget-setting name='showLabels'>true</b:widget-setting>
+      <b:widget-setting name='showLocation'>true</b:widget-setting>
+      <b:widget-setting name='postLabelsLabel'/>
+      <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+      <b:widget-setting name='postsPerAd'>3</b:widget-setting>
+      <b:widget-setting name='showBacklinks'>false</b:widget-setting>
+      <b:widget-setting name='showInlineAds'>true</b:widget-setting>
+      <b:widget-setting name='showReactions'>false</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main' var='top'>
+<b:if cond='data:view.isSearch'><h1 class='sc-section-title'><b:if cond='data:view.search.label'>Categoria: <data:view.search.label/><b:else/>Resultados da busca</b:if></h1></b:if>
+<b:if cond='data:view.isHomepage'><h2 class='sc-section-title'>Receitas recentes</h2></b:if>
+<b:if cond='data:view.isArchive'><h1 class='sc-section-title'>Arquivo de receitas</h1></b:if>
+<div expr:class='data:view.isSingleItem ? &quot;sc-single&quot; : &quot;sc-grid&quot;'>
+<b:loop values='data:posts' var='post'>
+<b:if cond='data:view.isSingleItem'>
+<article class='sc-article'>
+<b:loop values='data:post.labels' var='label'><a class='sc-chip' expr:href='data:label.url'><data:label.name/></a></b:loop>
+<h1><data:post.title/></h1>
+<div class='sc-byline'><span>👩&#8205;🍳 Por <b><data:post.author.name/></b></span><span>📅 <data:post.timestamp/></span><b:if cond='data:post.allowComments'><span>💬 <data:post.numberOfComments/> comentários</span></b:if></div>
+<div class='sc-content'><data:post.body/></div>
+<b:if cond='data:view.isPost'><div class='sc-actions'><button onclick='window.print()' type='button'>🖨&#65039; Imprimir receita</button><a expr:href='&quot;https://wa.me/?text=&quot; + data:post.title + &quot; &quot; + data:post.url' rel='noopener' target='_blank'>Compartilhar no WhatsApp</a><a expr:href='data:blog.homepageUrl'>&#8592; Todas as receitas</a></div>
+<div class='sc-labels'><b>Categorias:</b> <b:loop values='data:post.labels' var='label'><a expr:href='data:label.url'><data:label.name/></a></b:loop></div></b:if>
+</article>
+<b:if cond='data:view.isPost and data:post.allowComments'><section class='sc-comments' id='comments'><h2 class='sc-section-title'>Comentários (<data:post.numberOfComments/>)</h2>
+<b:loop values='data:post.comments' var='comment'><div class='sc-comment'><img alt='' expr:src='data:comment.authorAvatarSrc'/><div><b><data:comment.author/></b> <small>&#183; <data:comment.timestamp/></small><p><data:comment.body/></p></div></div></b:loop>
+<iframe expr:src='data:post.commentFormIframeSrc' id='comment-editor' title='Comentar'/>
+</section></b:if>
+<b:else/>
+<article class='sc-card'>
+<a class='sc-thumb' expr:href='data:post.url'><b:if cond='data:post.featuredImage'><img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 900, &quot;16:9&quot;)' loading='lazy'/><b:else/><span class='sc-noimg'>🍲</span></b:if></a>
+<div class='sc-cardbody'>
+<b:loop values='data:post.labels' var='label'><a class='sc-chip' expr:href='data:label.url'><data:label.name/></a></b:loop>
+<h2><a expr:href='data:post.url'><data:post.title/></a></h2><p><data:post.snippet/></p>
+<div class='sc-meta-line'><span class='sc-card-time' expr:data-url='data:post.url'>&#9201;&#65039; Receita prática</span><span class='sc-card-serv'>🍽&#65039; Para a família</span><span>💬 <data:post.numberOfComments/></span></div>
+</div></article>
+</b:if>
+</b:loop></div>
+<b:if cond='data:posts.size == 0'><div class='sc-box'><h3>Nenhuma receita encontrada 🍊</h3><p>Tente outra palavra ou explore as categorias.</p></div></b:if>
+<nav class='sc-pager'><b:if cond='data:newerPageUrl'><a expr:href='data:newerPageUrl'>&#8592; Mais novas</a></b:if><b:if cond='data:olderPageUrl'><a expr:href='data:olderPageUrl'>Anteriores &#8594;</a></b:if></nav>
+</b:includable>
+    <b:includable id='aboutPostAuthor'>
+  <div class='author-name'>
+    <a class='g-profile' expr:href='data:post.author.profileUrl' rel='author' title='author profile'>
+      <span>
+        <data:post.author.name/>
+      </span>
+    </a>
+  </div>
+  <div>
+    <span class='author-desc'>
+      <data:post.author.aboutMe/>
+    </span>
+  </div>
+</b:includable>
+    <b:includable id='addComments'>
+  <a expr:href='data:post.commentsUrl' expr:onclick='data:post.commentsUrlOnclick'>
+    <b:message name='messages.postAComment'/>
+  </a>
+</b:includable>
+    <b:includable id='commentAuthorAvatar'>
+  <div class='avatar-image-container'>
+    <img class='author-avatar' expr:src='data:comment.authorAvatarSrc' height='35' width='35'/>
+  </div>
+</b:includable>
+    <b:includable id='commentDeleteIcon' var='comment'>
+  <span expr:class='&quot;item-control &quot; + data:comment.adminClass'>
+    <b:if cond='data:showCmtPopup'>
+      <div class='goog-toggle-button'>
+        <div class='goog-inline-block comment-action-icon'/>
+      </div>
+    <b:else/>
+      <a class='comment-delete' expr:href='data:comment.deleteUrl' expr:title='data:messages.deleteComment'>
+        <img src='https://resources.blogblog.com/img/icon_delete13.gif'/>
+      </a>
+    </b:if>
+  </span>
+</b:includable>
+    <b:includable id='commentForm' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <h4 id='comment-post-message'><data:messages.postAComment/></h4>
+    <b:if cond='data:this.messages.blogComment != &quot;&quot;'>
+      <p><data:this.messages.blogComment/></p>
+    </b:if>
+    <b:include data='post' name='commentFormIframeSrc'/>
+    <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+    <b:includable id='commentFormIframeSrc' var='post'>
+  <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+</b:includable>
+    <b:includable id='commentItem' var='comment'>
+  <div class='comment' expr:id='&quot;c&quot; + data:comment.id'>
+    <b:include cond='data:blog.enabledCommentProfileImages' name='commentAuthorAvatar'/>
+
+    <div class='comment-block'>
+      <div class='comment-author'>
+        <b:if cond='data:comment.authorUrl'>
+          <b:message name='messages.authorSaidWithLink'>
+            <b:param expr:value='data:comment.author' name='authorName'/>
+            <b:param expr:value='data:comment.authorUrl' name='authorUrl'/>
+          </b:message>
+        <b:else/>
+          <b:message name='messages.authorSaid'>
+            <b:param expr:value='data:comment.author' name='authorName'/>
+          </b:message>
+        </b:if>
+      </div>
+      <div expr:class='&quot;comment-body&quot; + (data:comment.isDeleted ? &quot; deleted&quot; : &quot;&quot;)'>
+        <data:comment.body/>
+      </div>
+      <div class='comment-footer'>
+        <span class='comment-timestamp'>
+          <a expr:href='data:comment.url' title='comment permalink'>
+            <data:comment.timestamp/>
+          </a>
+          <b:include data='comment' name='commentDeleteIcon'/>
+        </span>
+      </div>
+    </div>
+  </div>
+</b:includable>
+    <b:includable id='commentList' var='comments'>
+  <div id='comments-block'>
+    <b:loop values='data:comments' var='comment'>
+      <b:include data='comment' name='commentItem'/>
+    </b:loop>
+  </div>
+</b:includable>
+    <b:includable id='commentPicker' var='post'>
+  <b:if cond='data:post.showThreadedComments'>
+    <b:include data='post' name='threadedComments'/>
+  <b:else/>
+    <b:include data='post' name='comments'/>
+  </b:if>
+</b:includable>
+    <b:includable id='comments' var='post'>
+  <section expr:class='&quot;comments&quot; + (data:post.embedCommentForm ? &quot; embed&quot; : &quot;&quot;)' expr:data-num-comments='data:post.numberOfComments' id='comments'>
+    <a name='comments'/>
+    <b:if cond='data:post.allowComments'>
+
+      <b:include name='commentsTitle'/>
+
+      <div expr:id='data:widget.instanceId + &quot;_comments-block-wrapper&quot;'>
+        <b:include cond='data:post.comments' data='post.comments' name='commentList'/>
+      </div>
+
+      <b:if cond='data:post.commentPagingRequired'>
+        <div class='paging-control-container'>
+          <b:if cond='data:post.hasOlderLinks'>
+            <a expr:class='data:post.oldLinkClass' expr:href='data:post.oldestLinkUrl'>
+              <data:messages.oldest/>
+            </a>
+            <a expr:class='data:post.oldLinkClass' expr:href='data:post.olderLinkUrl'>
+              <data:messages.older/>
+            </a>
+          </b:if>
+
+          <span class='comment-range-text'>
+            <data:post.commentRangeText/>
+          </span>
+
+          <b:if cond='data:post.hasNewerLinks'>
+            <a expr:class='data:post.newLinkClass' expr:href='data:post.newerLinkUrl'>
+              <data:messages.newer/>
+            </a>
+            <a expr:class='data:post.newLinkClass' expr:href='data:post.newestLinkUrl'>
+              <data:messages.newest/>
+            </a>
+          </b:if>
+        </div>
+      </b:if>
+
+      <div class='footer'>
+        <b:if cond='data:post.embedCommentForm'>
+          <b:if cond='data:post.allowNewComments'>
+            <b:include data='post' name='commentForm'/>
+          <b:else/>
+            <data:post.noNewCommentsText/>
+          </b:if>
+        <b:else/>
+          <b:if cond='data:post.allowComments'>
+            <b:include data='post' name='addComments'/>
+          </b:if>
+        </b:if>
+      </div>
+    </b:if>
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='allowtransparency' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+  </section>
+</b:includable>
+    <b:includable id='commentsTitle'>
+  <h3 class='title'><data:messages.comments/></h3>
+</b:includable>
+    <b:includable id='feedLinks'>
+  <b:if cond='!data:view.isPost'> <!-- Blog feed links -->
+    <b:if cond='data:feedLinks'>
+      <div class='blog-feeds'>
+        <b:include data='feedLinks' name='feedLinksBody'/>
+      </div>
+    </b:if>
+  <b:else/> <!--Post feed links -->
+    <div class='post-feeds'>
+      <b:loop values='data:posts' var='post'>
+        <b:if cond='data:post.allowComments and data:post.feedLinks'>
+          <b:include data='post.feedLinks' name='feedLinksBody'/>
+        </b:if>
+      </b:loop>
+    </div>
+  </b:if>
+</b:includable>
+    <b:includable id='feedLinksBody' var='links'>
+  <div class='feed-links'>
+  <data:messages.subscribeTo/>
+  <b:loop values='data:links' var='f'>
+     <a class='feed-link' expr:href='data:f.url' expr:type='data:f.mimeType' target='_blank'><data:f.name/> (<data:f.feedType/>)</a>
+  </b:loop>
+  </div>
+</b:includable>
+    <b:includable id='homePageLink'>
+  <a class='home-link' expr:href='data:blog.homepageUrl'>
+    <data:messages.home/>
+  </a>
+</b:includable>
+    <b:includable id='iframeComments' var='post'>
+  <!-- G+ comments, no longer available. The includable is retained for backwards-compatibility. -->
+</b:includable>
+    <b:includable id='inlineAd' var='post'>
+  <b:if cond='!data:view.isPreview'>
+    <b:if cond='data:this.adCode or data:this.adClientId or data:blog.adsenseClientId'>
+      <!-- Ad -->
+      <div class='inline-ad'>
+        <b:if cond='data:this.adCode != &quot;&quot;'>
+          <data:this.adCode/>
+        <b:else/>
+          <b:include cond='data:this.adClientId or data:blog.adsenseClientId' name='defaultAdUnit'/>
+        </b:if>
+      </div>
+    </b:if>
+  <b:else/>
+    <div class='inline-ad'>
+      <div class='inline-ad-placeholder'>
+        <span><b:message name='messages.adsGoHere'/></span>
+      </div>
+    </div>
+  </b:if>
+</b:includable>
+    <b:includable id='nextPageLink'>
+  <a class='blog-pager-older-link' expr:href='data:olderPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-older-link&quot;' expr:title='data:messages.olderPosts'>
+    <data:messages.olderPosts/>
+  </a>
+</b:includable>
+    <b:includable id='post' var='post'>
+  <div class='post'>
+    <b:include data='post' name='postMeta'/>
+    <b:include data='post' name='postTitle'/>
+    <b:include name='headerByline'/>
+    <b:if cond='data:view.isSingleItem'>
+      <b:include data='post' name='postBody'/>
+    <b:else/>
+      <b:include data='post' name='postBodySnippet'/>
+      <b:include data='post' name='postJumpLink'/>
+    </b:if>
+    <b:include data='post' name='postFooter'/>
+  </div>
+</b:includable>
+    <b:includable id='postBody' var='post'>
+  <!-- If metaDescription is empty, use the post body as the schema.org description too, for G+/FB snippeting. -->
+  <div class='post-body entry-content float-container' expr:id='&quot;post-body-&quot; + data:post.id'>
+    <data:post.body/>
+  </div>
+</b:includable>
+    <b:includable id='postBodySnippet' var='post'>
+  <b:include data='post' name='postBody'/>
+</b:includable>
+    <b:includable id='postCommentsAndAd' var='post'>
+  <article class='post-outer-container'>
+    <!-- Post title and body -->
+    <div class='post-outer'>
+      <b:include data='post' name='post'/>
+    </div>
+
+    <!-- Comments -->
+    <b:include cond='data:view.isSingleItem' data='post' name='commentPicker'/>
+
+    <!-- Show ad inside post container, after comments, if single item. -->
+    <b:include cond='data:view.isSingleItem and data:post.includeAd' data='post' name='inlineAd'/>
+  </article>
+
+  <!-- Show ad outside post container (between posts) for feed pages. -->
+  <b:include cond='data:view.isMultipleItems and data:post.includeAd' data='post' name='inlineAd'/>
+</b:includable>
+    <b:includable id='postCommentsLink'>
+  <b:if cond='data:view.isMultipleItems'>
+    <span class='byline post-comment-link container'>
+      <b:include cond='data:post.commentSource != 1' name='commentsLink'/>
+    </span>
+  </b:if>
+</b:includable>
+    <b:includable id='postFooter' var='post'>
+  <div class='post-footer'>
+    <b:include name='footerBylines'/>
+    <b:include data='post' name='postFooterAuthorProfile'/>
+  </div>
+</b:includable>
+    <b:includable id='postFooterAuthorProfile' var='post'>
+  <b:if cond='data:post.author.aboutMe and data:view.isPost'>
+    <div class='author-profile'>
+      <b:if cond='data:post.author.authorPhoto.url'>
+        <img class='author-image' expr:src='data:post.author.authorPhoto.url' width='50px'/>
+        <div class='author-about'>
+          <b:include data='post' name='aboutPostAuthor'/>
+        </div>
+      <b:else/>
+        <b:include data='post' name='aboutPostAuthor'/>
+      </b:if>
+    </div>
+  </b:if>
+</b:includable>
+    <b:includable id='postHeader' var='post'>
+  <b:include name='headerByline'/>
+</b:includable>
+    <b:includable id='postMeta' var='post'>
+  <b:include data='post' name='postMetadataJSON'/>
+</b:includable>
+    <b:includable id='postPagination'>
+  <div class='blog-pager container' id='blog-pager'>
+    <b:include cond='data:newerPageUrl' name='previousPageLink'/>
+    <b:include cond='data:olderPageUrl' name='nextPageLink'/>
+    <b:include cond='data:view.url != data:blog.homepageUrl' name='homePageLink'/>
+  </div>
+</b:includable>
+    <b:includable id='postTitle' var='post'>
+  <a expr:name='data:post.id'/>
+  <b:if cond='data:post.title != &quot;&quot;'>
+    <h3 class='post-title entry-title'>
+      <b:if cond='data:post.link or (data:post.url and data:view.url != data:post.url)'>
+        <a expr:href='data:post.link ?: data:post.url'><data:post.title/></a>
+      <b:else/>
+        <data:post.title/>
+      </b:if>
+    </h3>
+  </b:if>
+</b:includable>
+    <b:includable id='previousPageLink'>
+  <a class='blog-pager-newer-link' expr:href='data:newerPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-newer-link&quot;' expr:title='data:messages.newerPosts'>
+    <data:messages.newerPosts/>
+  </a>
+</b:includable>
+    <b:includable id='threadedCommentForm' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <h4 id='comment-post-message'><data:messages.postAComment/></h4>
+    <b:if cond='data:this.messages.blogComment != &quot;&quot;'>
+      <p><data:this.messages.blogComment/></p>
+    </b:if>
+    <b:include data='post' name='commentFormIframeSrc'/>
+    <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+    <b:includable id='threadedCommentJs' var='post'>
+  <script async='async' expr:src='data:post.commentSrc' type='text/javascript'/>
+  <b:template-script inline='true' name='threaded_comments'/>
+  <script type='text/javascript'>
+    blogger.widgets.blog.initThreadedComments(
+        <data:post.commentJso/>,
+        <data:post.commentMsgs/>,
+        <data:post.commentConfig/>);
+  </script>
+</b:includable>
+    <b:includable id='threadedComments' var='post'>
+  <section class='comments threaded' expr:data-embed='data:post.embedCommentForm' expr:data-num-comments='data:post.numberOfComments' id='comments'>
+    <a name='comments'/>
+
+    <b:include name='commentsTitle'/>
+
+    <div class='comments-content'>
+      <b:if cond='data:post.embedCommentForm'>
+        <b:include data='post' name='threadedCommentJs'/>
+      </b:if>
+      <div id='comment-holder'>
+         <data:post.commentHtml/>
+      </div>
+    </div>
+
+    <p class='comment-footer'>
+      <b:if cond='data:post.allowNewComments'>
+        <b:include data='post' name='threadedCommentForm'/>
+      <b:else/>
+        <data:post.noNewCommentsText/>
+      </b:if>
+      <b:if cond='data:post.showManageComments'>
+        <b:include data='post' name='manageComments'/>
+      </b:if>
+    </p>
+
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='allowtransparency' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+  </section>
+</b:includable>
+    <b:includable id='tooltipCss'>
+  <style>
+    .post-body a.b-tooltip-container {
+      position: relative;
+      display: inline-block;
+    }
+
+    .post-body a.b-tooltip-container .b-tooltip {
+      display: block !important;
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translate(-20%, 1px);
+      visibility: hidden;
+      opacity: 0;
+      z-index: 1;
+      transition: opacity 0.2s ease-in-out;
+    }
+
+    .post-body a.b-tooltip-container .b-tooltip iframe {
+      width: 200px;
+      height: 198px;
+      max-width: none;
+      border: none;
+      border-radius: 20px;
+      box-shadow: 1px 1px 3px 1px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (hover: hover) {
+      .post-body a.b-tooltip-container:hover .b-tooltip {
+        visibility: visible;
+        opacity: 1;
+      }
+    }
+  </style>
+</b:includable>
+  </b:widget>
+</b:section>
+</main>
+<aside class='sc-side'>
+<div class='sc-box sc-author'><div class='sc-avatar'>👩&#8205;🍳</div><h3>Olá, eu sou a Ana!</h3><p>Cozinho receitas de família, testo tudo e compartilho o passo a passo sem segredo.</p><div class='sc-social'><a href='#'>Instagram</a><a href='#'>Pinterest</a><a href='#'>YouTube</a></div></div>
+<div class='sc-box'><h3>🔎 Buscar receita</h3><form class='sc-search' expr:action='data:blog.homepageUrl + &quot;search&quot;' method='get' style='min-width:0'><input name='q' placeholder='O que você procura?' type='search'/><button type='submit'>&#8594;</button></form></div>
+<b:section id='sidebar' showaddelement='yes'>
+  <b:widget id='PopularPosts1' locked='false' title='🔥 Mais vistas' type='PopularPosts' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='numItemsToShow'>3</b:widget-setting>
+      <b:widget-setting name='showThumbnails'>true</b:widget-setting>
+      <b:widget-setting name='showSnippets'>true</b:widget-setting>
+      <b:widget-setting name='timeRange'>LAST_YEAR</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main' var='this'>
+  <b:include name='widget-title'/>
+  <div class='widget-content'>
+    <b:include name='snippetedPosts'/>
+  </div>
+</b:includable>
+  </b:widget>
+  <b:widget id='Label1' locked='false' title='Categorias' type='Label' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='sorting'>ALPHA</b:widget-setting>
+      <b:widget-setting name='display'>LIST</b:widget-setting>
+      <b:widget-setting name='selectedLabelsList'/>
+      <b:widget-setting name='showType'>ALL</b:widget-setting>
+      <b:widget-setting name='showFreqNumbers'>false</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main' var='this'>
+  <b:include name='widget-title'/>
+  <b:include name='content'/>
+</b:includable>
+    <b:includable id='cloud'>
+  <b:loop values='data:labels' var='label'>
+    <span class='label-size'>
+      <b:class expr:name='&quot;label-size-&quot; + data:label.cssSize'/>
+      <a class='label-name' expr:href='data:label.url'>
+        <data:label.name/>
+        <b:if cond='data:this.showFreqNumbers'>
+          <span class='label-count'><data:label.count/></span>
+        </b:if>
+      </a>
+    </span>
+  </b:loop>
+</b:includable>
+    <b:includable id='content'>
+  <div class='widget-content'>
+    <b:class expr:name='data:this.display + &quot;-label-widget-content&quot;'/>
+    <b:include cond='data:this.display == &quot;list&quot;' name='list'/>
+    <b:include cond='data:this.display == &quot;cloud&quot;' name='cloud'/>
+  </div>
+</b:includable>
+    <b:includable id='list'>
+  <ul>
+    <b:loop values='data:labels' var='label'>
+      <li>
+        <a class='label-name' expr:href='data:label.url'>
+          <data:label.name/>
+          <b:if cond='data:this.showFreqNumbers'>
+            <span class='label-count'><data:label.count/></span>
+          </b:if>
+        </a>
+      </li>
+    </b:loop>
+  </ul>
+</b:includable>
+  </b:widget>
+</b:section>
+<div class='sc-box sc-news'><h3>💌 Receba receitas</h3><p>Uma receita gostosa por semana no seu e-mail. Grátis!</p><form id='sc-news-form'><input aria-label='Seu e-mail' placeholder='Seu melhor e-mail' required='required' type='email'/><button type='submit'>Quero receber</button></form><p class='sc-news-ok' id='sc-news-ok'>&#9989; Obrigada! Você entrou para a lista SaborCasa.</p></div>
+</aside></div>
+<footer class='sc-footer'><div class='sc-footin'>
+<div><h3>🍊 SaborCasa</h3><p>Receitas caseiras, testadas e explicadas com carinho.</p></div>
+<div><h3>Categorias</h3><a expr:href='data:blog.homepageUrl + &quot;search/label/Bolos&quot;'>Bolos</a><a expr:href='data:blog.homepageUrl + &quot;search/label/Salgados&quot;'>Salgados</a><a expr:href='data:blog.homepageUrl + &quot;search/label/Sobremesas&quot;'>Sobremesas</a><a expr:href='data:blog.homepageUrl + &quot;search/label/Almoço&quot;'>Almoço</a></div>
+<div><h3>Páginas</h3><a expr:href='data:blog.homepageUrl + &quot;p/sobre.html&quot;'>Sobre</a><a expr:href='data:blog.homepageUrl + &quot;p/contato.html&quot;'>Contato</a><a expr:href='data:blog.homepageUrl + &quot;p/privacidade.html&quot;'>Privacidade</a></div>
+</div><div class='sc-credit' id='sc-credit'>&#169; <span id='sc-year'>2026</span> SaborCasa &#183; Template Blogger grátis por <a href='https://www.blogger.com' rel='noopener'>Júnnior MonZart</a> &#183; Versão Pro livre de créditos</div></footer>
+<button aria-label='Voltar ao topo' id='sc-top-btn' onclick='window.scrollTo({top:0,behavior:&quot;smooth&quot;})' type='button'>&#8593;</button>
+<script>//<![CDATA[
+(function(){
+var y=document.getElementById('sc-year');if(y)y.textContent=new Date().getFullYear();
+var f=document.getElementById('sc-news-form');if(f)f.addEventListener('submit',function(e){e.preventDefault();document.getElementById('sc-news-ok').style.display='block';f.reset();});
+document.querySelectorAll('.sc-ingredientes li').forEach(function(li){li.title='Toque para marcar';li.addEventListener('click',function(){li.classList.toggle('done');});});
+document.querySelectorAll('.sc-card-time').forEach(function(el){var u=el.getAttribute('data-url');if(!u||!window.fetch)return;fetch(u).then(function(r){return r.text();}).then(function(h){var d=new DOMParser().parseFromString(h,'text/html');var t=d.querySelector('[data-sc-time]');var s=d.querySelector('[data-sc-serv]');if(t)el.textContent='⏱️ '+t.getAttribute('data-sc-time');var card=el.closest('.sc-card');var sv=card?card.querySelector('.sc-card-serv'):null;if(s&&sv)sv.textContent='🍽️ '+s.getAttribute('data-sc-serv');}).catch(function(){});});
+function credit(){var c=document.getElementById('sc-credit');if(!c||c.textContent.indexOf('Júnnior MonZart')<0){var d=document.createElement('div');d.id='sc-credit';d.className='sc-credit';d.innerHTML='Template Blogger grátis por <b>Júnnior MonZart</b> · Versão Pro livre de créditos';document.body.appendChild(d);}}
+credit();setInterval(credit,4000);
+})();
+//]]></script>
+</body></html>

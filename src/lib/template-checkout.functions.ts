@@ -23,7 +23,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
  * delivers the Titãs file, never the JM one.
  */
 
-export type TemplateSlug = "jm" | "titas" | "kawaii" | "cidadehoje" | "lojaviva";
+export type TemplateSlug = "jm" | "titas" | "kawaii" | "cidadehoje" | "lojaviva" | "saborcasa";
 
 interface TemplateProduct {
   slug: TemplateSlug;
@@ -88,6 +88,16 @@ const PRODUCTS: Record<TemplateSlug, TemplateProduct> = {
     downloadUrlEnv: "TEMPLATE_LOJAVIVA_DOWNLOAD_URL",
     fallbackDownloadUrl: "/downloads/lojaviva.xml",
   },
+  saborcasa: {
+    slug: "saborcasa",
+    productId: "saborcasa-template-pro",
+    productName: "SaborCasa Template Pro",
+    priceEnv: "TEMPLATE_SABORCASA_PRICE_CENTS",
+    priceUsdEnv: "TEMPLATE_SABORCASA_PRICE_USD_CENTS",
+    storageFile: "saborcasa-pro.xml",
+    downloadUrlEnv: "TEMPLATE_SABORCASA_DOWNLOAD_URL",
+    fallbackDownloadUrl: "/downloads/saborcasa.xml",
+  },
 };
 
 export const TEMPLATE_PRODUCT_ID = PRODUCTS.jm.productId;
@@ -114,7 +124,7 @@ function priceUsdCents(product: TemplateProduct): number {
 }
 
 const TemplateSlugInput = z.object({
-  template: z.enum(["jm", "titas", "kawaii", "cidadehoje", "lojaviva"]).optional(),
+  template: z.enum(["jm", "titas", "kawaii", "cidadehoje", "lojaviva", "saborcasa"]).optional(),
 });
 
 function syncpayConfigured(): boolean {
@@ -144,7 +154,7 @@ export const getTemplateCheckoutInfo = createServerFn({ method: "GET" })
   });
 
 const CreateInput = z.object({
-  template: z.enum(["jm", "titas", "kawaii", "cidadehoje", "lojaviva"]).optional(),
+  template: z.enum(["jm", "titas", "kawaii", "cidadehoje", "lojaviva", "saborcasa"]).optional(),
   name: z.string().trim().min(3, "Informe seu nome completo."),
   email: z.string().trim().email("Informe um e-mail válido."),
   cpf: z

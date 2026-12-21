@@ -14,7 +14,7 @@ import {
   checkTemplateOrderStatus,
 } from "@/lib/template-checkout.functions";
 
-type TemplateSlug = "jm" | "titas" | "kawaii" | "cidadehoje" | "lojaviva";
+type TemplateSlug = "jm" | "titas" | "kawaii" | "cidadehoje" | "lojaviva" | "saborcasa";
 
 const PRODUCT_COPY: Record<
   TemplateSlug,
@@ -51,11 +51,17 @@ const PRODUCT_COPY: Record<
       "Compra única, sem assinatura e sem créditos: pague, receba o template LojaViva de loja online para Blogger, sem a trava de crédito da versão grátis, com vitrine, carrinho e finalização do pedido pelo WhatsApp.",
     freeUrl: "https://blog.monzart.com.br/2026/12/lojaviva-template-para-blogger-loja-com.html",
   },
+  saborcasa: {
+    name: "SaborCasa Template Pro",
+    blurb:
+      "Compra única, sem assinatura e sem créditos: pague, receba o template SaborCasa de receitas para Blogger, sem a trava de crédito da versão grátis, com cards de tempo e porções, ingredientes clicáveis e imprimir receita.",
+    freeUrl: "https://blog.monzart.com.br/2026/12/saborcasa-template-pro-para-blogger.html",
+  },
 };
 
 export const Route = createFileRoute("/comprar-template")({
   validateSearch: (search: Record<string, unknown>): { template: TemplateSlug } => ({
-    template: search.template === "titas" || search.template === "kawaii" || search.template === "cidadehoje" || search.template === "lojaviva" ? search.template : "jm",
+    template: search.template === "titas" || search.template === "kawaii" || search.template === "cidadehoje" || search.template === "lojaviva" || search.template === "saborcasa" ? search.template : "jm",
   }),
   component: ComprarTemplatePage,
 });
