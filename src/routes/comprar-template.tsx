@@ -14,7 +14,7 @@ import {
   checkTemplateOrderStatus,
 } from "@/lib/template-checkout.functions";
 
-type TemplateSlug = "jm" | "titas" | "kawaii";
+type TemplateSlug = "jm" | "titas" | "kawaii" | "cidadehoje";
 
 const PRODUCT_COPY: Record<
   TemplateSlug,
@@ -39,11 +39,17 @@ const PRODUCT_COPY: Record<
       "Compra única, sem assinatura e sem créditos: pague, receba o template Kawaii/Goodies completo para Blogger, sem a trava de crédito da versão grátis e com todas as alterações liberadas.",
     freeUrl: "https://blog.monzart.com.br/",
   },
+  cidadehoje: {
+    name: "CidadeHoje Template Pro",
+    blurb:
+      "Compra única, sem assinatura e sem créditos: pague, receba o template CidadeHoje de Notícias/Magazine completo para Blogger, sem a trava de crédito da versão grátis e com todas as alterações liberadas.",
+    freeUrl: "https://blog.monzart.com.br/",
+  },
 };
 
 export const Route = createFileRoute("/comprar-template")({
   validateSearch: (search: Record<string, unknown>): { template: TemplateSlug } => ({
-    template: search.template === "titas" || search.template === "kawaii" ? search.template : "jm",
+    template: search.template === "titas" || search.template === "kawaii" || search.template === "cidadehoje" ? search.template : "jm",
   }),
   component: ComprarTemplatePage,
 });

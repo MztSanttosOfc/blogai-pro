@@ -1,0 +1,519 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:version='2' class='v2' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<meta content='width=device-width,initial-scale=1' name='viewport'/>
+<b:include data='blog' name='all-head-content'/>
+<title><data:view.title.escaped/></title>
+<link href='https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=Inter:wght@400;600;800&amp;display=swap' rel='stylesheet'/>
+<b:skin><![CDATA[
+/* CidadeHoje Noticias/Magazine - codigo original Junnior MonZart - v2 */
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;color:#17202b;background:#f4f6f8}a{color:#17202b;text-decoration:none}img{max-width:100%}
+.ticker{background:#c8102e;color:#fff;display:flex;align-items:stretch;overflow:hidden;font-size:13px;font-weight:700}.ticker b{background:#8f0b21;padding:9px 16px;white-space:nowrap;text-transform:uppercase;letter-spacing:.06em;position:relative;z-index:3;flex:0 0 auto}.ticker-track{display:flex;align-items:center;white-space:nowrap;animation:tick 38s linear infinite;padding-left:20px}.ticker-track span{margin-right:54px}.ticker:hover .ticker-track{animation-play-state:paused}@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-55%)}}
+.header{background:#fff;border-bottom:1px solid #e3e8ee}.header-in{max-width:1220px;margin:auto;padding:26px 20px;display:flex;align-items:center;justify-content:space-between;gap:24px}.datebox{font-size:13px;color:#66727f;line-height:1.5;min-width:170px}.logo{text-align:center}.logo a{font-family:Archivo,Arial,sans-serif;font-size:56px;font-weight:900;letter-spacing:-2px;line-height:1}.logo a span{color:#c8102e}.logo p{margin:6px 0 0;color:#66727f;font-size:13px;letter-spacing:.14em;text-transform:uppercase}.search{display:flex;border:2px solid #17202b;border-radius:999px;overflow:hidden;min-width:240px}.search input{border:0;padding:11px 15px;font:inherit;min-width:0;flex:1;outline:0}.search button{border:0;background:#17202b;color:#fff;padding:0 18px;font-weight:800;cursor:pointer}
+.menu{background:#17202b;position:sticky;top:0;z-index:50;box-shadow:0 6px 20px rgba(0,0,0,.18)}.menu-in{max-width:1220px;margin:auto;padding:0 12px;display:flex;overflow-x:auto;scrollbar-width:none}.menu a{color:#fff;font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.04em;padding:15px 17px;white-space:nowrap;border-bottom:4px solid transparent}.menu a:hover{background:#243140}.menu .m-cidade{border-color:#c8102e}.menu .m-pol{border-color:#6d28d9}.menu .m-eco{border-color:#059669}.menu .m-cul{border-color:#db2777}.menu .m-esp{border-color:#2563eb}.menu .m-tec{border-color:#0891b2}.menu .m-sau{border-color:#ea580c}
+.wrap{max-width:1220px;margin:auto;padding:28px 20px 54px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:34px;align-items:start}.section-title{font-family:Archivo,Arial,sans-serif;font-size:26px;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;margin:38px 0 18px;display:flex;align-items:center;gap:14px}.section-title:before{content:'';width:8px;height:30px;background:#c8102e;flex:0 0 auto}.section-title:after{content:'';height:2px;background:#d7dee6;flex:1}.section-title:first-child{margin-top:0}
+.hero{display:grid;grid-template-columns:1.65fr 1fr;gap:18px}.hero-main,.hero-side a{position:relative;display:block;border-radius:18px;overflow:hidden;background:#17202b;color:#fff;min-height:430px}.hero-side{display:grid;gap:18px}.hero-side a{min-height:206px}.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.88;transition:.4s}.hero a:hover img{transform:scale(1.04)}.hero-txt{position:absolute;left:0;right:0;bottom:0;padding:26px;background:linear-gradient(transparent,rgba(0,0,0,.88))}.hero-side .hero-txt{padding:18px}.tag{display:inline-block;color:#fff;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;padding:6px 10px;border-radius:999px;background:#c8102e;margin-bottom:10px}.hero h1{font-family:Archivo,Arial,sans-serif;font-size:42px;line-height:1.03;margin:0 0 10px;letter-spacing:-.03em}.hero-side h2{font-family:Archivo,Arial,sans-serif;font-size:23px;line-height:1.15;margin:0}.hero p{margin:0;color:#e8edf2;line-height:1.55}.meta{font-size:12px;color:#cbd5e1;margin-top:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.catgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.catcard{background:#fff;border-radius:16px;overflow:hidden;border-top:7px solid #999;box-shadow:0 8px 24px rgba(20,35,55,.07)}.catcard img{width:100%;height:150px;object-fit:cover;display:block}.catcard div{padding:17px}.catcard h3{font-family:Archivo,Arial,sans-serif;font-size:20px;line-height:1.2;margin:8px 0}.catcard p{color:#5d6b7a;line-height:1.55;font-size:14px;margin:0}.c-cidade{border-color:#c8102e}.c-cidade .tag{background:#c8102e}.c-pol{border-color:#6d28d9}.c-pol .tag{background:#6d28d9}.c-eco{border-color:#059669}.c-eco .tag{background:#059669}.c-cul{border-color:#db2777}.c-cul .tag{background:#db2777}.c-esp{border-color:#2563eb}.c-esp .tag{background:#2563eb}.c-tec{border-color:#0891b2}.c-tec .tag{background:#0891b2}
+.posts{display:grid;grid-template-columns:1fr 1fr;gap:18px}.postcard{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(20,35,55,.07)}.postcard img{width:100%;height:190px;object-fit:cover;display:block;background:#dbe4ec}.postcard div{padding:18px}.postcard h2{font-family:Archivo,Arial,sans-serif;font-size:22px;line-height:1.2;margin:0 0 9px}.postcard p{color:#5d6b7a;line-height:1.6;font-size:14px}.empty{background:#fff;border:2px dashed #b9c6d3;border-radius:16px;padding:24px;color:#5d6b7a;line-height:1.6}
+.most{background:#fff;border-radius:18px;padding:8px 24px;box-shadow:0 8px 24px rgba(20,35,55,.07)}.most ol{list-style:none;margin:0;padding:0}.most li{display:flex;gap:18px;align-items:flex-start;padding:17px 0;border-bottom:1px solid #e6ebf0}.most li:last-child{border:0}.most b{font-family:Archivo,Arial,sans-serif;font-size:38px;line-height:1;color:#c8102e;min-width:42px}.most h3{margin:0 0 5px;font-size:18px;line-height:1.3}.most span{font-size:12px;color:#7a8794;font-weight:800;text-transform:uppercase}
+.videos{background:#101820;color:#fff;border-radius:20px;padding:26px}.videogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.video{position:relative;display:block;border-radius:14px;overflow:hidden;color:#fff;background:#1e293b}.video img{width:100%;height:150px;object-fit:cover;display:block;opacity:.82}.play{position:absolute;top:52px;left:50%;transform:translateX(-50%);width:48px;height:48px;border-radius:50%;background:#c8102e;display:grid;place-items:center;font-size:20px;padding-left:4px;box-shadow:0 8px 22px rgba(0,0,0,.35)}.video h3{font-size:16px;line-height:1.35;margin:0;padding:14px}.video span{display:block;padding:0 14px 14px;color:#94a3b8;font-size:12px;font-weight:700}
+.newsletter{background:linear-gradient(135deg,#c8102e,#7f1d1d);color:#fff;border-radius:20px;padding:30px;display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center}.newsletter h2{font-family:Archivo,Arial,sans-serif;font-size:30px;margin:0 0 8px}.newsletter p{margin:0;color:#ffe4e6;line-height:1.6}.newsletter form{display:flex;background:#fff;border-radius:999px;padding:5px}.newsletter input{flex:1;min-width:0;border:0;outline:0;padding:12px 16px;font:inherit}.newsletter button{border:0;background:#17202b;color:#fff;border-radius:999px;padding:12px 20px;font-weight:900;cursor:pointer}.news-msg{grid-column:1/-1;font-weight:800;display:none}
+.side{display:grid;gap:22px;position:sticky;top:76px}.box{background:#fff;border-radius:18px;padding:22px;box-shadow:0 8px 24px rgba(20,35,55,.07)}.box h3{font-family:Archivo,Arial,sans-serif;text-transform:uppercase;font-size:18px;margin:0 0 15px;padding-bottom:11px;border-bottom:3px solid #c8102e}.box p{color:#5d6b7a;line-height:1.65;font-size:14px}.weather{font-family:Archivo,Arial,sans-serif;font-size:42px;font-weight:900}.weather small{font-size:14px;color:#66727f}.social{display:grid;grid-template-columns:1fr 1fr;gap:10px}.social a{color:#fff;font-weight:900;text-align:center;padding:12px 6px;border-radius:12px;font-size:13px}.tags a{display:inline-block;background:#eef2f6;border-radius:999px;padding:8px 12px;margin:0 6px 9px 0;font-size:13px;font-weight:800}.adbox{background:repeating-linear-gradient(45deg,#eef2f6,#eef2f6 12px,#e2e8f0 12px,#e2e8f0 24px);border:2px dashed #aebccb;border-radius:18px;min-height:250px;display:grid;place-items:center;text-align:center;color:#66727f;font-weight:900;text-transform:uppercase;letter-spacing:.08em;padding:20px}.side-list{list-style:none;margin:0;padding:0}.side-list li{padding:11px 0;border-bottom:1px solid #e6ebf0;font-weight:700;line-height:1.4}.side-list li:last-child{border:0}
+.single{background:#fff;border-radius:18px;padding:34px;box-shadow:0 8px 24px rgba(20,35,55,.07)}.single h1{font-family:Archivo,Arial,sans-serif;font-size:42px;line-height:1.08;margin:8px 0 14px}.single .post-body{font-size:18px;line-height:1.85;color:#334155}.single img{border-radius:14px}.pager{display:flex;justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap}.pager a{background:#17202b;color:#fff;padding:12px 18px;border-radius:999px;font-weight:800}
+.author-box{display:flex;gap:18px;align-items:center;background:#f1f5f9;border-left:6px solid #c8102e;border-radius:16px;padding:20px;margin-top:30px}.author-avatar{width:76px;height:76px;flex:0 0 auto;border-radius:50%;overflow:hidden;background:#17202b;color:#fff;display:grid;place-items:center;font-family:Archivo,Arial,sans-serif;font-weight:900;font-size:24px}.author-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}.author-box small{text-transform:uppercase;letter-spacing:.08em;color:#7a8794;font-weight:900}.author-box strong{display:block;font-family:Archivo,Arial,sans-serif;font-size:21px;margin:3px 0}.author-box p{margin:0;color:#5d6b7a;line-height:1.55;font-size:14px}
+.share-box{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}.share-box a{background:#17202b;color:#fff;font-weight:800;padding:10px 16px;border-radius:999px;font-size:14px}.share-box a:hover{background:#c8102e}
+.comments-box{background:#fff;border-radius:18px;padding:26px;margin-top:24px;box-shadow:0 8px 24px rgba(20,35,55,.07)}.comments-box .section-title{margin-top:0}.comments-box iframe{max-width:100%}.comment{border-bottom:1px solid #e6ebf0;padding:14px 0}.comment-body{line-height:1.65;color:#334155}
+.error404{background:#fff;border-radius:20px;padding:48px 30px;text-align:center;box-shadow:0 8px 24px rgba(20,35,55,.07)}.error404 b{font-family:Archivo,Arial,sans-serif;font-size:96px;line-height:1;color:#c8102e;display:block}.error404 h2{font-family:Archivo,Arial,sans-serif;font-size:30px;margin:12px 0}.error404 p{color:#5d6b7a;line-height:1.7}.error404 a{display:inline-block;background:#c8102e;color:#fff;font-weight:900;padding:13px 22px;border-radius:999px;margin:8px 5px 0}.search-info{background:#fff;border-left:6px solid #c8102e;border-radius:14px;padding:18px 20px;margin-bottom:20px;color:#5d6b7a;line-height:1.6}
+footer{background:#101820;color:#cbd5e1;margin-top:10px}.footer-in{max-width:1220px;margin:auto;padding:48px 20px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px}.flogo{font-family:Archivo,Arial,sans-serif;color:#fff;font-size:36px;font-weight:900}.flogo span{color:#e11d48}footer h4{color:#fff;font-family:Archivo,Arial,sans-serif;text-transform:uppercase;margin:0 0 15px}footer a{display:block;color:#cbd5e1;margin:9px 0}footer a:hover{color:#fff}footer p{line-height:1.7;font-size:14px}
+#jm-credit{display:block!important;visibility:visible!important;opacity:1!important;background:#c8102e;color:#fff;text-align:center;padding:14px 18px;font-size:13px;font-weight:800;line-height:1.6}#jm-credit a{color:#fff;text-decoration:underline;display:inline;margin:0}
+.widget,.section{margin:0}
+@media(max-width:980px){.wrap{grid-template-columns:1fr}.side{position:static;grid-template-columns:1fr 1fr}.header-in{flex-wrap:wrap;justify-content:center}.datebox{text-align:center;order:2}.search{order:3}.footer-in{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.logo a{font-size:42px}.hero{grid-template-columns:1fr}.hero-main{min-height:360px}.hero h1{font-size:31px}.catgrid,.videogrid,.posts,.side,.newsletter{grid-template-columns:1fr}.wrap{padding:20px 14px 40px}.single{padding:22px}.single h1{font-size:32px}.footer-in{grid-template-columns:1fr}.newsletter form{flex-direction:column;border-radius:18px}.newsletter button{border-radius:12px}.ticker b{padding:9px 10px}.author-box{align-items:flex-start}.error404 b{font-size:68px}}
+]]></b:skin>
+</head>
+<body>
+<div class='ticker'><b>Últimas notícias</b><div class='ticker-track'><span>Centro recebe nova feira de produtores locais neste sábado</span><span>Inscrições abertas para cursos gratuitos de tecnologia</span><span>Time da cidade vence e entra na zona de classificação</span><span>Mutirão de saúde atende bairros durante toda a semana</span><span>Centro recebe nova feira de produtores locais neste sábado</span><span>Inscrições abertas para cursos gratuitos de tecnologia</span></div></div>
+<header class='header'><div class='header-in'><div class='datebox'><span id='today-date'>CidadeHoje demo</span><br/>Jornalismo local, direto e para todos</div><div class='logo'><a expr:href='data:blog.homepageUrl'>Cidade<span>Hoje</span></a><p>Notícias da sua cidade em tempo real</p></div><form action='/search' class='search' method='get'><input name='q' placeholder='Buscar notícia...' type='search'/><button type='submit'>Buscar</button></form></div></header>
+<nav class='menu'><div class='menu-in'><a expr:href='data:blog.homepageUrl'>Início</a><a class='m-cidade' href='/search/label/Cidade'>Cidade</a><a class='m-pol' href='/search/label/Pol%C3%ADtica'>Política</a><a class='m-eco' href='/search/label/Economia'>Economia</a><a class='m-cul' href='/search/label/Cultura'>Cultura</a><a class='m-esp' href='/search/label/Esporte'>Esporte</a><a class='m-tec' href='/search/label/Tecnologia'>Tecnologia</a><a class='m-sau' href='/search/label/Sa%C3%BAde'>Saúde</a><a href='/#videos'>Vídeos</a><a href='/#newsletter'>Newsletter</a></div></nav>
+<div class='wrap'><main>
+<b:if cond='data:view.isHomepage'>
+<section class='hero'><a class='hero-main' href='/search/label/Cidade'><img alt='Manchete principal da cidade' src='https://picsum.photos/seed/cidadehoje1/1100/700'/><div class='hero-txt'><span class='tag'>Manchete</span><h1>A cidade acorda para uma nova semana de obras, cultura e oportunidades</h1><p>Confira os principais assuntos que movimentam os bairros, o comércio e a vida de quem faz a cidade acontecer.</p><div class='meta'>Redação CidadeHoje &#8226; Atualizado agora</div></div></a><div class='hero-side'><a href='/search/label/Economia'><img alt='Economia local' src='https://picsum.photos/seed/cidadehoje2/700/450'/><div class='hero-txt'><span class='tag' style='background:#059669'>Economia</span><h2>Comércio local aposta em promoções e contratações</h2></div></a><a href='/search/label/Esporte'><img alt='Esporte' src='https://picsum.photos/seed/cidadehoje3/700/450'/><div class='hero-txt'><span class='tag' style='background:#2563eb'>Esporte</span><h2>Vitória em casa anima torcida e muda a tabela</h2></div></a></div></section>
+<h2 class='section-title'>Categorias em destaque</h2>
+<section class='catgrid'>
+<article class='catcard c-cidade'><a href='/search/label/Cidade'><img alt='Cidade' src='https://picsum.photos/seed/chcidade/600/380'/></a><div><span class='tag'>Cidade</span><h3><a href='/search/label/Cidade'>Bairros recebem melhorias e novos serviços</a></h3><p>Obras, transporte, limpeza urbana e tudo o que afeta o seu dia a dia.</p></div></article>
+<article class='catcard c-pol'><a href='/search/label/Pol%C3%ADtica'><img alt='Política' src='https://picsum.photos/seed/chpolitica/600/380'/></a><div><span class='tag'>Política</span><h3><a href='/search/label/Pol%C3%ADtica'>Câmara debate projetos importantes para a população</a></h3><p>Decisões, votações e bastidores explicados de forma simples.</p></div></article>
+<article class='catcard c-eco'><a href='/search/label/Economia'><img alt='Economia' src='https://picsum.photos/seed/checonomia/600/380'/></a><div><span class='tag'>Economia</span><h3><a href='/search/label/Economia'>Empregos, preços e oportunidades para empreender</a></h3><p>O movimento do dinheiro na cidade, do mercado ao pequeno negócio.</p></div></article>
+<article class='catcard c-cul'><a href='/search/label/Cultura'><img alt='Cultura' src='https://picsum.photos/seed/chcultura/600/380'/></a><div><span class='tag'>Cultura</span><h3><a href='/search/label/Cultura'>Shows, teatro e festas para aproveitar o fim de semana</a></h3><p>A agenda cultural completa para sair de casa e se divertir.</p></div></article>
+<article class='catcard c-esp'><a href='/search/label/Esporte'><img alt='Esporte' src='https://picsum.photos/seed/chesporte/600/380'/></a><div><span class='tag'>Esporte</span><h3><a href='/search/label/Esporte'>Resultados, próximos jogos e histórias dos atletas</a></h3><p>Do futebol amador às competições que param a cidade.</p></div></article>
+<article class='catcard c-tec'><a href='/search/label/Tecnologia'><img alt='Tecnologia' src='https://picsum.photos/seed/chtecnologia/600/380'/></a><div><span class='tag'>Tecnologia</span><h3><a href='/search/label/Tecnologia'>Inovação, internet e cursos para entrar no futuro</a></h3><p>Novidades digitais que chegam às escolas, empresas e casas.</p></div></article>
+</section>
+</b:if>
+<h2 class='section-title'><b:if cond='data:view.isError'>Página não encontrada<b:elseif cond='data:view.isSearch'/>Resultados da busca<b:elseif cond='data:view.isSingleItem'/>Leia a notícia<b:else/>Últimas do blog</b:if></h2>
+<b:if cond='data:view.isSearch'><div class='search-info'>Você está vendo os resultados da sua busca no CidadeHoje. Use o menu de categorias ou faça uma nova busca no topo da página para encontrar outras notícias.</div></b:if>
+<b:section class='main' id='main' maxwidgets='1' showaddelement='no'>
+  <b:widget id='Blog1' locked='true' title='Postagens no blog' type='Blog' version='2' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='showDateHeader'>false</b:widget-setting>
+      <b:widget-setting name='showShareButtons'>true</b:widget-setting>
+      <b:widget-setting name='showCommentLink'>true</b:widget-setting>
+      <b:widget-setting name='showAuthor'>false</b:widget-setting>
+      <b:widget-setting name='style.unittype'>TextAndImage</b:widget-setting>
+      <b:widget-setting name='timestampLabel'/>
+      <b:widget-setting name='reactionsLabel'/>
+      <b:widget-setting name='showAuthorProfile'>false</b:widget-setting>
+      <b:widget-setting name='style.layout'>1x1</b:widget-setting>
+      <b:widget-setting name='showLabels'>true</b:widget-setting>
+      <b:widget-setting name='showLocation'>true</b:widget-setting>
+      <b:widget-setting name='postLabelsLabel'/>
+      <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+      <b:widget-setting name='postsPerAd'>3</b:widget-setting>
+      <b:widget-setting name='showBacklinks'>false</b:widget-setting>
+      <b:widget-setting name='showInlineAds'>true</b:widget-setting>
+      <b:widget-setting name='showReactions'>false</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main' var='top'>
+<b:if cond='data:view.isError'><section class='error404'><b>404</b><h2>Ops! Esta notícia saiu do ar.</h2><p>A página que você procura não existe, foi movida ou o endereço foi digitado errado. Volte para a página inicial e continue bem informado.</p><a expr:href='data:blog.homepageUrl'>Voltar para o início</a><a href='/search/label/Cidade'>Ver notícias da cidade</a></section>
+<b:elseif cond='data:view.isSingleItem'/><b:loop values='data:posts' var='post'><article class='single'><b:if cond='data:post.labels'><b:loop values='data:post.labels' var='label'><a class='tag' expr:href='data:label.url'><data:label.name/></a> </b:loop><b:else/><span class='tag'>Notícia</span></b:if><h1><data:post.title/></h1><div class='meta' style='color:#7a8794'>Por <data:post.author.name/> &#8226; <data:post.date/></div><div class='post-body'><data:post.body/></div><div class='author-box'><div class='author-avatar'><b:if cond='data:post.author.authorPhoto.image'><img expr:alt='data:post.author.name' expr:src='data:post.author.authorPhoto.image'/><b:else/><span>CH</span></b:if></div><div><small>Escrito por</small><strong><data:post.author.name/></strong><p>Redação CidadeHoje &#8212; jornalismo local com apuração responsável e linguagem simples para toda a cidade.</p></div></div><div class='share-box'><strong>Compartilhe:</strong><a expr:href='&quot;https://www.facebook.com/sharer/sharer.php?u=&quot; + data:post.url' rel='noopener' target='_blank'>Facebook</a><a expr:href='&quot;https://api.whatsapp.com/send?text=&quot; + data:post.url' rel='noopener' target='_blank'>WhatsApp</a><a expr:href='&quot;https://twitter.com/intent/tweet?url=&quot; + data:post.url' rel='noopener' target='_blank'>X</a></div></article><b:if cond='data:view.isPost'><section class='comments-box'><h2 class='section-title'>Comentários</h2><b:include cond='data:post.allowComments' data='post' name='comments'/><b:if cond='!data:post.allowComments'><p>Os comentários estão fechados nesta publicação.</p></b:if></section></b:if></b:loop>
+<b:elseif cond='data:posts.size == 0'/><div class='empty'><strong>Nenhuma notícia encontrada aqui ainda.</strong><br/>Tente outra palavra na busca, escolha uma categoria no menu ou volte para a página inicial para ver as últimas notícias.</div>
+<b:else/><div class='posts'><b:loop values='data:posts' var='post'><article class='postcard'><b:if cond='data:post.featuredImage'><a expr:href='data:post.url'><img expr:alt='data:post.title' expr:src='data:post.featuredImage'/></a></b:if><div><b:if cond='data:post.labels'><b:loop values='data:post.labels' var='label'><a class='tag' expr:href='data:label.url'><data:label.name/></a> </b:loop></b:if><h2><a expr:href='data:post.url'><data:post.title/></a></h2><p><data:post.snippets.short/></p><div class='meta' style='color:#7a8794'><data:post.date/></div><p><a expr:href='data:post.url'><strong>Leia mais &#8594;</strong></a></p></div></article></b:loop></div></b:if>
+<div class='pager'><b:if cond='data:newerPageUrl'><a expr:href='data:newerPageUrl'>&#8592; Mais recentes</a></b:if><b:if cond='data:olderPageUrl'><a expr:href='data:olderPageUrl'>Mais antigas &#8594;</a></b:if></div>
+</b:includable>
+    <b:includable id='aboutPostAuthor'>
+  <div class='author-name'>
+    <a class='g-profile' expr:href='data:post.author.profileUrl' rel='author' title='author profile'>
+      <span>
+        <data:post.author.name/>
+      </span>
+    </a>
+  </div>
+  <div>
+    <span class='author-desc'>
+      <data:post.author.aboutMe/>
+    </span>
+  </div>
+</b:includable>
+    <b:includable id='addComments'>
+  <a expr:href='data:post.commentsUrl' expr:onclick='data:post.commentsUrlOnclick'>
+    <b:message name='messages.postAComment'/>
+  </a>
+</b:includable>
+    <b:includable id='commentAuthorAvatar'>
+  <div class='avatar-image-container'>
+    <img class='author-avatar' expr:src='data:comment.authorAvatarSrc' height='35' width='35'/>
+  </div>
+</b:includable>
+    <b:includable id='commentDeleteIcon' var='comment'>
+  <span expr:class='&quot;item-control &quot; + data:comment.adminClass'>
+    <b:if cond='data:showCmtPopup'>
+      <div class='goog-toggle-button'>
+        <div class='goog-inline-block comment-action-icon'/>
+      </div>
+    <b:else/>
+      <a class='comment-delete' expr:href='data:comment.deleteUrl' expr:title='data:messages.deleteComment'>
+        <img src='https://resources.blogblog.com/img/icon_delete13.gif'/>
+      </a>
+    </b:if>
+  </span>
+</b:includable>
+    <b:includable id='commentForm' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <h4 id='comment-post-message'><data:messages.postAComment/></h4>
+    <b:if cond='data:this.messages.blogComment != &quot;&quot;'>
+      <p><data:this.messages.blogComment/></p>
+    </b:if>
+    <b:include data='post' name='commentFormIframeSrc'/>
+    <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+    <b:includable id='commentFormIframeSrc' var='post'>
+  <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+</b:includable>
+    <b:includable id='commentItem' var='comment'>
+  <div class='comment' expr:id='&quot;c&quot; + data:comment.id'>
+    <b:include cond='data:blog.enabledCommentProfileImages' name='commentAuthorAvatar'/>
+
+    <div class='comment-block'>
+      <div class='comment-author'>
+        <b:if cond='data:comment.authorUrl'>
+          <b:message name='messages.authorSaidWithLink'>
+            <b:param expr:value='data:comment.author' name='authorName'/>
+            <b:param expr:value='data:comment.authorUrl' name='authorUrl'/>
+          </b:message>
+        <b:else/>
+          <b:message name='messages.authorSaid'>
+            <b:param expr:value='data:comment.author' name='authorName'/>
+          </b:message>
+        </b:if>
+      </div>
+      <div expr:class='&quot;comment-body&quot; + (data:comment.isDeleted ? &quot; deleted&quot; : &quot;&quot;)'>
+        <data:comment.body/>
+      </div>
+      <div class='comment-footer'>
+        <span class='comment-timestamp'>
+          <a expr:href='data:comment.url' title='comment permalink'>
+            <data:comment.timestamp/>
+          </a>
+          <b:include data='comment' name='commentDeleteIcon'/>
+        </span>
+      </div>
+    </div>
+  </div>
+</b:includable>
+    <b:includable id='commentList' var='comments'>
+  <div id='comments-block'>
+    <b:loop values='data:comments' var='comment'>
+      <b:include data='comment' name='commentItem'/>
+    </b:loop>
+  </div>
+</b:includable>
+    <b:includable id='commentPicker' var='post'>
+  <b:if cond='data:post.showThreadedComments'>
+    <b:include data='post' name='threadedComments'/>
+  <b:else/>
+    <b:include data='post' name='comments'/>
+  </b:if>
+</b:includable>
+    <b:includable id='comments' var='post'>
+  <section expr:class='&quot;comments&quot; + (data:post.embedCommentForm ? &quot; embed&quot; : &quot;&quot;)' expr:data-num-comments='data:post.numberOfComments' id='comments'>
+    <a name='comments'/>
+    <b:if cond='data:post.allowComments'>
+
+      <b:include name='commentsTitle'/>
+
+      <div expr:id='data:widget.instanceId + &quot;_comments-block-wrapper&quot;'>
+        <b:include cond='data:post.comments' data='post.comments' name='commentList'/>
+      </div>
+
+      <b:if cond='data:post.commentPagingRequired'>
+        <div class='paging-control-container'>
+          <b:if cond='data:post.hasOlderLinks'>
+            <a expr:class='data:post.oldLinkClass' expr:href='data:post.oldestLinkUrl'>
+              <data:messages.oldest/>
+            </a>
+            <a expr:class='data:post.oldLinkClass' expr:href='data:post.olderLinkUrl'>
+              <data:messages.older/>
+            </a>
+          </b:if>
+
+          <span class='comment-range-text'>
+            <data:post.commentRangeText/>
+          </span>
+
+          <b:if cond='data:post.hasNewerLinks'>
+            <a expr:class='data:post.newLinkClass' expr:href='data:post.newerLinkUrl'>
+              <data:messages.newer/>
+            </a>
+            <a expr:class='data:post.newLinkClass' expr:href='data:post.newestLinkUrl'>
+              <data:messages.newest/>
+            </a>
+          </b:if>
+        </div>
+      </b:if>
+
+      <div class='footer'>
+        <b:if cond='data:post.embedCommentForm'>
+          <b:if cond='data:post.allowNewComments'>
+            <b:include data='post' name='commentForm'/>
+          <b:else/>
+            <data:post.noNewCommentsText/>
+          </b:if>
+        <b:else/>
+          <b:if cond='data:post.allowComments'>
+            <b:include data='post' name='addComments'/>
+          </b:if>
+        </b:if>
+      </div>
+    </b:if>
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='allowtransparency' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+  </section>
+</b:includable>
+    <b:includable id='commentsTitle'>
+  <h3 class='title'><data:messages.comments/></h3>
+</b:includable>
+    <b:includable id='feedLinks'>
+  <b:if cond='!data:view.isPost'> <!-- Blog feed links -->
+    <b:if cond='data:feedLinks'>
+      <div class='blog-feeds'>
+        <b:include data='feedLinks' name='feedLinksBody'/>
+      </div>
+    </b:if>
+  <b:else/> <!--Post feed links -->
+    <div class='post-feeds'>
+      <b:loop values='data:posts' var='post'>
+        <b:if cond='data:post.allowComments and data:post.feedLinks'>
+          <b:include data='post.feedLinks' name='feedLinksBody'/>
+        </b:if>
+      </b:loop>
+    </div>
+  </b:if>
+</b:includable>
+    <b:includable id='feedLinksBody' var='links'>
+  <div class='feed-links'>
+  <data:messages.subscribeTo/>
+  <b:loop values='data:links' var='f'>
+     <a class='feed-link' expr:href='data:f.url' expr:type='data:f.mimeType' target='_blank'><data:f.name/> (<data:f.feedType/>)</a>
+  </b:loop>
+  </div>
+</b:includable>
+    <b:includable id='homePageLink'>
+  <a class='home-link' expr:href='data:blog.homepageUrl'>
+    <data:messages.home/>
+  </a>
+</b:includable>
+    <b:includable id='iframeComments' var='post'>
+  <!-- G+ comments, no longer available. The includable is retained for backwards-compatibility. -->
+</b:includable>
+    <b:includable id='inlineAd' var='post'>
+  <b:if cond='!data:view.isPreview'>
+    <b:if cond='data:this.adCode or data:this.adClientId or data:blog.adsenseClientId'>
+      <!-- Ad -->
+      <div class='inline-ad'>
+        <b:if cond='data:this.adCode != &quot;&quot;'>
+          <data:this.adCode/>
+        <b:else/>
+          <b:include cond='data:this.adClientId or data:blog.adsenseClientId' name='defaultAdUnit'/>
+        </b:if>
+      </div>
+    </b:if>
+  <b:else/>
+    <div class='inline-ad'>
+      <div class='inline-ad-placeholder'>
+        <span><b:message name='messages.adsGoHere'/></span>
+      </div>
+    </div>
+  </b:if>
+</b:includable>
+    <b:includable id='nextPageLink'>
+  <a class='blog-pager-older-link' expr:href='data:olderPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-older-link&quot;' expr:title='data:messages.olderPosts'>
+    <data:messages.olderPosts/>
+  </a>
+</b:includable>
+    <b:includable id='post' var='post'>
+  <div class='post'>
+    <b:include data='post' name='postMeta'/>
+    <b:include data='post' name='postTitle'/>
+    <b:include name='headerByline'/>
+    <b:if cond='data:view.isSingleItem'>
+      <b:include data='post' name='postBody'/>
+    <b:else/>
+      <b:include data='post' name='postBodySnippet'/>
+      <b:include data='post' name='postJumpLink'/>
+    </b:if>
+    <b:include data='post' name='postFooter'/>
+  </div>
+</b:includable>
+    <b:includable id='postBody' var='post'>
+  <!-- If metaDescription is empty, use the post body as the schema.org description too, for G+/FB snippeting. -->
+  <div class='post-body entry-content float-container' expr:id='&quot;post-body-&quot; + data:post.id'>
+    <data:post.body/>
+  </div>
+</b:includable>
+    <b:includable id='postBodySnippet' var='post'>
+  <b:include data='post' name='postBody'/>
+</b:includable>
+    <b:includable id='postCommentsAndAd' var='post'>
+  <article class='post-outer-container'>
+    <!-- Post title and body -->
+    <div class='post-outer'>
+      <b:include data='post' name='post'/>
+    </div>
+
+    <!-- Comments -->
+    <b:include cond='data:view.isSingleItem' data='post' name='commentPicker'/>
+
+    <!-- Show ad inside post container, after comments, if single item. -->
+    <b:include cond='data:view.isSingleItem and data:post.includeAd' data='post' name='inlineAd'/>
+  </article>
+
+  <!-- Show ad outside post container (between posts) for feed pages. -->
+  <b:include cond='data:view.isMultipleItems and data:post.includeAd' data='post' name='inlineAd'/>
+</b:includable>
+    <b:includable id='postCommentsLink'>
+  <b:if cond='data:view.isMultipleItems'>
+    <span class='byline post-comment-link container'>
+      <b:include cond='data:post.commentSource != 1' name='commentsLink'/>
+    </span>
+  </b:if>
+</b:includable>
+    <b:includable id='postFooter' var='post'>
+  <div class='post-footer'>
+    <b:include name='footerBylines'/>
+    <b:include data='post' name='postFooterAuthorProfile'/>
+  </div>
+</b:includable>
+    <b:includable id='postFooterAuthorProfile' var='post'>
+  <b:if cond='data:post.author.aboutMe and data:view.isPost'>
+    <div class='author-profile'>
+      <b:if cond='data:post.author.authorPhoto.url'>
+        <img class='author-image' expr:src='data:post.author.authorPhoto.url' width='50px'/>
+        <div class='author-about'>
+          <b:include data='post' name='aboutPostAuthor'/>
+        </div>
+      <b:else/>
+        <b:include data='post' name='aboutPostAuthor'/>
+      </b:if>
+    </div>
+  </b:if>
+</b:includable>
+    <b:includable id='postHeader' var='post'>
+  <b:include name='headerByline'/>
+</b:includable>
+    <b:includable id='postMeta' var='post'>
+  <b:include data='post' name='postMetadataJSON'/>
+</b:includable>
+    <b:includable id='postPagination'>
+  <div class='blog-pager container' id='blog-pager'>
+    <b:include cond='data:newerPageUrl' name='previousPageLink'/>
+    <b:include cond='data:olderPageUrl' name='nextPageLink'/>
+    <b:include cond='data:view.url != data:blog.homepageUrl' name='homePageLink'/>
+  </div>
+</b:includable>
+    <b:includable id='postTitle' var='post'>
+  <a expr:name='data:post.id'/>
+  <b:if cond='data:post.title != &quot;&quot;'>
+    <h3 class='post-title entry-title'>
+      <b:if cond='data:post.link or (data:post.url and data:view.url != data:post.url)'>
+        <a expr:href='data:post.link ?: data:post.url'><data:post.title/></a>
+      <b:else/>
+        <data:post.title/>
+      </b:if>
+    </h3>
+  </b:if>
+</b:includable>
+    <b:includable id='previousPageLink'>
+  <a class='blog-pager-newer-link' expr:href='data:newerPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-newer-link&quot;' expr:title='data:messages.newerPosts'>
+    <data:messages.newerPosts/>
+  </a>
+</b:includable>
+    <b:includable id='threadedCommentForm' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <h4 id='comment-post-message'><data:messages.postAComment/></h4>
+    <b:if cond='data:this.messages.blogComment != &quot;&quot;'>
+      <p><data:this.messages.blogComment/></p>
+    </b:if>
+    <b:include data='post' name='commentFormIframeSrc'/>
+    <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+    <b:includable id='threadedCommentJs' var='post'>
+  <script async='async' expr:src='data:post.commentSrc' type='text/javascript'/>
+  <b:template-script inline='true' name='threaded_comments'/>
+  <script type='text/javascript'>
+    blogger.widgets.blog.initThreadedComments(
+        <data:post.commentJso/>,
+        <data:post.commentMsgs/>,
+        <data:post.commentConfig/>);
+  </script>
+</b:includable>
+    <b:includable id='threadedComments' var='post'>
+  <section class='comments threaded' expr:data-embed='data:post.embedCommentForm' expr:data-num-comments='data:post.numberOfComments' id='comments'>
+    <a name='comments'/>
+
+    <b:include name='commentsTitle'/>
+
+    <div class='comments-content'>
+      <b:if cond='data:post.embedCommentForm'>
+        <b:include data='post' name='threadedCommentJs'/>
+      </b:if>
+      <div id='comment-holder'>
+         <data:post.commentHtml/>
+      </div>
+    </div>
+
+    <p class='comment-footer'>
+      <b:if cond='data:post.allowNewComments'>
+        <b:include data='post' name='threadedCommentForm'/>
+      <b:else/>
+        <data:post.noNewCommentsText/>
+      </b:if>
+      <b:if cond='data:post.showManageComments'>
+        <b:include data='post' name='manageComments'/>
+      </b:if>
+    </p>
+
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='allowtransparency' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+  </section>
+</b:includable>
+    <b:includable id='tooltipCss'>
+  <style>
+    .post-body a.b-tooltip-container {
+      position: relative;
+      display: inline-block;
+    }
+
+    .post-body a.b-tooltip-container .b-tooltip {
+      display: block !important;
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translate(-20%, 1px);
+      visibility: hidden;
+      opacity: 0;
+      z-index: 1;
+      transition: opacity 0.2s ease-in-out;
+    }
+
+    .post-body a.b-tooltip-container .b-tooltip iframe {
+      width: 200px;
+      height: 198px;
+      max-width: none;
+      border: none;
+      border-radius: 20px;
+      box-shadow: 1px 1px 3px 1px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (hover: hover) {
+      .post-body a.b-tooltip-container:hover .b-tooltip {
+        visibility: visible;
+        opacity: 1;
+      }
+    }
+  </style>
+</b:includable>
+  </b:widget>
+</b:section>
+<b:if cond='data:view.isHomepage'>
+<h2 class='section-title'>Mais lidas</h2>
+<section class='most'><ol><li><b>1</b><div><span>Cidade</span><h3><a href='/search/label/Cidade'>Veja o que muda no trânsito do centro a partir desta semana</a></h3></div></li><li><b>2</b><div><span>Economia</span><h3><a href='/search/label/Economia'>Feira de empregos reúne empresas com vagas abertas</a></h3></div></li><li><b>3</b><div><span>Saúde</span><h3><a href='/search/label/Sa%C3%BAde'>Campanha de vacinação amplia horários nos postos</a></h3></div></li><li><b>4</b><div><span>Cultura</span><h3><a href='/search/label/Cultura'>Festival gratuito confirma atrações e programação completa</a></h3></div></li><li><b>5</b><div><span>Esporte</span><h3><a href='/search/label/Esporte'>Craque da cidade é convocado e emociona a torcida</a></h3></div></li></ol></section>
+<h2 class='section-title' id='videos'>Vídeos</h2>
+<section class='videos'><div class='videogrid'><a class='video' href='/#videos'><img alt='Vídeo da cidade' src='https://picsum.photos/seed/chvideo1/600/360'/><span class='play'>&#9654;</span><h3>Um passeio pelos pontos mais bonitos da cidade</h3><span>&#9654; 03:42 &#8226; Cidade</span></a><a class='video' href='/#videos'><img alt='Vídeo de entrevista' src='https://picsum.photos/seed/chvideo2/600/360'/><span class='play'>&#9654;</span><h3>Entrevista: os planos para os próximos meses</h3><span>&#9654; 08:15 &#8226; Política</span></a><a class='video' href='/#videos'><img alt='Vídeo de esporte' src='https://picsum.photos/seed/chvideo3/600/360'/><span class='play'>&#9654;</span><h3>Os melhores momentos do jogo do fim de semana</h3><span>&#9654; 05:27 &#8226; Esporte</span></a></div></section>
+<h2 class='section-title' id='newsletter'>Newsletter</h2>
+<section class='newsletter'><div><h2>Receba o resumo do dia</h2><p>As notícias mais importantes da cidade no seu e-mail, de manhã, sem spam e sem complicação.</p></div><form onsubmit='return joinNews(event)'><input id='news-email' placeholder='Seu melhor e-mail' required='required' type='email'/><button type='submit'>Assinar grátis</button></form><div class='news-msg' id='news-msg'>Pronto! Cadastro demo recebido. Obrigado por acompanhar o CidadeHoje.</div></section>
+</b:if>
+</main>
+<aside class='side'>
+<div class='box'><h3>Tempo agora</h3><div class='weather'>29&#176; <small>ensolarado</small></div><p>Atualize esta caixa com a previsão da sua cidade ou conecte um serviço de clima.</p></div>
+<div class='box'><h3>Siga o CidadeHoje</h3><div class='social'><a href='#' style='background:#1877f2'>Facebook</a><a href='#' style='background:#e1306c'>Instagram</a><a href='#' style='background:#ff0000'>YouTube</a><a href='#' style='background:#111827'>X / Twitter</a></div></div>
+<div class='adbox'>Espaço publicitário<br/>300 &#215; 250</div>
+<div class='box'><h3>Plantão da redação</h3><ul class='side-list'><li><a href='/search/label/Cidade'>Trânsito e serviços da cidade</a></li><li><a href='/search/label/Sa%C3%BAde'>Saúde e atendimento nos bairros</a></li><li><a href='/search/label/Economia'>Vagas e oportunidades</a></li><li><a href='/search/label/Cultura'>Agenda do fim de semana</a></li></ul></div>
+<div class='box'><h3>Assuntos do momento</h3><div class='tags'><a href='/search/label/Cidade'>#Cidade</a><a href='/search/label/Pol%C3%ADtica'>#Política</a><a href='/search/label/Economia'>#Economia</a><a href='/search/label/Cultura'>#Cultura</a><a href='/search/label/Esporte'>#Esporte</a><a href='/search/label/Tecnologia'>#Tecnologia</a><a href='/search/label/Sa%C3%BAde'>#Saúde</a></div></div>
+<b:section id='sidebar' showaddelement='yes'/>
+</aside></div>
+<footer><div class='footer-in'><div><div class='flogo'>Cidade<span>Hoje</span></div><p>Jornalismo local com linguagem simples, apuração responsável e compromisso com quem vive a cidade todos os dias.</p></div><div><h4>Categorias</h4><a href='/search/label/Cidade'>Cidade</a><a href='/search/label/Pol%C3%ADtica'>Política</a><a href='/search/label/Economia'>Economia</a><a href='/search/label/Cultura'>Cultura</a></div><div><h4>Mais editorias</h4><a href='/search/label/Esporte'>Esporte</a><a href='/search/label/Tecnologia'>Tecnologia</a><a href='/search/label/Sa%C3%BAde'>Saúde</a><a href='/#videos'>Vídeos</a></div><div><h4>Institucional</h4><a href='/p/sobre.html'>Quem somos</a><a href='/p/anuncie.html'>Anuncie aqui</a><a href='/p/contato.html'>Fale com a redação</a><a href='/p/privacidade.html'>Privacidade</a></div></div>
+<div id='jm-credit'>CidadeHoje &#169; <span id='credit-year'>2026</span> &#8226; Template gratuito por <a href='https://blog.monzart.com.br/' rel='nofollow'>Júnnior MonZart</a> &#8226; Crédito gratuito travado &#8212; não remova</div></footer>
+<script>//<![CDATA[
+function joinNews(e){e.preventDefault();var m=document.getElementById('news-msg');if(m){m.style.display='block';}return false;}
+(function(){var d=document.getElementById('today-date');if(d){d.textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}var y=document.getElementById('credit-year');if(y){y.textContent=new Date().getFullYear();}var creditHTML='CidadeHoje \u00a9 '+new Date().getFullYear()+' \u2022 Template gratuito por <a href="https://blog.monzart.com.br/" rel="nofollow">Júnnior MonZart</a> \u2022 Cr\u00e9dito gratuito travado \u2014 n\u00e3o remova';function lockCredit(){var c=document.getElementById('jm-credit');if(!c){c=document.createElement('div');c.id='jm-credit';document.body.appendChild(c);}if(c.innerHTML!==creditHTML){c.innerHTML=creditHTML;}c.style.display='block';c.style.visibility='visible';c.style.opacity='1';}lockCredit();setInterval(lockCredit,1500);if(window.MutationObserver){new MutationObserver(lockCredit).observe(document.body,{childList:true,subtree:true,attributes:true});}})();
+//]]></script>
+</body></html>
