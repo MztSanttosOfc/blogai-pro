@@ -409,14 +409,7 @@ function MonzartHomePage() {
 
       <footer className="relative border-t border-[#e9e2ff] bg-white text-center">
         <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[5px] bg-[linear-gradient(92deg,#7c3aed,#2563eb,#06b6d4)]" />
-        <div className="container mx-auto px-6 pb-9 pt-10">
-          <p
-            className="bg-gradient-to-r from-[#4c1d95] via-violet-700 to-blue-600 bg-clip-text text-[29px] font-black italic text-transparent"
-            style={{ fontFamily: "'Fraunces', Georgia, serif" }}
-          >
-            Júnnior MonZart
-          </p>
-          <p className="mb-6 mt-2 text-sm text-[#8a84a3]">Blog, templates para Blogger e BlogAI Pro.</p>
+        <div className="container mx-auto px-6 pb-9 pt-8">
           <nav className="mx-auto flex max-w-xl flex-wrap justify-center gap-2.5 text-sm font-bold">
             <a className="rounded-full border border-[#e9e2ff] bg-[#f7f3ff] px-4 py-2.5 text-[#4c1d95] hover:bg-violet-100" href={BLOG_URL}>Blog</a>
             <Link className="rounded-full border border-[#e9e2ff] bg-[#f7f3ff] px-4 py-2.5 text-[#4c1d95] hover:bg-violet-100" to="/blogai-pro">BlogAI Pro</Link>
