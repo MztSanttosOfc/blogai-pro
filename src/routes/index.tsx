@@ -75,21 +75,74 @@ function MonzartHomePage() {
         </section>
 
         <section className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 pb-20">
-          <a href={BLOG_URL} className="p-7 rounded-2xl bg-card border border-border/60 hover:border-violet-500/40 transition-colors">
-            <BookOpen className="w-8 h-8 text-violet-600 mb-4" />
-            <h2 className="text-xl font-bold mb-2">Blog Monzart</h2>
-            <p className="text-muted-foreground leading-relaxed">Tutoriais e dicas de Blogger, SEO e monetização, escritos para quem está construindo o próprio blog.</p>
-          </a>
-          <Link to="/blogai-pro" className="p-7 rounded-2xl bg-card border border-border/60 hover:border-violet-500/40 transition-colors">
-            <Sparkles className="w-8 h-8 text-violet-600 mb-4" />
-            <h2 className="text-xl font-bold mb-2">BlogAI Pro</h2>
-            <p className="text-muted-foreground leading-relaxed">Ferramenta de inteligência artificial para criar conteúdo para Blogger com SEO, feita por Júnnior MonZart.</p>
-          </Link>
-          <a href={`${BLOG_URL}/search/label/Templates`} className="p-7 rounded-2xl bg-card border border-border/60 hover:border-violet-500/40 transition-colors">
-            <LayoutTemplate className="w-8 h-8 text-violet-600 mb-4" />
-            <h2 className="text-xl font-bold mb-2">Templates Blogger</h2>
-            <p className="text-muted-foreground leading-relaxed">Templates para Blogger com demonstração ao vivo, versão grátis e versão Pro sem créditos.</p>
-          </a>
+          <article className="relative overflow-hidden rounded-[28px] border border-[#e9e2ff] bg-white shadow-[0_22px_48px_rgba(76,29,149,0.16)]">
+            <div className="absolute inset-x-0 top-0 h-2 bg-[linear-gradient(92deg,#7c3aed,#2563eb)]" />
+            <div className="absolute -right-[70px] -top-[70px] h-[190px] w-[190px] rounded-full bg-[#ddd6fe] opacity-90 blur-[8px]" />
+            <div className="relative p-7 pt-8 flex h-full flex-col">
+              <div className="flex items-center gap-4">
+                <div className="grid h-16 w-16 shrink-0 place-items-center rounded-[20px] bg-[linear-gradient(92deg,#7c3aed,#2563eb)] text-white shadow-[0_14px_28px_rgba(124,58,237,0.30)]">
+                  <BookOpen className="h-8 w-8" />
+                </div>
+                <span className="ml-auto whitespace-nowrap rounded-full border border-[#ddd2ff] bg-[#f1edff] px-2.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#6d28d9]">Leia grátis</span>
+              </div>
+              <h2 className="mt-5 text-[30px] font-extrabold tracking-tight text-[#17122b]">Blog Monzart</h2>
+              <p className="mt-2 text-[17px] leading-relaxed text-[#5f5874]">Tutoriais e dicas de Blogger, SEO e monetização, escritos para quem está construindo o próprio blog.</p>
+              <div className="mt-[18px] mb-5 flex flex-wrap gap-2">
+                {["Blogger", "SEO", "AdSense"].map((chip) => (
+                  <span key={chip} className="rounded-full border border-[#e7deff] bg-[#f6f3ff] px-3 py-1.5 text-[13px] font-bold text-[#342a55]">{chip}</span>
+                ))}
+              </div>
+              <a href={BLOG_URL} className="mt-auto flex items-center justify-between rounded-2xl bg-[linear-gradient(92deg,#7c3aed,#2563eb)] px-[18px] py-4 text-[17px] font-extrabold text-white shadow-[0_14px_28px_rgba(124,58,237,0.30)] hover:opacity-90">
+                Ler o blog <span className="text-[22px] leading-none">→</span>
+              </a>
+            </div>
+          </article>
+
+          <article className="relative overflow-hidden rounded-[28px] border border-[#e9e2ff] bg-white shadow-[0_22px_48px_rgba(76,29,149,0.16)]">
+            <div className="absolute inset-x-0 top-0 h-2 bg-[linear-gradient(92deg,#6d28d9,#db2777_58%,#2563eb)]" />
+            <div className="absolute -right-[70px] -top-[70px] h-[190px] w-[190px] rounded-full bg-[#fbcfe8] opacity-90 blur-[8px]" />
+            <div className="relative p-7 pt-8 flex h-full flex-col">
+              <div className="flex items-center gap-4">
+                <div className="grid h-16 w-16 shrink-0 place-items-center rounded-[20px] bg-[linear-gradient(92deg,#6d28d9,#db2777_58%,#2563eb)] text-white shadow-[0_14px_28px_rgba(190,24,93,0.26)]">
+                  <Sparkles className="h-8 w-8" />
+                </div>
+                <span className="ml-auto whitespace-nowrap rounded-full border border-[#fbcfe8] bg-[#fdf2f8] px-2.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#be185d]">Ferramenta</span>
+              </div>
+              <h2 className="mt-5 text-[30px] font-extrabold tracking-tight text-[#17122b]">BlogAI Pro</h2>
+              <p className="mt-2 text-[17px] leading-relaxed text-[#5f5874]">Ferramenta de inteligência artificial para criar conteúdo para Blogger com SEO, feita por Júnnior MonZart.</p>
+              <div className="mt-[18px] mb-5 flex flex-wrap gap-2">
+                {["Artigos com IA", "SEO", "Blogger"].map((chip) => (
+                  <span key={chip} className="rounded-full border border-[#e7deff] bg-[#f6f3ff] px-3 py-1.5 text-[13px] font-bold text-[#342a55]">{chip}</span>
+                ))}
+              </div>
+              <Link to="/blogai-pro" className="mt-auto flex items-center justify-between rounded-2xl bg-[linear-gradient(92deg,#6d28d9,#db2777_58%,#2563eb)] px-[18px] py-4 text-[17px] font-extrabold text-white shadow-[0_14px_28px_rgba(190,24,93,0.26)] hover:opacity-90">
+                Conhecer o BlogAI Pro <span className="text-[22px] leading-none">→</span>
+              </Link>
+            </div>
+          </article>
+
+          <article className="relative overflow-hidden rounded-[28px] border border-[#e9e2ff] bg-white shadow-[0_22px_48px_rgba(76,29,149,0.16)]">
+            <div className="absolute inset-x-0 top-0 h-2 bg-[linear-gradient(92deg,#2563eb,#0891b2_55%,#7c3aed)]" />
+            <div className="absolute -right-[70px] -top-[70px] h-[190px] w-[190px] rounded-full bg-[#bae6fd] opacity-90 blur-[8px]" />
+            <div className="relative p-7 pt-8 flex h-full flex-col">
+              <div className="flex items-center gap-4">
+                <div className="grid h-16 w-16 shrink-0 place-items-center rounded-[20px] bg-[linear-gradient(92deg,#2563eb,#0891b2_55%,#7c3aed)] text-white shadow-[0_14px_28px_rgba(37,99,235,0.28)]">
+                  <LayoutTemplate className="h-8 w-8" />
+                </div>
+                <span className="ml-auto whitespace-nowrap rounded-full border border-[#bfdbfe] bg-[#eff6ff] px-2.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#1d4ed8]">Demo ao vivo</span>
+              </div>
+              <h2 className="mt-5 text-[30px] font-extrabold tracking-tight text-[#17122b]">Templates Blogger</h2>
+              <p className="mt-2 text-[17px] leading-relaxed text-[#5f5874]">Templates para Blogger com demonstração ao vivo, versão grátis e versão Pro sem créditos.</p>
+              <div className="mt-[18px] mb-5 flex flex-wrap gap-2">
+                {["Grátis", "Pro R$ 25", "Demo real"].map((chip) => (
+                  <span key={chip} className="rounded-full border border-[#e7deff] bg-[#f6f3ff] px-3 py-1.5 text-[13px] font-bold text-[#342a55]">{chip}</span>
+                ))}
+              </div>
+              <a href={`${BLOG_URL}/search/label/Templates`} className="mt-auto flex items-center justify-between rounded-2xl bg-[linear-gradient(92deg,#2563eb,#0891b2_55%,#7c3aed)] px-[18px] py-4 text-[17px] font-extrabold text-white shadow-[0_14px_28px_rgba(37,99,235,0.28)] hover:opacity-90">
+                Ver templates <span className="text-[22px] leading-none">→</span>
+              </a>
+            </div>
+          </article>
         </section>
 
         <section className="max-w-6xl mx-auto">
