@@ -151,7 +151,7 @@ function HelpPage() {
         <div className="min-w-0">
           <h1 className="text-2xl font-bold md:text-3xl">Central de Ajuda</h1>
           <p className="text-sm text-muted-foreground">
-            Como conectar o Google Search Console e resolver cada situação — em linguagem simples.
+            Ajuda da ferramenta inteira, em linguagem simples: artigos, biblioteca, Blogger, SEO e conta.
           </p>
         </div>
       </div>
@@ -174,6 +174,23 @@ function HelpPage() {
         </Card>
       )}
 
+      <div className="grid gap-3 sm:grid-cols-2">
+        {[
+          ["Gerar artigo", "Em Gerar Artigo escolha Inteligente, Automático ou Avançado, informe o tema e aguarde. O artigo pronto fica salvo na Biblioteca."],
+          ["Biblioteca", "Aqui ficam seus artigos: ver, editar, duplicar, excluir e publicar no Blogger. Use a busca para encontrar pelo título."],
+          ["Publicar no Blogger", "Conecte sua conta em Conexões, selecione o blog e depois use Publicar na Biblioteca. Sem conexão, a publicação não conclui."],
+          ["Páginas institucionais", "Em Páginas, preencha os dados do blog e gere Sobre, Contato, Privacidade e Termos para o AdSense."],
+          ["Templates", "Veja demonstração ao vivo, baixe a versão grátis ou compre a Pro sem créditos."],
+          ["Conta e créditos", "Plano, créditos e renovação ficam em Assinatura e Financeiro. Suporte responde pelo e-mail da Central de Suporte."],
+        ].map(([title, desc]) => (
+          <Card key={title} className="p-4">
+            <h2 className="font-semibold">{title}</h2>
+            <p className="mt-1 text-sm text-muted-foreground">{desc}</p>
+          </Card>
+        ))}
+      </div>
+
+      <h2 className="text-lg font-semibold">Desempenho SEO e Search Console</h2>
       <div className="space-y-4">
         {order.map((id) => (
           <TopicCard key={id} topic={SEO_HELP_TOPICS[id]} highlight={id === active} />

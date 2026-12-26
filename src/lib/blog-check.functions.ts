@@ -28,6 +28,11 @@ const USER_AGENT =
  */
 function buildCandidates(raw: string): string[] {
   let input = raw.trim();
+  // Worker cannot fetch its own zone (Cloudflare 522). The tool lives on
+  // monzart.com.br; the blog to audit is blog.monzart.com.br.
+  if (/^(https?:\/\/)?(www\.)?monzart\.com\.br(\/|$)/i.test(input)) {
+    input = "https://blog.monzart.com.br/";
+  }
   input = input.replace(/\s+/g, "");
 
   const hasProtocol = /^https?:\/\//i.test(input);

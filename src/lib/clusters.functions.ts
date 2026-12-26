@@ -75,7 +75,8 @@ export const generateCluster = createServerFn({ method: "POST" })
     const systemPrompt =
       "Você é um estrategista de SEO especialista em topic clusters e autoridade de tópico. " +
       "Responda APENAS com um objeto JSON válido, sem texto extra nem blocos de código. " +
-      "Escreva no idioma solicitado.";
+      "Escreva no idioma solicitado. " +
+      `O ano atual é ${new Date().getFullYear()}; nunca cite anos passados como atuais.`;
 
     const userPrompt =
       `Tema central: "${data.topic}"\n` +

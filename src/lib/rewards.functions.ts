@@ -479,7 +479,7 @@ export const syncRewardMissions = createServerFn({ method: "POST" })
 
     let imported = 0;
     // Bound per-run work to keep latency/cost predictable.
-    for (const item of fresh.slice(0, 15)) {
+    for (const item of fresh.slice(0, 5)) {
       const article = await fetchArticleContent(item.url);
       if (!article || article.wordCount < 120) continue;
 
@@ -498,7 +498,7 @@ export const syncRewardMissions = createServerFn({ method: "POST" })
       // Clean, attractive card description: AI-optimized when possible, always
       // falling back to a sanitized plain-text summary (never raw HTML).
       let summary = "";
-      if (apiKey) summary = await generateSummary(apiKey, article.title, article.content);
+      // AI summary skipped during sync to avoid long spinner; excerpt fallback is instant.
       if (!summary) summary = makeSummary(item.excerpt || article.excerpt || article.content);
 
       const { error } = await supabase.rpc("reward_upsert_mission", {
