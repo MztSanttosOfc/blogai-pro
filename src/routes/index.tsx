@@ -135,12 +135,12 @@ function MonzartHomePage() {
 }
 
 function CookieNotice() {
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
   useEffect(() => {
     try {
-      setVisible(localStorage.getItem("monzart_cookie_consent") !== "1");
+      if (localStorage.getItem("monzart_cookie_consent") === "1") setVisible(false);
     } catch {
-      setVisible(true);
+      /* mantém visível */
     }
   }, []);
   if (!visible) return null;
