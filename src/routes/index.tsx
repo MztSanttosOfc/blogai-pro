@@ -90,29 +90,71 @@ const ARTICLES = [
 ];
 
 
+let likesPromise: Promise<{ counts: Record<string, number>; liked: string[] }> | null = null;
+
+function getDeviceId(): string {
+  try {
+    let id = localStorage.getItem("monzart-device-id");
+    if (!id) {
+      id = crypto.randomUUID();
+      localStorage.setItem("monzart-device-id", id);
+    }
+    return id;
+  } catch {
+    return "visitante-sem-armazenamento";
+  }
+}
+
+function fetchLikes() {
+  if (!likesPromise) {
+    likesPromise = fetch(`/api/public/likes?device=${encodeURIComponent(getDeviceId())}`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error("likes"))))
+      .catch(() => ({ counts: {}, liked: [] }));
+  }
+  return likesPromise;
+}
+
 function ArticleActions({ article, showToast }: { article: (typeof ARTICLES)[number]; showToast: (message: string) => void }) {
   const slug = article.url.split("/").filter(Boolean).pop()?.replace(/\.html$/, "") ?? article.title;
-  const storageKey = `monzart-like:${slug}`;
   const [liked, setLiked] = useState(false);
+  const [count, setCount] = useState(0);
+  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    try {
-      setLiked(localStorage.getItem(storageKey) === "1");
-    } catch {
-      /* mantém descurtido */
-    }
-  }, [storageKey]);
+    let alive = true;
+    fetchLikes().then((data) => {
+      if (!alive) return;
+      setCount(data.counts[slug] ?? 0);
+      setLiked(data.liked.includes(slug));
+    });
+    return () => { alive = false; };
+  }, [slug]);
 
-  const toggleLike = () => {
+  const toggleLike = async () => {
+    if (busy) return;
     const next = !liked;
+    setBusy(true);
     setLiked(next);
+    setCount((c) => Math.max(0, c + (next ? 1 : -1)));
     try {
-      if (next) localStorage.setItem(storageKey, "1");
-      else localStorage.removeItem(storageKey);
+      const r = await fetch("/api/public/likes", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ slug, device: getDeviceId(), liked: next }),
+      });
+      if (!r.ok) throw new Error("likes");
+      const data = await r.json();
+      setCount(data.count);
+      setLiked(data.liked);
+      likesPromise = null;
+      showToast(next ? "Você curtiu este artigo ❤" : "Curtida removida");
     } catch {
-      /* curtida vale nesta visita */
+      setLiked(!next);
+      setCount((c) => Math.max(0, c + (next ? -1 : 1)));
+      showToast("Não consegui registrar a curtida agora");
+    } finally {
+      setBusy(false);
     }
-    showToast(next ? "Você curtiu este artigo ❤" : "Curtida removida");
   };
 
   const shareArticle = async () => {
@@ -135,7 +177,7 @@ function ArticleActions({ article, showToast }: { article: (typeof ARTICLES)[num
     }
   };
 
-  const buttonClass = "grid h-[46px] w-[46px] place-items-center rounded-[14px] border transition active:scale-95";
+  const buttonClass = "grid h-[46px] min-w-[46px] place-items-center rounded-[14px] border px-3 transition active:scale-95";
 
   return (
     <div className="flex items-center gap-2">
@@ -146,7 +188,10 @@ function ArticleActions({ article, showToast }: { article: (typeof ARTICLES)[num
         onClick={toggleLike}
         className={`${buttonClass} ${liked ? "border-[#ffc2d6] bg-[#fff0f5] text-[#e11d63]" : "border-[#e3d9ff] bg-[#f7f3ff] text-[#6d28d9] hover:bg-[#efe8ff]"}`}
       >
-        <Heart className="h-[21px] w-[21px]" fill={liked ? "#e11d63" : "none"} />
+        <span className="inline-flex items-center gap-1.5 font-extrabold">
+          <Heart className="h-[21px] w-[21px]" fill={liked ? "#e11d63" : "none"} />
+          <span className="tabular-nums">{count}</span>
+        </span>
       </button>
       <button
         type="button"
@@ -321,6 +366,17 @@ function MonzartHomePage() {
           </div>
         </section>
 
+        <a
+          href={BLOG_URL}
+          className="mx-auto mt-10 block max-w-3xl rounded-[22px] border-[1.5px] border-[#ddd0ff] bg-white p-5 text-center shadow-[0_18px_40px_rgba(76,29,149,0.12)] hover:bg-violet-50"
+        >
+          <span className="flex items-center justify-center gap-2.5 text-lg font-extrabold text-[#4c1d95]">
+            <span aria-hidden="true" className="grid h-[34px] w-[34px] place-items-center rounded-[11px] bg-[linear-gradient(92deg,#7c3aed,#2563eb)] text-lg text-white">➤</span>
+            Ver outros posts no blog
+          </span>
+          <span className="mt-2 block text-sm leading-relaxed text-[#8a84a3]">Tem muito mais tutorial de Blogger, SEO e monetização esperando por você.</span>
+        </a>
+
         <section className="mx-auto max-w-3xl pt-20">
           <div className="relative overflow-hidden rounded-[30px] border border-[#e6dcff] bg-white px-6 pb-8 pt-10 text-center shadow-[0_28px_60px_rgba(76,29,149,0.17)] sm:px-10">
             <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[7px] bg-[linear-gradient(92deg,#7c3aed,#2563eb,#06b6d4)]" />
@@ -351,24 +407,29 @@ function MonzartHomePage() {
         </section>
       </main>
 
-      <footer className="border-t border-border/40 bg-card/30">
-        <div className="container mx-auto px-6 py-12 flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="text-center md:text-left space-y-2">
-            <p className="font-extrabold">Júnnior <span className="text-violet-600">MonZart</span></p>
-            <p className="text-sm text-muted-foreground">Blog, templates para Blogger e BlogAI Pro.</p>
-          </div>
-          <nav className="flex flex-wrap justify-center gap-x-8 gap-y-4 text-sm">
-            <a className="text-muted-foreground hover:text-violet-600" href={BLOG_URL}>Blog</a>
-            <Link className="text-muted-foreground hover:text-violet-600" to="/blogai-pro">BlogAI Pro</Link>
-            <Link className="text-muted-foreground hover:text-violet-600" to="/legal/privacidade">Privacidade</Link>
-            <Link className="text-muted-foreground hover:text-violet-600" to="/legal/termos">Termos</Link>
-            <Link className="text-muted-foreground hover:text-violet-600" to="/legal/cookies">Cookies</Link>
-            <Link className="text-muted-foreground hover:text-violet-600" to="/legal/sobre">Sobre</Link>
-            <a className="text-muted-foreground hover:text-violet-600" href={`${BLOG_URL}/p/contato.html`}>Contato</a>
-            <Link className="text-muted-foreground hover:text-violet-600" to="/suporte">Suporte</Link>
+      <footer className="relative border-t border-[#e9e2ff] bg-white text-center">
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[5px] bg-[linear-gradient(92deg,#7c3aed,#2563eb,#06b6d4)]" />
+        <div className="container mx-auto px-6 pb-9 pt-10">
+          <p
+            className="bg-gradient-to-r from-[#4c1d95] via-violet-700 to-blue-600 bg-clip-text text-[29px] font-black italic text-transparent"
+            style={{ fontFamily: "'Fraunces', Georgia, serif" }}
+          >
+            Júnnior MonZart
+          </p>
+          <p className="mb-6 mt-2 text-sm text-[#8a84a3]">Blog, templates para Blogger e BlogAI Pro.</p>
+          <nav className="mx-auto flex max-w-xl flex-wrap justify-center gap-2.5 text-sm font-bold">
+            <a className="rounded-full border border-[#e9e2ff] bg-[#f7f3ff] px-4 py-2.5 text-[#4c1d95] hover:bg-violet-100" href={BLOG_URL}>Blog</a>
+            <Link className="rounded-full border border-[#e9e2ff] bg-[#f7f3ff] px-4 py-2.5 text-[#4c1d95] hover:bg-violet-100" to="/blogai-pro">BlogAI Pro</Link>
+            <a className="rounded-full border border-[#e9e2ff] bg-[#f7f3ff] px-4 py-2.5 text-[#4c1d95] hover:bg-violet-100" href={`${BLOG_URL}/search/label/Templates`}>Templates</a>
+            <Link className="rounded-full border border-[#e9e2ff] bg-[#f7f3ff] px-4 py-2.5 text-[#4c1d95] hover:bg-violet-100" to="/legal/sobre">Sobre</Link>
+            <Link className="rounded-full border border-[#e9e2ff] bg-[#f7f3ff] px-4 py-2.5 text-[#4c1d95] hover:bg-violet-100" to="/legal/privacidade">Privacidade</Link>
+            <Link className="rounded-full border border-[#e9e2ff] bg-[#f7f3ff] px-4 py-2.5 text-[#4c1d95] hover:bg-violet-100" to="/legal/termos">Termos</Link>
+            <Link className="rounded-full border border-[#e9e2ff] bg-[#f7f3ff] px-4 py-2.5 text-[#4c1d95] hover:bg-violet-100" to="/legal/cookies">Cookies</Link>
+            <a className="rounded-full border border-[#e9e2ff] bg-[#f7f3ff] px-4 py-2.5 text-[#4c1d95] hover:bg-violet-100" href={`${BLOG_URL}/p/contato.html`}>Contato</a>
+            <Link className="rounded-full border border-[#e9e2ff] bg-[#f7f3ff] px-4 py-2.5 text-[#4c1d95] hover:bg-violet-100" to="/suporte">Suporte</Link>
           </nav>
+          <p className="mt-7 text-[13px] text-[#a49dc0]">© {new Date().getFullYear()} Júnnior MonZart. Todos os direitos reservados.</p>
         </div>
-        <div className="container mx-auto px-6 pb-10 text-center md:text-left text-xs text-muted-foreground">© {new Date().getFullYear()} Júnnior MonZart. Todos os direitos reservados.</div>
       </footer>
       <div
         role="status"
