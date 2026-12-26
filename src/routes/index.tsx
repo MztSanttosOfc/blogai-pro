@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, BookOpen, Heart, LayoutTemplate, Share2, Sparkles } from "lucide-react";
@@ -90,7 +90,86 @@ const ARTICLES = [
 ];
 
 
+function ArticleActions({ article, showToast }: { article: (typeof ARTICLES)[number]; showToast: (message: string) => void }) {
+  const slug = article.url.split("/").filter(Boolean).pop()?.replace(/\.html$/, "") ?? article.title;
+  const storageKey = `monzart-like:${slug}`;
+  const [liked, setLiked] = useState(false);
+
+  useEffect(() => {
+    try {
+      setLiked(localStorage.getItem(storageKey) === "1");
+    } catch {
+      /* mantém descurtido */
+    }
+  }, [storageKey]);
+
+  const toggleLike = () => {
+    const next = !liked;
+    setLiked(next);
+    try {
+      if (next) localStorage.setItem(storageKey, "1");
+      else localStorage.removeItem(storageKey);
+    } catch {
+      /* curtida vale nesta visita */
+    }
+    showToast(next ? "Você curtiu este artigo ❤" : "Curtida removida");
+  };
+
+  const shareArticle = async () => {
+    const data = { title: article.title, text: article.title, url: article.url };
+    try {
+      if (navigator.share) {
+        await navigator.share(data);
+      } else {
+        await navigator.clipboard.writeText(article.url);
+        showToast("Link copiado para compartilhar");
+      }
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") return;
+      try {
+        await navigator.clipboard.writeText(article.url);
+        showToast("Link copiado para compartilhar");
+      } catch {
+        showToast("Não consegui compartilhar agora");
+      }
+    }
+  };
+
+  const buttonClass = "grid h-[46px] w-[46px] place-items-center rounded-[14px] border transition active:scale-95";
+
+  return (
+    <div className="flex items-center gap-2">
+      <button
+        type="button"
+        aria-label={liked ? "Descurtir este artigo" : "Curtir este artigo"}
+        aria-pressed={liked}
+        onClick={toggleLike}
+        className={`${buttonClass} ${liked ? "border-[#ffc2d6] bg-[#fff0f5] text-[#e11d63]" : "border-[#e3d9ff] bg-[#f7f3ff] text-[#6d28d9] hover:bg-[#efe8ff]"}`}
+      >
+        <Heart className="h-[21px] w-[21px]" fill={liked ? "#e11d63" : "none"} />
+      </button>
+      <button
+        type="button"
+        aria-label="Compartilhar este artigo"
+        onClick={shareArticle}
+        className={`${buttonClass} border-[#e3d9ff] bg-[#f7f3ff] text-[#6d28d9] hover:bg-[#efe8ff]`}
+      >
+        <Share2 className="h-[21px] w-[21px]" />
+      </button>
+    </div>
+  );
+}
+
 function MonzartHomePage() {
+  const [toast, setToast] = useState("");
+  const toastTimer = useRef<number | undefined>(undefined);
+
+  const showToast = (message: string) => {
+    setToast(message);
+    window.clearTimeout(toastTimer.current);
+    toastTimer.current = window.setTimeout(() => setToast(""), 2400);
+  };
+
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <header className="container mx-auto px-6 pt-10 pb-8 text-center border-b border-violet-100">
@@ -234,10 +313,7 @@ function MonzartHomePage() {
                   </div>
                   <div className="mt-[18px] flex items-center justify-between gap-3.5 border-t border-[#f0ebff] pt-4">
                     <a className="inline-flex items-center gap-2 rounded-[14px] bg-[linear-gradient(92deg,#7c3aed,#2563eb)] px-4 py-3 text-[15px] font-extrabold text-white shadow-[0_12px_24px_rgba(124,58,237,0.28)] hover:opacity-90" href={article.url}>➤ VER CONTEÚDO</a>
-                    <div aria-hidden="true" className="flex items-center gap-4 text-[#9a92b5]">
-                      <Heart className="h-5 w-5" />
-                      <Share2 className="h-5 w-5" />
-                    </div>
+                    <ArticleActions article={article} showToast={showToast} />
                   </div>
                 </div>
               </article>
@@ -245,12 +321,33 @@ function MonzartHomePage() {
           </div>
         </section>
 
-        <section className="max-w-4xl mx-auto text-center pt-20 space-y-5">
-          <h2 className="text-3xl font-extrabold tracking-tight">Sobre o autor</h2>
-          <p className="text-muted-foreground text-lg leading-relaxed">
-            Júnnior MonZart escreve sobre Blogger, SEO e monetização a partir da prática: blog pelo celular, template que quebra, conta trocada, reprovação e correção. Nada de promessa fácil, o caminho mostrado é o que ele mesmo está fazendo.
-          </p>
-          <p><a className="font-semibold text-violet-600 hover:underline" href={`${BLOG_URL}/p/sobre-nos.html`}>Conhecer a história completa</a></p>
+        <section className="mx-auto max-w-3xl pt-20">
+          <div className="relative overflow-hidden rounded-[30px] border border-[#e6dcff] bg-white px-6 pb-8 pt-10 text-center shadow-[0_28px_60px_rgba(76,29,149,0.17)] sm:px-10">
+            <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[7px] bg-[linear-gradient(92deg,#7c3aed,#2563eb,#06b6d4)]" />
+            <div aria-hidden="true" className="absolute -right-[110px] -top-[120px] h-[230px] w-[230px] rounded-full bg-[radial-gradient(circle,rgba(124,58,237,0.18),transparent_68%)]" />
+            <img
+              className="relative z-[1] mx-auto h-32 w-32 rounded-full border-[5px] border-white object-cover shadow-[0_16px_34px_rgba(76,29,149,0.28),0_0_0_3px_#ddd0ff]"
+              src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjkteeru6Ov8Hnk9gSqTZ8OefDcoZhIgQhDtamQho5XpGnjlTOlp4mSuSxEoXdEMJRfmZGmVwIWEUlj4uK6yqZCV00HiIxRKx1HTz8PD51V_0U6aa4vHwiQnf1YLxyrsxgBlvtgojC-ifoBEZrBBqLwyGm7lxGDJE-sXmlu51p5SaRLu7FPD2_nG5ek/s1136/1000317688.png"
+              alt="Foto de Júnnior MonZart"
+              loading="lazy"
+            />
+            <h2
+              className="relative z-[1] mt-5 bg-gradient-to-r from-[#4c1d95] via-violet-700 to-blue-600 bg-clip-text text-4xl font-black italic tracking-tight text-transparent"
+              style={{ fontFamily: "'Fraunces', Georgia, serif" }}
+            >
+              Júnnior MonZart
+            </h2>
+            <p className="relative z-[1] mt-1 text-[13px] font-bold uppercase tracking-[0.08em] text-[#8a84a3]">Blogger • SEO • Monetização</p>
+            <p className="relative z-[1] mx-auto mb-6 mt-[18px] max-w-2xl text-base leading-relaxed text-[#5f5874] sm:text-lg">
+              Júnnior MonZart escreve sobre Blogger, SEO e monetização a partir da prática: blog pelo celular, template que quebra, conta trocada, reprovação e correção. Nada de promessa fácil, o caminho mostrado é o que ele mesmo está fazendo.
+            </p>
+            <a
+              className="relative z-[1] flex items-center justify-center gap-2.5 rounded-2xl bg-[linear-gradient(92deg,#7c3aed,#2563eb)] px-5 py-4 font-extrabold text-white shadow-[0_14px_28px_rgba(124,58,237,0.30)] hover:opacity-90"
+              href={`${BLOG_URL}/p/sobre-nos.html`}
+            >
+              Conhecer a história completa <span aria-hidden="true">→</span>
+            </a>
+          </div>
         </section>
       </main>
 
@@ -273,6 +370,13 @@ function MonzartHomePage() {
         </div>
         <div className="container mx-auto px-6 pb-10 text-center md:text-left text-xs text-muted-foreground">© {new Date().getFullYear()} Júnnior MonZart. Todos os direitos reservados.</div>
       </footer>
+      <div
+        role="status"
+        aria-live="polite"
+        className={`fixed bottom-6 left-1/2 z-[60] -translate-x-1/2 whitespace-nowrap rounded-full bg-[#17122b] px-[18px] py-3 font-bold text-white shadow-2xl transition-all duration-300 ${toast ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-20 opacity-0"}`}
+      >
+        {toast}
+      </div>
       <CookieNotice />
     </div>
   );
