@@ -48,6 +48,7 @@ import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/
 import { Route as ApiV1OpenapiDotjsonRouteImport } from './routes/api/v1/openapi[.]json'
 import { Route as ApiV1LogsRouteImport } from './routes/api/v1/logs'
 import { Route as ApiV1HealthRouteImport } from './routes/api/v1/health'
+import { Route as ApiPublicLikesRouteImport } from './routes/api/public/likes'
 import { Route as ApiPublicAnalyticsRouteImport } from './routes/api/public/analytics'
 import { Route as AuthenticatedLibraryIdRouteImport } from './routes/_authenticated/library.$id'
 import { Route as AuthenticatedBloggerCallbackRouteImport } from './routes/_authenticated/blogger.callback'
@@ -279,6 +280,11 @@ const ApiV1HealthRoute = ApiV1HealthRouteImport.update({
   path: '/api/v1/health',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicLikesRoute = ApiPublicLikesRouteImport.update({
+  id: '/api/public/likes',
+  path: '/api/public/likes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicAnalyticsRoute = ApiPublicAnalyticsRouteImport.update({
   id: '/api/public/analytics',
   path: '/api/public/analytics',
@@ -466,6 +472,7 @@ export interface FileRoutesByFullPath {
   '/blogger/callback': typeof AuthenticatedBloggerCallbackRoute
   '/library/$id': typeof AuthenticatedLibraryIdRoute
   '/api/public/analytics': typeof ApiPublicAnalyticsRoute
+  '/api/public/likes': typeof ApiPublicLikesRoute
   '/api/v1/health': typeof ApiV1HealthRoute
   '/api/v1/logs': typeof ApiV1LogsRoute
   '/api/v1/openapi.json': typeof ApiV1OpenapiDotjsonRoute
@@ -534,6 +541,7 @@ export interface FileRoutesByTo {
   '/blogger/callback': typeof AuthenticatedBloggerCallbackRoute
   '/library/$id': typeof AuthenticatedLibraryIdRoute
   '/api/public/analytics': typeof ApiPublicAnalyticsRoute
+  '/api/public/likes': typeof ApiPublicLikesRoute
   '/api/v1/health': typeof ApiV1HealthRoute
   '/api/v1/logs': typeof ApiV1LogsRoute
   '/api/v1/openapi.json': typeof ApiV1OpenapiDotjsonRoute
@@ -604,6 +612,7 @@ export interface FileRoutesById {
   '/_authenticated/blogger/callback': typeof AuthenticatedBloggerCallbackRoute
   '/_authenticated/library/$id': typeof AuthenticatedLibraryIdRoute
   '/api/public/analytics': typeof ApiPublicAnalyticsRoute
+  '/api/public/likes': typeof ApiPublicLikesRoute
   '/api/v1/health': typeof ApiV1HealthRoute
   '/api/v1/logs': typeof ApiV1LogsRoute
   '/api/v1/openapi.json': typeof ApiV1OpenapiDotjsonRoute
@@ -674,6 +683,7 @@ export interface FileRouteTypes {
     | '/blogger/callback'
     | '/library/$id'
     | '/api/public/analytics'
+    | '/api/public/likes'
     | '/api/v1/health'
     | '/api/v1/logs'
     | '/api/v1/openapi.json'
@@ -742,6 +752,7 @@ export interface FileRouteTypes {
     | '/blogger/callback'
     | '/library/$id'
     | '/api/public/analytics'
+    | '/api/public/likes'
     | '/api/v1/health'
     | '/api/v1/logs'
     | '/api/v1/openapi.json'
@@ -811,6 +822,7 @@ export interface FileRouteTypes {
     | '/_authenticated/blogger/callback'
     | '/_authenticated/library/$id'
     | '/api/public/analytics'
+    | '/api/public/likes'
     | '/api/v1/health'
     | '/api/v1/logs'
     | '/api/v1/openapi.json'
@@ -850,6 +862,7 @@ export interface RootRouteChildren {
   SignupRoute: typeof SignupRoute
   SuporteRoute: typeof SuporteRoute
   ApiPublicAnalyticsRoute: typeof ApiPublicAnalyticsRoute
+  ApiPublicLikesRoute: typeof ApiPublicLikesRoute
   ApiV1HealthRoute: typeof ApiV1HealthRoute
   ApiV1LogsRoute: typeof ApiV1LogsRoute
   ApiV1OpenapiDotjsonRoute: typeof ApiV1OpenapiDotjsonRoute
@@ -1152,6 +1165,13 @@ declare module '@tanstack/react-router' {
       path: '/api/v1/health'
       fullPath: '/api/v1/health'
       preLoaderRoute: typeof ApiV1HealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/likes': {
+      id: '/api/public/likes'
+      path: '/api/public/likes'
+      fullPath: '/api/public/likes'
+      preLoaderRoute: typeof ApiPublicLikesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/analytics': {
@@ -1461,6 +1481,7 @@ const rootRouteChildren: RootRouteChildren = {
   SignupRoute: SignupRoute,
   SuporteRoute: SuporteRoute,
   ApiPublicAnalyticsRoute: ApiPublicAnalyticsRoute,
+  ApiPublicLikesRoute: ApiPublicLikesRoute,
   ApiV1HealthRoute: ApiV1HealthRoute,
   ApiV1LogsRoute: ApiV1LogsRoute,
   ApiV1OpenapiDotjsonRoute: ApiV1OpenapiDotjsonRoute,
