@@ -37,8 +37,23 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
   });
 }
 
+// Endereços antigos do blog (época Blogger na raiz/www) redirecionam
+// permanentemente para o mesmo endereço no blog atual.
+function legacyBlogRedirect(request: Request): Response | null {
+  const url = new URL(request.url);
+  const isLegacyPage = /^\/p\/[^/]+\.html$/.test(url.pathname);
+  const isLegacyPost = /^\/\d{4}\/\d{2}\/[^/]+\.html$/.test(url.pathname);
+  if (!isLegacyPage && !isLegacyPost) return null;
+  return Response.redirect(
+    `https://blog.monzart.com.br${url.pathname}${url.search}`,
+    301,
+  );
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const legacy = legacyBlogRedirect(request);
+    if (legacy) return legacy;
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

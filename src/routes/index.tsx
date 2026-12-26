@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, BookOpen, LayoutTemplate, Sparkles } from "lucide-react";
@@ -122,11 +123,44 @@ function MonzartHomePage() {
             <Link className="text-muted-foreground hover:text-violet-600" to="/legal/termos">Termos</Link>
             <Link className="text-muted-foreground hover:text-violet-600" to="/legal/cookies">Cookies</Link>
             <Link className="text-muted-foreground hover:text-violet-600" to="/legal/sobre">Sobre</Link>
+            <a className="text-muted-foreground hover:text-violet-600" href={`${BLOG_URL}/p/contato.html`}>Contato</a>
             <Link className="text-muted-foreground hover:text-violet-600" to="/suporte">Suporte</Link>
           </nav>
         </div>
         <div className="container mx-auto px-6 pb-10 text-center md:text-left text-xs text-muted-foreground">© {new Date().getFullYear()} Júnnior MonZart. Todos os direitos reservados.</div>
       </footer>
+      <CookieNotice />
+    </div>
+  );
+}
+
+function CookieNotice() {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    try {
+      setVisible(localStorage.getItem("monzart_cookie_consent") !== "1");
+    } catch {
+      setVisible(true);
+    }
+  }, []);
+  if (!visible) return null;
+  return (
+    <div role="dialog" aria-label="Aviso de cookies" className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-3xl rounded-2xl border border-border bg-card p-5 shadow-2xl sm:inset-x-6">
+      <p className="text-sm leading-relaxed text-muted-foreground">
+        Usamos cookies para manter o site funcionando, lembrar suas preferências e medir a audiência. Ao continuar navegando, você concorda com o uso conforme nossa{" "}
+        <Link className="font-semibold text-violet-600 hover:underline" to="/legal/cookies">Política de Cookies</Link>.
+      </p>
+      <div className="mt-4 flex justify-end">
+        <Button
+          className="bg-violet-600 hover:bg-violet-700 text-white"
+          onClick={() => {
+            try { localStorage.setItem("monzart_cookie_consent", "1"); } catch { /* ignore */ }
+            setVisible(false);
+          }}
+        >
+          Entendi
+        </Button>
+      </div>
     </div>
   );
 }
