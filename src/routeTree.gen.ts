@@ -14,6 +14,7 @@ import { Route as SignupRouteImport } from './routes/signup'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as LegalRouteImport } from './routes/legal'
 import { Route as ComprarTemplateRouteImport } from './routes/comprar-template'
+import { Route as BlogaiProRouteImport } from './routes/blogai-pro'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LegalTermosRouteImport } from './routes/legal.termos'
@@ -99,6 +100,11 @@ const LegalRoute = LegalRouteImport.update({
 const ComprarTemplateRoute = ComprarTemplateRouteImport.update({
   id: '/comprar-template',
   path: '/comprar-template',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogaiProRoute = BlogaiProRouteImport.update({
+  id: '/blogai-pro',
+  path: '/blogai-pro',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedRoute = AuthenticatedRouteImport.update({
@@ -422,6 +428,7 @@ const ApiPublicHooksPublishScheduledRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/blogai-pro': typeof BlogaiProRoute
   '/comprar-template': typeof ComprarTemplateRoute
   '/legal': typeof LegalRouteWithChildren
   '/login': typeof LoginRoute
@@ -489,6 +496,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/blogai-pro': typeof BlogaiProRoute
   '/comprar-template': typeof ComprarTemplateRoute
   '/legal': typeof LegalRouteWithChildren
   '/login': typeof LoginRoute
@@ -558,6 +566,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteWithChildren
+  '/blogai-pro': typeof BlogaiProRoute
   '/comprar-template': typeof ComprarTemplateRoute
   '/legal': typeof LegalRouteWithChildren
   '/login': typeof LoginRoute
@@ -627,6 +636,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/blogai-pro'
     | '/comprar-template'
     | '/legal'
     | '/login'
@@ -694,6 +704,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/blogai-pro'
     | '/comprar-template'
     | '/legal'
     | '/login'
@@ -762,6 +773,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/blogai-pro'
     | '/comprar-template'
     | '/legal'
     | '/login'
@@ -831,6 +843,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
+  BlogaiProRoute: typeof BlogaiProRoute
   ComprarTemplateRoute: typeof ComprarTemplateRoute
   LegalRoute: typeof LegalRouteWithChildren
   LoginRoute: typeof LoginRoute
@@ -901,6 +914,13 @@ declare module '@tanstack/react-router' {
       path: '/comprar-template'
       fullPath: '/comprar-template'
       preLoaderRoute: typeof ComprarTemplateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blogai-pro': {
+      id: '/blogai-pro'
+      path: '/blogai-pro'
+      fullPath: '/blogai-pro'
+      preLoaderRoute: typeof BlogaiProRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -1434,6 +1454,7 @@ const LegalRouteWithChildren = LegalRoute._addFileChildren(LegalRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
+  BlogaiProRoute: BlogaiProRoute,
   ComprarTemplateRoute: ComprarTemplateRoute,
   LegalRoute: LegalRouteWithChildren,
   LoginRoute: LoginRoute,

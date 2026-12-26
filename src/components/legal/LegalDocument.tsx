@@ -18,7 +18,7 @@ export function LegalDocument({ doc }: { doc: LegalDoc }) {
         <Button asChild variant="ghost" size="sm" className="gap-2">
           <Link to="/legal">
             <ArrowLeft className="h-4 w-4" />
-            {t("nav.back")}
+            {t("nav.back", { lng: "pt-BR" })}
           </Link>
         </Button>
         <Button
@@ -28,7 +28,7 @@ export function LegalDocument({ doc }: { doc: LegalDoc }) {
           onClick={() => window.print()}
         >
           <Printer className="h-4 w-4" />
-          {t("nav.print")}
+          {t("nav.print", { lng: "pt-BR" })}
         </Button>
       </div>
 
@@ -48,7 +48,7 @@ export function LegalDocument({ doc }: { doc: LegalDoc }) {
                 <p className="text-sm text-muted-foreground sm:text-base">{doc.subtitle}</p>
                 <Badge variant="outline" className="gap-1 font-normal">
                   <CalendarClock className="h-3 w-3" />
-                  {t("nav.updated")} {doc.updatedLabel}
+                  {t("nav.updated", { lng: "pt-BR" })} {doc.updatedLabel}
                 </Badge>
               </div>
             </div>
@@ -60,9 +60,9 @@ export function LegalDocument({ doc }: { doc: LegalDoc }) {
         <aside className="hidden lg:block print:hidden">
           <div className="sticky top-20 space-y-2 rounded-xl border border-border/60 bg-card/50 p-4">
             <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-              {t("nav.toc")}
+              {t("nav.toc", { lng: "pt-BR" })}
             </p>
-            <nav aria-label={t("nav.toc")} className="space-y-1">
+            <nav aria-label={t("nav.toc", { lng: "pt-BR" })} className="space-y-1">
               {doc.sections.map((s) => (
                 <a
                   key={s.id}
