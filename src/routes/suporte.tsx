@@ -13,6 +13,7 @@ import {
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { APP_INFO } from "@/lib/app-info";
+import { useAuth } from "@/hooks/use-auth";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/suporte")({
@@ -21,6 +22,7 @@ export const Route = createFileRoute("/suporte")({
 
 function PublicSupportPage() {
   const { t } = useTranslation("legal");
+  const { user } = useAuth();
 
   const copyEmail = async () => {
     try {
@@ -69,29 +71,29 @@ function PublicSupportPage() {
           </div>
         </Card>
 
-        <Card className="space-y-3 p-5 opacity-50">
+        <Card className="space-y-3 p-5">
           <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-destructive/10 text-destructive">
             <Bug className="h-5 w-5" />
           </div>
           <div>
             <h2 className="font-semibold">{t("support.reportTitle")}</h2>
-            <p className="text-sm text-muted-foreground">Faça login para relatar bugs.</p>
+            <p className="text-sm text-muted-foreground">{user ? t("support.reportDesc") : "Faça login para relatar bugs."}</p>
           </div>
           <Button asChild size="sm" variant="outline">
-            <Link to="/login">Entrar</Link>
+            {user ? <Link to="/feedback">{t("support.openFeedback")}</Link> : <Link to="/login">Entrar</Link>}
           </Button>
         </Card>
 
-        <Card className="space-y-3 p-5 opacity-50">
+        <Card className="space-y-3 p-5">
           <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-500/10 text-amber-500">
             <Lightbulb className="h-5 w-5" />
           </div>
           <div>
             <h2 className="font-semibold">{t("support.suggestTitle")}</h2>
-            <p className="text-sm text-muted-foreground">Faça login para sugerir melhorias.</p>
+            <p className="text-sm text-muted-foreground">{user ? t("support.suggestDesc") : "Faça login para sugerir melhorias."}</p>
           </div>
           <Button asChild size="sm" variant="outline">
-            <Link to="/login">Entrar</Link>
+            {user ? <Link to="/feedback">{t("support.openFeedback")}</Link> : <Link to="/login">Entrar</Link>}
           </Button>
         </Card>
       </div>

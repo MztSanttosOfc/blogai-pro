@@ -153,6 +153,7 @@ function SchedulingPage() {
   };
 
   const handleCancel = async (id: string) => {
+    if (!window.confirm("Cancelar este agendamento?")) return;
     try {
       await cancelFn({ data: { id } });
       toast.success("Agendamento cancelado.");
@@ -163,6 +164,7 @@ function SchedulingPage() {
   };
 
   const handleDelete = async (id: string) => {
+    if (!window.confirm("Excluir este agendamento? Esta ação não pode ser desfeita.")) return;
     try {
       await deleteFn({ data: { id } });
       toast.success("Agendamento excluído.");

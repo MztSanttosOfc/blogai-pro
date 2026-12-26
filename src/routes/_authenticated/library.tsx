@@ -172,7 +172,7 @@ function LibraryPage() {
                   {new Date(a.created_at).toLocaleDateString(dateLocale)}
                 </p>
               </div>
-              <div className="flex items-center gap-1">
+              <div className="flex flex-wrap items-center gap-1">
                 <Button asChild variant="outline" size="sm">
                   <Link to="/library/$id" params={{ id: a.id }} search={{ edit: false }}>
                     <Eye className="h-4 w-4" /> {t("actions.view")}

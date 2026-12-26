@@ -143,6 +143,7 @@ async function generateContent(
   s: SiteSettings,
   smartCtx: string,
   customLinks: { label: string; url: string }[],
+  attempt = 0,
 ): Promise<string> {
   const apiKey = getGeminiApiKey();
   if (!apiKey) throw new Error("Serviço de IA indisponível no momento.");
@@ -168,6 +169,7 @@ async function generateContent(
         max_tokens: 4000,
         temperature: 0.6,
       }),
+      signal: AbortSignal.timeout(60000),
     });
   } catch (err) {
     console.error("[pages-ai:network-error]", err);
@@ -183,15 +185,25 @@ async function generateContent(
   if (!response.ok) {
     const errText = await response.text().catch(() => "");
     console.error("[pages-ai:gemini-error]", { status: response.status, errText });
+    if ((response.status >= 500 || response.status === 429) && attempt < 2) {
+      await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
+      return generateContent(type, s, smartCtx, customLinks, attempt + 1);
+    }
     throw new Error("Falha ao gerar a página. Tente novamente.");
   }
 
   const completion = await response.json();
-  let raw: string = completion?.choices?.[0]?.message?.content ?? "";
+  const rawContent = completion?.choices?.[0]?.message?.content;
+  let raw: string = Array.isArray(rawContent)
+    ? rawContent.map((c: { text?: string }) => c?.text ?? "").join("")
+    : (rawContent ?? "");
   raw = raw.trim();
   const fenced = raw.match(/^```[a-zA-Z]*\s*([\s\S]*?)```$/);
   if (fenced) raw = fenced[1].trim();
-  if (!raw) throw new Error("A IA não retornou conteúdo. Tente novamente.");
+  if (!raw) {
+    if (attempt < 2) return generateContent(type, s, smartCtx, customLinks, attempt + 1);
+    throw new Error("A IA não retornou conteúdo. Tente novamente.");
+  }
   return raw;
 }
 
