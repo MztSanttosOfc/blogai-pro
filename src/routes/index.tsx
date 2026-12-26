@@ -18,7 +18,10 @@ export const Route = createFileRoute("/")({
       { property: "og:image", content: `${SITE_URL}/og-image.jpg` },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: `${SITE_URL}/` }],
+    links: [
+      { rel: "canonical", href: `${SITE_URL}/` },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,700;1,9..144,900&display=swap" },
+    ],
   }),
   component: MonzartHomePage,
 });
@@ -35,19 +38,27 @@ const ARTICLES = [
 function MonzartHomePage() {
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
-      <header className="container mx-auto px-6 py-8 flex flex-wrap items-center justify-between gap-4">
-        <a href="/" className="text-xl font-extrabold tracking-tight">Júnnior <span className="text-violet-600">MonZart</span></a>
-        <nav className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium">
-          <a className="hover:text-violet-600" href={BLOG_URL}>Blog</a>
-          <Link className="hover:text-violet-600" to="/blogai-pro">BlogAI Pro</Link>
-          <a className="hover:text-violet-600" href={`${BLOG_URL}/search/label/Templates`}>Templates</a>
-          <Link className="hover:text-violet-600" to="/legal/sobre">Sobre</Link>
-          <Link className="hover:text-violet-600" to="/login">Entrar</Link>
+      <header className="container mx-auto px-6 pt-10 pb-8 text-center border-b border-violet-100">
+        <p className="text-[11px] font-extrabold uppercase tracking-[0.28em] text-violet-600">Blog • Ferramenta • Templates</p>
+        <a
+          href="/"
+          className="mt-3 block text-[44px] leading-[1.02] font-black italic tracking-tight bg-gradient-to-r from-[#17122b] via-violet-700 to-blue-600 bg-clip-text text-transparent sm:text-[52px] md:text-6xl"
+          style={{ fontFamily: "'Fraunces', Georgia, serif" }}
+        >
+          Júnnior MonZart
+        </a>
+        <div className="mx-auto mt-4 mb-6 h-[5px] w-[92px] rounded-full bg-gradient-to-r from-violet-600 to-blue-600" />
+        <nav className="mx-auto flex w-fit max-w-full flex-wrap items-center justify-center gap-1 rounded-full border border-violet-200 bg-violet-50 p-1.5 shadow-[0_10px_28px_rgba(109,40,217,0.12)] text-sm font-bold sm:text-[15px]">
+          <a className="rounded-full px-3 py-2.5 hover:bg-white hover:text-violet-700 sm:px-3.5" href={BLOG_URL}>Blog</a>
+          <Link className="rounded-full px-3 py-2.5 hover:bg-white hover:text-violet-700 sm:px-3.5" to="/blogai-pro">BlogAI Pro</Link>
+          <a className="rounded-full px-3 py-2.5 hover:bg-white hover:text-violet-700 sm:px-3.5" href={`${BLOG_URL}/search/label/Templates`}>Templates</a>
+          <Link className="rounded-full px-3 py-2.5 hover:bg-white hover:text-violet-700 sm:px-3.5" to="/legal/sobre">Sobre</Link>
+          <Link className="rounded-full bg-gradient-to-r from-violet-600 to-blue-600 px-5 py-2.5 text-white hover:opacity-90" to="/login">Entrar</Link>
         </nav>
       </header>
 
       <main className="container mx-auto px-6 pb-24">
-        <section className="max-w-4xl mx-auto text-center pt-14 pb-16 space-y-7">
+        <section className="max-w-4xl mx-auto text-center pt-10 pb-16 space-y-7">
           <p className="text-sm font-bold uppercase tracking-widest text-violet-600">Blogger • SEO • Monetização</p>
           <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.1]">Tutoriais de Blogger feitos por quem usa o Blogger todos os dias.</h1>
           <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto">
