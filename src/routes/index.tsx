@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, BookOpen, LayoutTemplate, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, Heart, LayoutTemplate, Share2, Sparkles } from "lucide-react";
 
 const SITE_URL = "https://monzart.com.br";
 const BLOG_URL = "https://blog.monzart.com.br";
@@ -20,20 +20,75 @@ export const Route = createFileRoute("/")({
     ],
     links: [
       { rel: "canonical", href: `${SITE_URL}/` },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,700;1,9..144,900&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,700;1,9..144,900&display=swap" },
     ],
   }),
   component: MonzartHomePage,
 });
 
 const ARTICLES = [
-  { category: "Tutoriais", title: "Artigos relacionados no Blogger: segure o leitor", description: "Como mostrar textos do mesmo assunto no fim de cada post, com capa e título clicável, para o leitor continuar no blog.", url: `${BLOG_URL}/2026/12/artigos-relacionados-blogger.html` },
-  { category: "Redes sociais", title: "Como ganhar dinheiro nas redes sociais sem cair em promessa fácil", description: "O caminho real para ganhar dinheiro nas redes sociais, sem botão mágico e sem cair em atalho vendido por anúncio.", url: `${BLOG_URL}/2026/12/dinheiro-redes-sociais.html` },
-  { category: "Tutoriais", title: "Como criar postagem no Blogger e aparecer no Google", description: "Tema que as pessoas pesquisam, texto bem estruturado e os cuidados para a postagem ter chance real de aparecer no Google.", url: `${BLOG_URL}/2026/12/criar-postagem-blogger-aparecer-google.html` },
-  { category: "Monetização", title: "Como ganhar dinheiro com blog no Blogger em 2026", description: "Quem paga não é a plataforma: é o tráfego qualificado. O que construir antes de pensar em monetização.", url: `${BLOG_URL}/2026/12/como-ganhar-dinheiro-com-blog-no-blogger.html` },
-  { category: "Templates", title: "SaborCasa Template para Blogger: blog de receitas", description: "Template de receitas com cards, tempo e porções, feito para blog de comida caseira no Blogger.", url: `${BLOG_URL}/2026/12/saborcasa-template-para-blogger-blog-de.html` },
-  { category: "Templates", title: "LojaViva Template para Blogger: loja com carrinho e WhatsApp", description: "Vitrine de vendas simples no Blogger, com carrinho e pedido pelo WhatsApp.", url: `${BLOG_URL}/2026/12/lojaviva-template-para-blogger-loja-com.html` },
+  {
+    category: "Tutoriais",
+    date: "22 de dezembro",
+    title: "Artigos relacionados no Blogger: segure o leitor",
+    description: "Como mostrar textos do mesmo assunto no fim de cada post, com capa e título clicável, para o leitor continuar no blog.",
+    url: `${BLOG_URL}/2026/12/artigos-relacionados-blogger.html`,
+    cover: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiDeLcYoGQg7SEm5u4XwDTgyzn5Eh9-FJJnTfVQC5L282lLvKZFZ28Tnm5RlVS2LLGYRvfSvUDPXLAFOBCObBJnWrz0vzQrkoGhe8_N0Z_gLQQfzygWZ8lTyNkTFx8pSosPxcJEw7jT7NhQAb6KhiVps7pIYZt4HB1oAxJ78WBk3n0TOWW-ppcVRtWNrcFb/s1600-rw/inspirado-3-capa.webp",
+    coverAlt: "Capa do artigo sobre artigos relacionados no Blogger",
+    tags: ["#blogger", "#tutoriais", "#leitura"],
+  },
+  {
+    category: "Redes sociais",
+    date: "22 de dezembro",
+    title: "Como ganhar dinheiro nas redes sociais sem cair em promessa fácil",
+    description: "O caminho real, sem botão mágico e sem atalho vendido por anúncio: audiência que confia e oferta honesta.",
+    url: `${BLOG_URL}/2026/12/dinheiro-redes-sociais.html`,
+    cover: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjkSgu561nIr5qbndfXMh_VP88DkKdg7h4txuvnu3Qdlp3aEZMyi5KGQI3Ie0UVdl-z19AKWf-wWKtrHbjxnyoo_TlLezN9SL8lwJtKI3I-bXBYy69ghYe9UtWFPrpBYotlbzJMKH2EblKn8eqa3_hJ9OkgxJMa-sba6AHg2RXknzvFc7Pm8e59Ue3mSVsO/s1280-rw/07-redes.jpg",
+    coverAlt: "Capa do artigo sobre ganhar dinheiro nas redes sociais",
+    tags: ["#redessociais", "#monetização", "#blog"],
+  },
+  {
+    category: "Tutoriais",
+    date: "21 de dezembro",
+    title: "Como criar postagem no Blogger e aparecer no Google",
+    description: "Do tema à indexação: título claro, marcador, descrição de pesquisa e conferência no celular antes de publicar.",
+    url: `${BLOG_URL}/2026/12/criar-postagem-blogger-aparecer-google.html`,
+    cover: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhKJwu_if0RYu96rC9fe-w_NYpZp0V6Om2UVTfaRj78Kp0j-PYvW281Dyy8nWk9sBWmP8dvCyao9MhR1l6QOqwRSXtlGIs3KR9mqCMtoTJIz29zPuKHluuqiPa1KfMmEW9tC2HfDPuokt-Tj26WQsJTfqHIK5APH-Efo6qJp3X6ZMJsS3ep-zNDIUKy33-t/s1600-rw/inspirado-1-capa.webp",
+    coverAlt: "Capa do artigo sobre criar postagem no Blogger",
+    tags: ["#blogger", "#seo", "#google"],
+  },
+  {
+    category: "Monetização",
+    date: "20 de dezembro",
+    title: "Como ganhar dinheiro com blog no Blogger em 2026",
+    description: "Quem paga não é a plataforma: é o tráfego qualificado. O que construir antes de pensar em monetização.",
+    url: `${BLOG_URL}/2026/12/como-ganhar-dinheiro-com-blog-no-blogger.html`,
+    cover: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjcnF9WLXA9SoEvjBJOrw4-9Sunb8q_rFjyKCAFKcPtL5T4rMRYDy8GcR3EfmTLZD0ajxygtQK5ioQRVeTr0xUHD4m6zITpRoefsPDrngqjiZRhviJEQ50LzNKCqPoDZoqVC42HrYo2MRifaTxHSGbHcuXYw2KY_UnjtOTDGaZ-RTHjISZfr7FeCXioARGi/s1600-rw/media-generation-edite-a-primeira-imagem-manten-0-db39be90-1a4b-453b-a1ba-08a72af80002.webp",
+    coverAlt: "Capa do artigo sobre ganhar dinheiro com blog no Blogger",
+    tags: ["#monetização", "#adsense", "#blogger"],
+  },
+  {
+    category: "Templates",
+    date: "21 de dezembro",
+    title: "SaborCasa Template para Blogger: blog de receitas",
+    description: "Template de receitas com cards, tempo e porções, feito para blog de comida caseira no Blogger.",
+    url: `${BLOG_URL}/2026/12/saborcasa-template-para-blogger-blog-de.html`,
+    cover: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1260&h=750&q=80",
+    coverAlt: "Capa do artigo sobre o template SaborCasa para Blogger",
+    tags: ["#templates", "#receitas", "#blogger"],
+  },
+  {
+    category: "Templates",
+    date: "21 de dezembro",
+    title: "LojaViva Template para Blogger: loja com carrinho e WhatsApp",
+    description: "Vitrine de vendas simples no Blogger, com carrinho e pedido pelo WhatsApp.",
+    url: `${BLOG_URL}/2026/12/lojaviva-template-para-blogger-loja-com.html`,
+    cover: "https://images.pexels.com/photos/34149594/pexels-photo-34149594/free-photo-of-vibrant-mediterranean-souvenir-shop-display.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+    coverAlt: "Capa do artigo sobre o template LojaViva para Blogger",
+    tags: ["#templates", "#loja", "#whatsapp"],
+  },
 ];
+
 
 function MonzartHomePage() {
   return (
@@ -148,18 +203,43 @@ function MonzartHomePage() {
         <section className="max-w-6xl mx-auto">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
             <div>
-              <p className="text-sm font-bold uppercase tracking-widest text-violet-600 mb-2">Do blog</p>
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.26em] text-violet-600 mb-2">Do blog</p>
               <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">Artigos recentes</h2>
             </div>
-            <a className="font-semibold text-violet-600 hover:underline" href={BLOG_URL}>Ver todos os artigos</a>
+            <a className="rounded-full border border-[#e3d9ff] bg-white px-4 py-2.5 text-sm font-extrabold text-violet-700 shadow-[0_8px_20px_rgba(76,29,149,0.10)] hover:bg-violet-50" href={BLOG_URL}>Ver todos →</a>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {ARTICLES.map((article) => (
-              <article key={article.url} className="p-7 rounded-2xl bg-card border border-border/60 flex flex-col">
-                <p className="text-xs font-bold uppercase tracking-widest text-violet-600 mb-3">{article.category}</p>
-                <h3 className="text-xl font-bold leading-snug mb-3"><a className="hover:text-violet-600" href={article.url}>{article.title}</a></h3>
-                <p className="text-muted-foreground leading-relaxed flex-1">{article.description}</p>
-                <a className="mt-6 font-semibold text-violet-600 hover:underline" href={article.url}>➤ VER CONTEÚDO</a>
+              <article key={article.url} className="flex flex-col overflow-hidden rounded-[26px] border border-[#e9e2ff] bg-white shadow-[0_24px_52px_rgba(76,29,149,0.15)]">
+                <div className="flex items-center gap-3 px-[18px] pb-3.5 pt-4">
+                  <div aria-hidden="true" className="grid h-[46px] w-[46px] shrink-0 place-items-center rounded-[15px] bg-[linear-gradient(135deg,#7c3aed,#2563eb)] text-[19px] font-black italic text-white shadow-[0_10px_22px_rgba(124,58,237,0.32)]" style={{ fontFamily: "'Fraunces', Georgia, serif" }}>JM</div>
+                  <div className="min-w-0">
+                    <p className="truncate text-[15px] font-bold text-[#17122b]">Júnnior MonZart</p>
+                    <p className="mt-0.5 text-[13px] text-[#8a84a3]">{article.date}</p>
+                  </div>
+                  <span className="ml-auto shrink-0 rounded-full border border-[#ddd2ff] bg-[#f1edff] px-2.5 py-[7px] text-[10px] font-extrabold uppercase tracking-[0.13em] text-[#6d28d9]">{article.category}</span>
+                </div>
+                <a href={article.url} aria-label={article.title}>
+                  <img className="block aspect-video w-full bg-[#e9e2ff] object-cover" src={article.cover} alt={article.coverAlt} loading="lazy" />
+                </a>
+                <div className="flex flex-1 flex-col px-5 pb-[18px] pt-5">
+                  <h3 className="text-[27px] font-bold leading-[1.16] tracking-[-0.015em] text-[#17122b]" style={{ fontFamily: "'Fraunces', Georgia, serif" }}>
+                    <a className="hover:text-violet-700" href={article.url}>{article.title}</a>
+                  </h3>
+                  <p className="mt-2.5 flex-1 text-base leading-[1.58] text-[#5f5874]">{article.description}</p>
+                  <div className="mt-4 flex flex-wrap gap-x-2 gap-y-1">
+                    {article.tags.map((tag) => (
+                      <span key={tag} className="text-[13px] font-bold text-[#7c6aa8]">{tag}</span>
+                    ))}
+                  </div>
+                  <div className="mt-[18px] flex items-center justify-between gap-3.5 border-t border-[#f0ebff] pt-4">
+                    <a className="inline-flex items-center gap-2 rounded-[14px] bg-[linear-gradient(92deg,#7c3aed,#2563eb)] px-4 py-3 text-[15px] font-extrabold text-white shadow-[0_12px_24px_rgba(124,58,237,0.28)] hover:opacity-90" href={article.url}>➤ VER CONTEÚDO</a>
+                    <div aria-hidden="true" className="flex items-center gap-4 text-[#9a92b5]">
+                      <Heart className="h-5 w-5" />
+                      <Share2 className="h-5 w-5" />
+                    </div>
+                  </div>
+                </div>
               </article>
             ))}
           </div>
