@@ -1,31 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { useTranslation } from "react-i18next";
-import { motion, AnimatePresence } from "framer-motion";
-import { BrandLogo } from "@/components/BrandLogo";
-import { 
-  Sparkles, 
-  Search, 
-  Send, 
-  Globe, 
-  ArrowRight,
-  ShieldCheck,
-  CheckCircle2
-} from "lucide-react";
-import { useState, useEffect } from "react";
+import { ArrowRight, BookOpen, LayoutTemplate, Sparkles } from "lucide-react";
 
 const SITE_URL = "https://monzart.com.br";
+const BLOG_URL = "https://blog.monzart.com.br";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "BlogAI Pro — IA Premium para Blogueiros Profissionais" },
-      {
-        name: "description",
-        content: "A maneira mais inteligente de criar conteúdo para Blogger com Inteligência Artificial e SEO automático.",
-      },
-      { property: "og:title", content: "BlogAI Pro — Inteligência Artificial para Blogger" },
-      { property: "og:description", content: "Gere artigos otimizados para SEO e publique em segundos no seu blog." },
+      { title: "Júnnior MonZart — Tutoriais Blogger, SEO e Monetização" },
+      { name: "description", content: "Blog, tutoriais de Blogger, SEO, monetização, templates e a ferramenta BlogAI Pro, criados por Júnnior MonZart em Aracaju." },
+      { property: "og:title", content: "Júnnior MonZart — Blogger, SEO e Monetização" },
+      { property: "og:description", content: "Artigos práticos sobre Blogger, SEO e monetização, templates para Blogger e a ferramenta BlogAI Pro." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${SITE_URL}/` },
       { property: "og:image", content: `${SITE_URL}/og-image.jpg` },
@@ -33,213 +19,113 @@ export const Route = createFileRoute("/")({
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/` }],
   }),
-  component: ProfessionalLandingPage,
+  component: MonzartHomePage,
 });
 
-const FEATURES = [
-  {
-    icon: Sparkles,
-    title: "IA especializada em Blogger",
-    desc: "Algoritmos treinados para o formato do Blogger.",
-  },
-  {
-    icon: Search,
-    title: "SEO Inteligente",
-    desc: "Otimização automática de palavras-chave e tags.",
-  },
-  {
-    icon: Send,
-    title: "Publicação Automática",
-    desc: "Envio direto para seu blog com apenas um clique.",
-  },
-  {
-    icon: Globe,
-    title: "Integração com Google",
-    desc: "Conexão oficial e segura com Search Console.",
-  },
+const ARTICLES = [
+  { category: "Tutoriais", title: "Artigos relacionados no Blogger: segure o leitor", description: "Como mostrar textos do mesmo assunto no fim de cada post, com capa e título clicável, para o leitor continuar no blog.", url: `${BLOG_URL}/2026/12/artigos-relacionados-blogger.html` },
+  { category: "Redes sociais", title: "Como ganhar dinheiro nas redes sociais sem cair em promessa fácil", description: "O caminho real para ganhar dinheiro nas redes sociais, sem botão mágico e sem cair em atalho vendido por anúncio.", url: `${BLOG_URL}/2026/12/dinheiro-redes-sociais.html` },
+  { category: "Tutoriais", title: "Como criar postagem no Blogger e aparecer no Google", description: "Tema que as pessoas pesquisam, texto bem estruturado e os cuidados para a postagem ter chance real de aparecer no Google.", url: `${BLOG_URL}/2026/12/criar-postagem-blogger-aparecer-google.html` },
+  { category: "Monetização", title: "Como ganhar dinheiro com blog no Blogger em 2026", description: "Quem paga não é a plataforma: é o tráfego qualificado. O que construir antes de pensar em monetização.", url: `${BLOG_URL}/2026/12/como-ganhar-dinheiro-com-blog-no-blogger.html` },
+  { category: "Templates", title: "SaborCasa Template para Blogger: blog de receitas", description: "Template de receitas com cards, tempo e porções, feito para blog de comida caseira no Blogger.", url: `${BLOG_URL}/2026/12/saborcasa-template-para-blogger-blog-de.html` },
+  { category: "Templates", title: "LojaViva Template para Blogger: loja com carrinho e WhatsApp", description: "Vitrine de vendas simples no Blogger, com carrinho e pedido pelo WhatsApp.", url: `${BLOG_URL}/2026/12/lojaviva-template-para-blogger-loja-com.html` },
 ];
 
-// Screenshots reais do sistema (usando caminhos conhecidos ou placeholders se necessário)
-// Nota: Como não encontramos arquivos .png na public/, usaremos o OG image como demonstração
-// ou sugerimos ao usuário subir os arquivos reais.
-const SCREENSHOTS = [
-  { url: "/og-image.jpg", alt: "Painel BlogAI Pro" },
-];
-
-function ProfessionalLandingPage() {
-  const { t } = useTranslation();
-  const [currentSlide, setCurrentSlide] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % SCREENSHOTS.length);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, []);
-
+function MonzartHomePage() {
   return (
-    <div className="min-h-screen bg-background text-foreground selection:bg-primary/20 overflow-x-hidden">
-      {/* Background Animado Leve */}
-      <div className="fixed inset-0 -z-10 overflow-hidden">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-emerald-500/5 blur-[120px] rounded-full animate-pulse" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-teal-500/5 blur-[120px] rounded-full animate-pulse [animation-delay:2s]" />
-        
-        {/* Partículas Discretas */}
-        <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
-      </div>
-
-      {/* Navbar Minimalista */}
-      <header className="container mx-auto px-6 py-8 flex items-center justify-between animate-in fade-in slide-in-from-top-4 duration-700">
-        <BrandLogo className="scale-110" />
-        <div className="flex items-center gap-4">
-          <Button variant="ghost" asChild className="hidden sm:inline-flex hover:bg-emerald-500/5 transition-colors">
-            <Link to="/login">{t("auth.login", "Entrar")}</Link>
-          </Button>
-          <Button asChild className="bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-500/20 transition-all hover:scale-105 active:scale-95">
-            <Link to="/signup">Começar Gratuitamente</Link>
-          </Button>
-        </div>
+    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+      <header className="container mx-auto px-6 py-8 flex flex-wrap items-center justify-between gap-4">
+        <a href="/" className="text-xl font-extrabold tracking-tight">Júnnior <span className="text-violet-600">MonZart</span></a>
+        <nav className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium">
+          <a className="hover:text-violet-600" href={BLOG_URL}>Blog</a>
+          <Link className="hover:text-violet-600" to="/blogai-pro">BlogAI Pro</Link>
+          <a className="hover:text-violet-600" href={`${BLOG_URL}/search/label/Templates`}>Templates</a>
+          <Link className="hover:text-violet-600" to="/legal/sobre">Sobre</Link>
+          <Link className="hover:text-violet-600" to="/login">Entrar</Link>
+        </nav>
       </header>
 
-      {/* Hero Section */}
-      <main className="container mx-auto px-6 pt-16 pb-24 text-center">
-        <div className="max-w-4xl mx-auto space-y-8">
-          {/* Badge */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 text-xs font-semibold"
-          >
-            <ShieldCheck className="w-3.5 h-3.5" />
-            <span>Versão 1.2.0 Enterprise Ready</span>
-          </motion.div>
-
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-4xl md:text-6xl lg:text-7xl font-display font-extrabold tracking-tight leading-[1.1] text-foreground"
-          >
-            A maneira mais inteligente de criar conteúdo para <span className="text-emerald-600">Blogger</span> com IA.
-          </motion.h1>
-
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed"
-          >
-            Transforme suas ideias em artigos profissionais otimizados para SEO e publicados automaticamente. Economize horas de trabalho manual com tecnologia de elite.
-          </motion.p>
-
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center pt-4"
-          >
-            <Button asChild size="xl" className="h-14 px-10 text-lg bg-emerald-600 hover:bg-emerald-700 text-white shadow-xl shadow-emerald-500/20 transition-all hover:scale-105 active:scale-95">
-              <Link to="/signup">
-                Começar Gratuitamente <ArrowRight className="ml-2 w-5 h-5" />
-              </Link>
+      <main className="container mx-auto px-6 pb-24">
+        <section className="max-w-4xl mx-auto text-center pt-14 pb-16 space-y-7">
+          <p className="text-sm font-bold uppercase tracking-widest text-violet-600">Blogger • SEO • Monetização</p>
+          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.1]">Tutoriais de Blogger feitos por quem usa o Blogger todos os dias.</h1>
+          <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+            Eu sou Júnnior MonZart, de Aracaju. No blog Monzart ensino Blogger, SEO e monetização com a experiência real de quem constrói, erra, corrige e continua. Aqui você também encontra meus templates para Blogger e a ferramenta BlogAI Pro.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center pt-2">
+            <Button asChild size="xl" className="h-14 px-10 text-lg bg-violet-600 hover:bg-violet-700 text-white">
+              <a href={BLOG_URL}>Ler o blog <ArrowRight className="ml-2 w-5 h-5" /></a>
             </Button>
-            <Button asChild variant="outline" size="xl" className="h-14 px-10 text-lg border-2 hover:bg-emerald-500/5 transition-all active:scale-95">
-              <Link to="/login">Entrar na Plataforma</Link>
+            <Button asChild variant="outline" size="xl" className="h-14 px-10 text-lg border-2">
+              <Link to="/blogai-pro">Conhecer o BlogAI Pro</Link>
             </Button>
-          </motion.div>
-        </div>
-
-        {/* Features Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-32 max-w-6xl mx-auto">
-          {FEATURES.map((feature, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: 0.4 + idx * 0.1 }}
-              className="group p-6 rounded-2xl bg-card border border-border/50 hover:border-emerald-500/30 hover:shadow-elegant transition-all duration-300 text-left relative overflow-hidden"
-            >
-              <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-500/5 blur-3xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
-              <div className="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-600 mb-4 group-hover:scale-110 transition-transform">
-                <feature.icon className="w-6 h-6" />
-              </div>
-              <h3 className="font-display font-bold text-lg mb-2">{feature.title}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">{feature.desc}</p>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Screenshots Section */}
-        <div className="mt-32 space-y-8 animate-in fade-in duration-1000 slide-in-from-bottom-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-muted border border-border text-muted-foreground text-[10px] font-bold uppercase tracking-widest">
-            Preview Real da Plataforma
           </div>
-          
-          <div className="relative max-w-5xl mx-auto rounded-2xl overflow-hidden border border-border/50 shadow-2xl shadow-emerald-500/5 bg-card/50 backdrop-blur-sm group">
-            <AnimatePresence mode="wait">
-              <motion.img
-                key={currentSlide}
-                src={SCREENSHOTS[currentSlide].url}
-                alt={SCREENSHOTS[currentSlide].alt}
-                initial={{ opacity: 0, filter: "blur(10px)" }}
-                animate={{ opacity: 1, filter: "blur(0px)" }}
-                exit={{ opacity: 0, filter: "blur(10px)" }}
-                transition={{ duration: 0.8 }}
-                className="w-full h-auto aspect-video object-cover"
-              />
-            </AnimatePresence>
-            
-            {/* Glass Overlays */}
-            <div className="absolute inset-0 bg-gradient-to-t from-background/20 via-transparent to-transparent pointer-events-none" />
-            <div className="absolute top-4 left-4 flex gap-1.5 opacity-50">
-              <div className="w-2.5 h-2.5 rounded-full bg-red-400" />
-              <div className="w-2.5 h-2.5 rounded-full bg-amber-400" />
-              <div className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+        </section>
+
+        <section className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 pb-20">
+          <a href={BLOG_URL} className="p-7 rounded-2xl bg-card border border-border/60 hover:border-violet-500/40 transition-colors">
+            <BookOpen className="w-8 h-8 text-violet-600 mb-4" />
+            <h2 className="text-xl font-bold mb-2">Blog Monzart</h2>
+            <p className="text-muted-foreground leading-relaxed">Tutoriais e dicas de Blogger, SEO e monetização, escritos para quem está construindo o próprio blog.</p>
+          </a>
+          <Link to="/blogai-pro" className="p-7 rounded-2xl bg-card border border-border/60 hover:border-violet-500/40 transition-colors">
+            <Sparkles className="w-8 h-8 text-violet-600 mb-4" />
+            <h2 className="text-xl font-bold mb-2">BlogAI Pro</h2>
+            <p className="text-muted-foreground leading-relaxed">Ferramenta de inteligência artificial para criar conteúdo para Blogger com SEO, feita por Júnnior MonZart.</p>
+          </Link>
+          <a href={`${BLOG_URL}/search/label/Templates`} className="p-7 rounded-2xl bg-card border border-border/60 hover:border-violet-500/40 transition-colors">
+            <LayoutTemplate className="w-8 h-8 text-violet-600 mb-4" />
+            <h2 className="text-xl font-bold mb-2">Templates Blogger</h2>
+            <p className="text-muted-foreground leading-relaxed">Templates para Blogger com demonstração ao vivo, versão grátis e versão Pro sem créditos.</p>
+          </a>
+        </section>
+
+        <section className="max-w-6xl mx-auto">
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-widest text-violet-600 mb-2">Do blog</p>
+              <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">Artigos recentes</h2>
             </div>
+            <a className="font-semibold text-violet-600 hover:underline" href={BLOG_URL}>Ver todos os artigos</a>
           </div>
-          
-          <div className="flex justify-center gap-2">
-            {SCREENSHOTS.map((_, idx) => (
-              <button
-                key={idx}
-                onClick={() => setCurrentSlide(idx)}
-                className={`w-2 h-2 rounded-full transition-all ${currentSlide === idx ? "w-8 bg-emerald-600" : "bg-border"}`}
-                aria-label={`Ver print ${idx + 1}`}
-              />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {ARTICLES.map((article) => (
+              <article key={article.url} className="p-7 rounded-2xl bg-card border border-border/60 flex flex-col">
+                <p className="text-xs font-bold uppercase tracking-widest text-violet-600 mb-3">{article.category}</p>
+                <h3 className="text-xl font-bold leading-snug mb-3"><a className="hover:text-violet-600" href={article.url}>{article.title}</a></h3>
+                <p className="text-muted-foreground leading-relaxed flex-1">{article.description}</p>
+                <a className="mt-6 font-semibold text-violet-600 hover:underline" href={article.url}>➤ VER CONTEÚDO</a>
+              </article>
             ))}
           </div>
-        </div>
+        </section>
+
+        <section className="max-w-4xl mx-auto text-center pt-20 space-y-5">
+          <h2 className="text-3xl font-extrabold tracking-tight">Sobre o autor</h2>
+          <p className="text-muted-foreground text-lg leading-relaxed">
+            Júnnior MonZart escreve sobre Blogger, SEO e monetização a partir da prática: blog pelo celular, template que quebra, conta trocada, reprovação e correção. Nada de promessa fácil, o caminho mostrado é o que ele mesmo está fazendo.
+          </p>
+          <p><a className="font-semibold text-violet-600 hover:underline" href={`${BLOG_URL}/p/sobre-nos.html`}>Conhecer a história completa</a></p>
+        </section>
       </main>
 
-      {/* Footer Profissional */}
-      <footer className="border-t border-border/40 mt-12 bg-card/30 backdrop-blur-md">
-        <div className="container mx-auto px-6 py-12">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-8">
-            <div className="space-y-4 text-center md:text-left">
-              <BrandLogo className="justify-center md:justify-start opacity-80" />
-              <p className="text-sm text-muted-foreground max-w-xs">
-                Potencializando blogueiros ao redor do mundo com o que há de mais moderno em IA generativa.
-              </p>
-            </div>
-            
-            <nav className="flex flex-wrap justify-center gap-x-8 gap-y-4">
-              <Link to="/legal/privacidade" className="text-sm text-muted-foreground hover:text-emerald-600 transition-colors">Privacidade</Link>
-              <Link to="/legal/termos" className="text-sm text-muted-foreground hover:text-emerald-600 transition-colors">Termos</Link>
-              <Link to="/legal/cookies" className="text-sm text-muted-foreground hover:text-emerald-600 transition-colors">Cookies</Link>
-              <Link to="/legal/sobre" className="text-sm text-muted-foreground hover:text-emerald-600 transition-colors">Sobre</Link>
-              <Link to="/suporte" className="text-sm text-muted-foreground hover:text-emerald-600 transition-colors">Suporte</Link>
-            </nav>
+      <footer className="border-t border-border/40 bg-card/30">
+        <div className="container mx-auto px-6 py-12 flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="text-center md:text-left space-y-2">
+            <p className="font-extrabold">Júnnior <span className="text-violet-600">MonZart</span></p>
+            <p className="text-sm text-muted-foreground">Blog, templates para Blogger e BlogAI Pro.</p>
           </div>
-          
-          <div className="mt-12 pt-8 border-t border-border/20 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted-foreground font-medium">
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-              <span>SaaS Seguro e Auditado</span>
-            </div>
-            <p>© {new Date().getFullYear()} BlogAI Pro. Criado por Júnnior Monzart.</p>
-          </div>
+          <nav className="flex flex-wrap justify-center gap-x-8 gap-y-4 text-sm">
+            <a className="text-muted-foreground hover:text-violet-600" href={BLOG_URL}>Blog</a>
+            <Link className="text-muted-foreground hover:text-violet-600" to="/blogai-pro">BlogAI Pro</Link>
+            <Link className="text-muted-foreground hover:text-violet-600" to="/legal/privacidade">Privacidade</Link>
+            <Link className="text-muted-foreground hover:text-violet-600" to="/legal/termos">Termos</Link>
+            <Link className="text-muted-foreground hover:text-violet-600" to="/legal/cookies">Cookies</Link>
+            <Link className="text-muted-foreground hover:text-violet-600" to="/legal/sobre">Sobre</Link>
+            <Link className="text-muted-foreground hover:text-violet-600" to="/suporte">Suporte</Link>
+          </nav>
         </div>
+        <div className="container mx-auto px-6 pb-10 text-center md:text-left text-xs text-muted-foreground">© {new Date().getFullYear()} Júnnior MonZart. Todos os direitos reservados.</div>
       </footer>
     </div>
   );
