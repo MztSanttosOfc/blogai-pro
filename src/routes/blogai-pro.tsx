@@ -151,14 +151,17 @@ export function ProfessionalLandingPage() {
       </div>
 
       {/* Navbar Minimalista */}
-      <header className="container mx-auto px-4 sm:px-6 py-6 sm:py-8 flex items-center justify-between gap-3 animate-in fade-in slide-in-from-top-4 duration-700">
-        <BrandLogo className="shrink-0 scale-95 sm:scale-110 origin-left" />
+      <header className="container mx-auto flex flex-nowrap items-center justify-between gap-2 px-3 py-6 animate-in fade-in slide-in-from-top-4 duration-700 sm:gap-3 sm:px-6 sm:py-8">
+        <BrandLogo className="min-w-0 shrink [&>div:first-child]:h-8 [&>div:first-child]:w-8 sm:[&>div:first-child]:h-9 sm:[&>div:first-child]:w-9 [&_span]:whitespace-nowrap [&_span]:text-base sm:[&_span]:text-lg" />
         <div className="flex shrink-0 items-center gap-2 sm:gap-4">
           <Button variant="ghost" asChild className="hidden sm:inline-flex hover:bg-emerald-500/5 transition-colors">
             <Link to="/login">{t("auth.login", "Entrar")}</Link>
           </Button>
-          <Button asChild className="bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-500/20 transition-all hover:scale-105 active:scale-95 whitespace-nowrap px-3 text-xs sm:px-4 sm:text-sm">
-            <Link to="/signup">Começar Gratuitamente</Link>
+          <Button asChild className="whitespace-nowrap bg-emerald-600 px-3 text-xs text-white shadow-lg shadow-emerald-500/20 transition-all hover:bg-emerald-700 hover:scale-105 active:scale-95 sm:px-4 sm:text-sm">
+            <Link to="/signup" aria-label="Começar Gratuitamente">
+              <span className="sm:hidden">Começar grátis</span>
+              <span className="hidden sm:inline">Começar Gratuitamente</span>
+            </Link>
           </Button>
         </div>
       </header>
@@ -272,6 +275,97 @@ export function ProfessionalLandingPage() {
             ))}
           </div>
         </div>
+
+        {/* Exemplo real */}
+        <section className="mx-auto mt-32 max-w-6xl text-left" aria-labelledby="exemplo-real-title">
+          <div className="mx-auto max-w-3xl space-y-4 text-center">
+            <div className="inline-flex items-center gap-2 rounded-full border border-violet-200 bg-violet-50 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-violet-700">
+              Exemplo real
+            </div>
+            <h2 id="exemplo-real-title" className="font-display text-3xl font-extrabold tracking-tight md:text-5xl">
+              Veja um exemplo real
+            </h2>
+            <p className="text-muted-foreground">
+              Você informa o tema. O BlogAI Pro monta o artigo para você revisar e publicar no Blogger.
+            </p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[0.85fr_1.15fr]">
+            <article className="flex h-full flex-col rounded-3xl border border-border bg-card p-6 shadow-sm">
+              <p className="text-[11px] font-extrabold uppercase tracking-widest text-violet-700">
+                Tema digitado
+              </p>
+              <h3 className="mt-3 font-display text-2xl font-extrabold leading-tight">
+                “Como criar uma descrição de pesquisa que atrai clique no Blogger”
+              </h3>
+              <div className="mt-6 flex flex-wrap gap-2">
+                {["Gerado na ferramenta", "1.300 palavras", "Pronto para revisar"].map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-full bg-violet-100 px-3 py-1.5 text-xs font-bold text-violet-800"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+              <div className="my-8 text-center text-3xl font-bold text-violet-600" aria-hidden="true">
+                ↓
+              </div>
+              <p className="mt-auto text-sm leading-relaxed text-muted-foreground">
+                A ferramenta organiza título, introdução, subtítulos e exemplos. Você continua no
+                controle da revisão final antes de publicar.
+              </p>
+            </article>
+
+            <article className="h-full rounded-3xl border border-border bg-card p-6 shadow-sm">
+              <p className="text-[11px] font-extrabold uppercase tracking-widest text-violet-700">
+                Artigo gerado
+              </p>
+              <h3 className="mt-3 font-display text-2xl font-extrabold leading-tight">
+                Como Criar Descrição de Pesquisa no Blogger Que Atrai Clique
+              </h3>
+              <p className="mt-4 leading-relaxed text-muted-foreground">
+                Você já se perguntou por que alguns posts no Google recebem muito mais cliques do que
+                outros, mesmo estando em posições semelhantes? A resposta muitas vezes não está apenas
+                no título, mas na descrição de pesquisa no Blogger.
+              </p>
+
+              <h4 className="mt-7 font-display text-lg font-extrabold">Estrutura criada</h4>
+              <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted-foreground">
+                {[
+                  "O que é a descrição de pesquisa e por que ela é vital",
+                  "Como ativar nas configurações do Blogger",
+                  "Passo a passo para adicionar em cada postagem",
+                  "Fórmula para escrever descrições que geram cliques",
+                  "Erros comuns e exemplos práticos",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-violet-700" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <h4 className="mt-7 font-display text-lg font-extrabold">Trecho da fórmula</h4>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                Palavra-chave principal, benefício claro, chamada para ação e limite de 140 a 160
+                caracteres.
+              </p>
+            </article>
+          </div>
+
+          <div className="mt-10 text-center">
+            <Button
+              asChild
+              size="xl"
+              className="h-14 rounded-full bg-gradient-to-r from-violet-600 to-blue-600 px-8 text-base font-bold text-white shadow-xl shadow-violet-500/25 transition-all hover:scale-105 active:scale-95 sm:px-10 sm:text-lg"
+            >
+              <Link to="/signup">
+                Criar meu primeiro artigo grátis <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
+            </Button>
+          </div>
+        </section>
 
         {/* Planos */}
         <section className="mx-auto mt-32 max-w-6xl text-left" aria-labelledby="planos-title">
