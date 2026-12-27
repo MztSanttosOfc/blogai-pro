@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, BookOpen, Heart, LayoutTemplate, Share2, Sparkles } from "lucide-react";
 
 const SITE_URL = "https://monzart.com.br";
-const BLOG_URL = "https://blog.monzart.com.br";
+const BLOG_URL = "https://www.monzart.com.br";
 
 export const Route = createFileRoute("/")({
   head: () => ({
