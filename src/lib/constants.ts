@@ -79,7 +79,7 @@ export const PLANS: Plan[] = [
       "Tudo do plano Pro",
       "Agendamento automático",
       "Otimização de monetização",
-      "Gerente de conta dedicado",
+      "Suporte prioritário",
     ],
   },
 ];
