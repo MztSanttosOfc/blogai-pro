@@ -73,10 +73,10 @@ const PUBLIC_PLANS = [
     description: "Para conhecer a plataforma",
     price: "R$ 0",
     features: [
-      "10 créditos (10 artigos)",
-      "Gerador de artigos com IA",
-      "SEO básico",
-      "1 blog conectado",
+      "10 artigos gerados por mês",
+      "Gerador de SEO básico",
+      "Biblioteca de artigos",
+      "Exportar texto",
     ],
     cta: "Começar gratuitamente",
     to: "/signup" as const,
@@ -92,11 +92,11 @@ const PUBLIC_PLANS = [
     description: "Para blogueiros que publicam com frequência",
     price: "R$ 49",
     features: [
-      "150 créditos (150 artigos)",
-      "Tudo do plano Gratuito",
-      "SEO avançado",
-      "Publicação automática",
-      "Suporte por e-mail",
+      "150 artigos por mês",
+      "SEO avançado + FAQ + Tags",
+      "Múltiplos idiomas e tons",
+      "Publicação no Blogger",
+      "Suporte prioritário",
     ],
     cta: "Assinar o Pro",
     to: "/pricing" as const,
@@ -112,11 +112,11 @@ const PUBLIC_PLANS = [
     description: "Para profissionais e agências",
     price: "R$ 129",
     features: [
-      "Créditos ilimitados",
+      "Artigos ilimitados",
       "Tudo do plano Pro",
-      "Múltiplos blogs",
+      "Agendamento automático",
+      "Otimização de monetização",
       "Suporte prioritário",
-      "Acesso antecipado a novos recursos",
     ],
     cta: "Assinar o Premium",
     to: "/pricing" as const,
@@ -151,13 +151,13 @@ export function ProfessionalLandingPage() {
       </div>
 
       {/* Navbar Minimalista */}
-      <header className="container mx-auto px-6 py-8 flex items-center justify-between animate-in fade-in slide-in-from-top-4 duration-700">
-        <BrandLogo className="scale-110" />
-        <div className="flex items-center gap-4">
+      <header className="container mx-auto px-4 sm:px-6 py-6 sm:py-8 flex items-center justify-between gap-3 animate-in fade-in slide-in-from-top-4 duration-700">
+        <BrandLogo className="shrink-0 scale-95 sm:scale-110 origin-left" />
+        <div className="flex shrink-0 items-center gap-2 sm:gap-4">
           <Button variant="ghost" asChild className="hidden sm:inline-flex hover:bg-emerald-500/5 transition-colors">
             <Link to="/login">{t("auth.login", "Entrar")}</Link>
           </Button>
-          <Button asChild className="bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-500/20 transition-all hover:scale-105 active:scale-95">
+          <Button asChild className="bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-500/20 transition-all hover:scale-105 active:scale-95 whitespace-nowrap px-3 text-xs sm:px-4 sm:text-sm">
             <Link to="/signup">Começar Gratuitamente</Link>
           </Button>
         </div>
