@@ -10,7 +10,8 @@ import {
   Globe, 
   ArrowRight,
   ShieldCheck,
-  CheckCircle2
+  CheckCircle2,
+  Check
 } from "lucide-react";
 import { useState, useEffect } from "react";
 
@@ -64,6 +65,67 @@ const FEATURES = [
 // ou sugerimos ao usuário subir os arquivos reais.
 const SCREENSHOTS = [
   { url: "/og-image.jpg", alt: "Painel BlogAI Pro" },
+];
+
+const PUBLIC_PLANS = [
+  {
+    name: "Gratuito",
+    description: "Para conhecer a plataforma",
+    price: "R$ 0",
+    features: [
+      "10 créditos (10 artigos)",
+      "Gerador de artigos com IA",
+      "SEO básico",
+      "1 blog conectado",
+    ],
+    cta: "Começar gratuitamente",
+    to: "/signup" as const,
+    badge: null,
+    cardClassName: "border-border bg-card text-card-foreground",
+    mutedClassName: "text-muted-foreground",
+    buttonClassName:
+      "border-violet-600 bg-transparent text-violet-700 hover:bg-violet-50 hover:text-violet-700",
+    buttonVariant: "outline" as const,
+  },
+  {
+    name: "Pro",
+    description: "Para blogueiros que publicam com frequência",
+    price: "R$ 49",
+    features: [
+      "150 créditos (150 artigos)",
+      "Tudo do plano Gratuito",
+      "SEO avançado",
+      "Publicação automática",
+      "Suporte por e-mail",
+    ],
+    cta: "Assinar o Pro",
+    to: "/pricing" as const,
+    badge: "MAIS POPULAR",
+    cardClassName:
+      "border-transparent bg-gradient-to-br from-violet-600 to-blue-600 text-white shadow-xl shadow-violet-500/25",
+    mutedClassName: "text-white/85",
+    buttonClassName: "bg-white text-violet-700 hover:bg-white/90 hover:text-violet-700",
+    buttonVariant: "default" as const,
+  },
+  {
+    name: "Premium",
+    description: "Para profissionais e agências",
+    price: "R$ 129",
+    features: [
+      "Créditos ilimitados",
+      "Tudo do plano Pro",
+      "Múltiplos blogs",
+      "Suporte prioritário",
+      "Acesso antecipado a novos recursos",
+    ],
+    cta: "Assinar o Premium",
+    to: "/pricing" as const,
+    badge: "MAIS COMPLETO",
+    cardClassName: "border-slate-800 bg-slate-950 text-white shadow-xl shadow-slate-950/20",
+    mutedClassName: "text-white/80",
+    buttonClassName: "bg-yellow-400 text-yellow-950 hover:bg-yellow-300 hover:text-yellow-950",
+    buttonVariant: "default" as const,
+  },
 ];
 
 function ProfessionalLandingPage() {
@@ -210,6 +272,76 @@ function ProfessionalLandingPage() {
             ))}
           </div>
         </div>
+
+        {/* Planos */}
+        <section className="mx-auto mt-32 max-w-6xl text-left" aria-labelledby="planos-title">
+          <div className="mx-auto max-w-3xl space-y-4 text-center">
+            <div className="inline-flex items-center gap-2 rounded-full border border-violet-200 bg-violet-50 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-violet-700">
+              Planos
+            </div>
+            <h2 id="planos-title" className="font-display text-3xl font-extrabold tracking-tight md:text-5xl">
+              Escolha o plano ideal
+            </h2>
+            <p className="text-muted-foreground">Cancele quando quiser. Sem taxas escondidas.</p>
+            <p className="text-sm text-muted-foreground">
+              Créditos são o saldo usado para gerar artigos: 10 créditos = 10 artigos e 150 créditos =
+              150 artigos; no Premium, ilimitados.
+            </p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 items-stretch gap-6 md:grid-cols-3">
+            {PUBLIC_PLANS.map((plan) => (
+              <article
+                key={plan.name}
+                className={`flex h-full flex-col rounded-3xl border p-6 text-left ${plan.cardClassName}`}
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="font-display text-xl font-extrabold uppercase tracking-wide">
+                    {plan.name}
+                  </h3>
+                  {plan.badge && (
+                    <span
+                      className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-extrabold tracking-wide ${
+                        plan.name === "Premium"
+                          ? "bg-yellow-400 text-yellow-950"
+                          : "bg-white text-violet-700"
+                      }`}
+                    >
+                      {plan.badge}
+                    </span>
+                  )}
+                </div>
+                <p className={`mt-2 min-h-10 text-sm ${plan.mutedClassName}`}>{plan.description}</p>
+                <div className="mt-5 flex items-end gap-1">
+                  <span className="font-display text-4xl font-extrabold tracking-tight">{plan.price}</span>
+                  <span className={`mb-1 text-sm ${plan.mutedClassName}`}>/mês</span>
+                </div>
+                <ul className="mt-6 flex-1 space-y-3">
+                  {plan.features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-2 text-sm">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+                <Button
+                  asChild
+                  variant={plan.buttonVariant}
+                  className={`mt-8 h-12 w-full rounded-full font-bold ${plan.buttonClassName}`}
+                >
+                  <Link to={plan.to}>{plan.cta}</Link>
+                </Button>
+              </article>
+            ))}
+          </div>
+
+          <p className="mt-8 text-center text-sm text-muted-foreground">
+            Pagamento via Pix. Já tem conta?{" "}
+            <Link to="/login" className="font-semibold text-violet-700 underline-offset-4 hover:underline">
+              Entrar
+            </Link>
+          </p>
+        </section>
       </main>
 
       {/* Footer Profissional */}
