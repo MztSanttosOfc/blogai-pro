@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { useState, useEffect } from "react";
 
-const SITE_URL = "https://monzart.com.br";
+const SITE_URL = "https://app.monzart.com.br";
 
 export const Route = createFileRoute("/blogai-pro")({
   head: () => ({
@@ -128,7 +128,7 @@ const PUBLIC_PLANS = [
   },
 ];
 
-function ProfessionalLandingPage() {
+export function ProfessionalLandingPage() {
   const { t } = useTranslation();
   const [currentSlide, setCurrentSlide] = useState(0);
 
@@ -361,6 +361,7 @@ function ProfessionalLandingPage() {
               <Link to="/legal/cookies" className="text-sm text-muted-foreground hover:text-emerald-600 transition-colors">Cookies</Link>
               <Link to="/legal/sobre" className="text-sm text-muted-foreground hover:text-emerald-600 transition-colors">Sobre</Link>
               <Link to="/suporte" className="text-sm text-muted-foreground hover:text-emerald-600 transition-colors">Suporte</Link>
+              <a href="https://www.monzart.com.br/" className="text-sm text-muted-foreground hover:text-emerald-600 transition-colors">Conheça o Júnnior MonZart</a>
             </nav>
           </div>
           
