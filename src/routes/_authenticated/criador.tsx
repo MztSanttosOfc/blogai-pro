@@ -75,12 +75,12 @@ function CreatorPage() {
     ctaKey?: string;
   }> = [
     { name: "BlogAI Pro", roleKey: "blogaiPro", url: "https://monzart.com.br" },
-    { name: "Blog Monzart", roleKey: "blog", url: "https://blog.monzart.com.br" },
+    { name: "Blog Monzart", roleKey: "blog", url: "https://www.monzart.com.br" },
     { name: "DivPen", roleKey: "divpen", url: "https://divpen.monzart.com.br/" },
     {
       name: "Ferramentas Gratuitas",
       roleKey: "tools",
-      url: "https://blog.monzart.com.br/p/28-ferramentas-gratuitas-para.html",
+      url: "https://www.monzart.com.br/p/28-ferramentas-gratuitas-para.html",
     },
     {
       name: "Plugin Oficial do BlogAI Pro",
@@ -92,15 +92,15 @@ function CreatorPage() {
 
   const socials = [
     { labelKey: "site", href: "https://monzart.com.br", icon: Globe },
-    { labelKey: "blog", href: "https://blog.monzart.com.br", icon: FileText },
+    { labelKey: "blog", href: "https://www.monzart.com.br", icon: FileText },
     {
       labelKey: "mediaKit",
-      href: "https://blog.monzart.com.br/p/media-kit-monzart-santtos.html",
+      href: "https://www.monzart.com.br/p/media-kit-monzart-santtos.html",
       icon: ExternalLink,
     },
     {
       labelKey: "contact",
-      href: "https://blog.monzart.com.br/p/contato_01435481532.html",
+      href: "https://www.monzart.com.br/p/contato_01435481532.html",
       icon: Mail,
     },
     { label: "Instagram", href: "https://www.instagram.com/mzt.santtos.ofc", icon: Instagram },
@@ -142,13 +142,13 @@ function CreatorPage() {
             <p className="text-base text-white/80 md:text-lg">{t("hero.description")}</p>
             <div className="flex flex-wrap justify-center gap-2 md:justify-start">
               <Button asChild variant="hero" size="lg">
-                <a href="https://blog.monzart.com.br" target="_blank" rel="noreferrer">
+                <a href="https://www.monzart.com.br" target="_blank" rel="noreferrer">
                   <Globe className="h-4 w-4" /> {t("hero.visitSite")}
                 </a>
               </Button>
               <Button asChild variant="secondary" size="lg">
                 <a
-                  href="https://blog.monzart.com.br/p/media-kit-monzart-santtos.html"
+                  href="https://www.monzart.com.br/p/media-kit-monzart-santtos.html"
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -157,7 +157,7 @@ function CreatorPage() {
               </Button>
               <Button asChild variant="outline" size="lg">
                 <a
-                  href="https://blog.monzart.com.br/p/contato_01435481532.html"
+                  href="https://www.monzart.com.br/p/contato_01435481532.html"
                   target="_blank"
                   rel="noreferrer"
                 >

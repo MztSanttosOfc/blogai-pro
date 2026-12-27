@@ -24,38 +24,38 @@ const PRODUCT_COPY: Record<
     name: "JM Templates Pro",
     blurb:
       "Compra única, sem assinatura e sem créditos: pague, receba o JM Templates Pro sem o crédito no rodapé, com todas as alterações liberadas e suporte de instalação.",
-    freeUrl: "https://blog.monzart.com.br/2026/12/template-monzart-v1-para-blogger.html",
+    freeUrl: "https://www.monzart.com.br/2026/12/template-monzart-v1-para-blogger.html",
   },
   titas: {
     name: "Jovens Titãs Template Pro",
     blurb:
       "Compra única, sem assinatura e sem créditos: pague, receba o template Jovens Titãs completo para Blogger, com todas as alterações liberadas e suporte de instalação.",
     freeUrl:
-      "https://blog.monzart.com.br/2026/12/jovens-titas-template-pro-para-blogger.html",
+      "https://www.monzart.com.br/2026/12/jovens-titas-template-pro-para-blogger.html",
   },
   kawaii: {
     name: "Kawaii/Goodies Template Pro",
     blurb:
       "Compra única, sem assinatura e sem créditos: pague, receba o template Kawaii/Goodies completo para Blogger, sem a trava de crédito da versão grátis e com todas as alterações liberadas.",
-    freeUrl: "https://blog.monzart.com.br/",
+    freeUrl: "https://www.monzart.com.br/",
   },
   cidadehoje: {
     name: "CidadeHoje Template Pro",
     blurb:
       "Compra única, sem assinatura e sem créditos: pague, receba o template CidadeHoje de Notícias/Magazine completo para Blogger, sem a trava de crédito da versão grátis e com todas as alterações liberadas.",
-    freeUrl: "https://blog.monzart.com.br/",
+    freeUrl: "https://www.monzart.com.br/",
   },
   lojaviva: {
     name: "LojaViva Template Pro",
     blurb:
       "Compra única, sem assinatura e sem créditos: pague, receba o template LojaViva de loja online para Blogger, sem a trava de crédito da versão grátis, com vitrine, carrinho e finalização do pedido pelo WhatsApp.",
-    freeUrl: "https://blog.monzart.com.br/2026/12/lojaviva-template-para-blogger-loja-com.html",
+    freeUrl: "https://www.monzart.com.br/2026/12/lojaviva-template-para-blogger-loja-com.html",
   },
   saborcasa: {
     name: "SaborCasa Template Pro",
     blurb:
       "Compra única, sem assinatura e sem créditos: pague, receba o template SaborCasa de receitas para Blogger, sem a trava de crédito da versão grátis, com cards de tempo e porções, ingredientes clicáveis e imprimir receita.",
-    freeUrl: "https://blog.monzart.com.br/2026/12/saborcasa-template-pro-para-blogger.html",
+    freeUrl: "https://www.monzart.com.br/2026/12/saborcasa-template-pro-para-blogger.html",
   },
 };
 

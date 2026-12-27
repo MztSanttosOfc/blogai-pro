@@ -45,7 +45,7 @@ function legacyBlogRedirect(request: Request): Response | null {
   const isLegacyPost = /^\/\d{4}\/\d{2}\/[^/]+\.html$/.test(url.pathname);
   if (!isLegacyPage && !isLegacyPost) return null;
   return Response.redirect(
-    `https://blog.monzart.com.br${url.pathname}${url.search}`,
+    `https://www.monzart.com.br${url.pathname}${url.search}`,
     301,
   );
 }
