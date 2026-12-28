@@ -144,7 +144,7 @@ export function ProfessionalLandingPage() {
       atual += (alvo - atual) * 0.08;
       const p = atual;
       video.style.transform = `translateY(${-50 + p * 10}%) translateX(${-p * 4}vw) scale(${1 + p * 0.06})`;
-      video.style.opacity = String((window.innerWidth < 640 ? 0.8 : 0.95) - p * 0.35);
+      video.style.opacity = String((window.innerWidth < 640 ? 0.9 : 0.95) - p * 0.12);
       if (Math.abs(alvo - atual) > 0.0005) raf = requestAnimationFrame(desenha);
     };
     const aoRolar = () => {
@@ -187,6 +187,18 @@ export function ProfessionalLandingPage() {
         .mz-holo{animation:mz-float 5.5s ease-in-out infinite}
         .mz-grad{background:linear-gradient(90deg,#c4b5fd,#818cf8,#38bdf8);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:mz-shine 4s linear infinite}
         @media(prefers-reduced-motion:reduce){.mz-character,.mz-scan,.mz-particles,.mz-holo,.mz-grad{animation:none!important}.mz-character{transform:none}}
+        /* Seções abaixo do hero: escuras e translúcidas, personagem visível rolando */
+        .mz-below{color:#fff}
+        .mz-below h2,.mz-below h3,.mz-below h4,.mz-below summary{text-shadow:0 2px 18px rgba(0,0,0,.65)}
+        .mz-below .bg-card,.mz-below .bg-card\/50,.mz-below .bg-white{background:rgba(9,9,38,.60)!important;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+        .mz-below .bg-card\/30{background:rgba(5,5,26,.45)!important}
+        .mz-below .bg-muted,.mz-below .bg-violet-50,.mz-below .bg-violet-100{background:rgba(124,58,237,.22)!important}
+        .mz-below .text-muted-foreground{color:#cbd5e1!important}
+        .mz-below .text-card-foreground{color:#fff!important}
+        .mz-below .text-violet-700,.mz-below .text-violet-800{color:#c4b5fd!important}
+        .mz-below .text-emerald-600{color:#34d399!important}
+        .mz-below .border-border,.mz-below .border-border\/50,.mz-below .border-border\/40,.mz-below .border-border\/20,.mz-below .border-violet-200,.mz-below .border-violet-100{border-color:rgba(255,255,255,.14)!important}
+        .mz-below footer span{color:#fff}
       `}</style>
       <section className="relative z-10 overflow-hidden text-white">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(3,3,24,.88)_0%,rgba(3,3,24,.62)_42%,rgba(3,3,24,.94)_100%)] sm:bg-[linear-gradient(90deg,rgba(3,3,24,.96)_0%,rgba(5,5,32,.88)_38%,rgba(5,5,32,.28)_68%,rgba(5,5,32,.08)_100%),linear-gradient(0deg,rgba(3,3,24,.92),transparent_38%)]" />
@@ -268,7 +280,7 @@ export function ProfessionalLandingPage() {
       </main>
       </section>
 
-      <div className="relative z-10 bg-background/92 backdrop-blur-[2px]">
+      <div className="mz-below relative z-10 bg-[linear-gradient(180deg,rgba(5,5,26,.42)_0%,rgba(5,5,26,.58)_18%,rgba(5,5,26,.66)_100%)]">
       <main className="container mx-auto px-6 pb-24">
         {/* Features Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-16 max-w-6xl mx-auto">
