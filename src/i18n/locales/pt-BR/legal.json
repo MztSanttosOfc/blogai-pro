@@ -86,7 +86,7 @@
       },
       {
         "q": "Quais formas de pagamento são aceitas?",
-        "a": "Pix em reais (SyncPay) e cartão internacional em dólar (Stripe)."
+        "a": "Pix em reais, processado pela SyncPay, em pagamento único pelo período do plano e sem renovação automática. É o meio oferecido no checkout atualmente."
       },
       {
         "q": "Como cancelo minha assinatura?",

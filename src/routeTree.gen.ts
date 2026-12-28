@@ -77,6 +77,8 @@ import { Route as ApiV1ApiKeysIdRouteImport } from './routes/api/v1/api-keys/$id
 import { Route as ApiPublicWebhooksSyncpayRouteImport } from './routes/api/public/webhooks/syncpay'
 import { Route as ApiPublicWebhooksStripeRouteImport } from './routes/api/public/webhooks/stripe'
 import { Route as ApiPublicHooksPublishScheduledRouteImport } from './routes/api/public/hooks/publish-scheduled'
+import { Route as ApiPublicHooksActivationReminderRouteImport } from './routes/api/public/hooks/activation-reminder'
+import { Route as ApiPublicActivationReminderOptOutRouteImport } from './routes/api/public/activation-reminder/opt-out'
 
 const SuporteRoute = SuporteRouteImport.update({
   id: '/suporte',
@@ -431,6 +433,18 @@ const ApiPublicHooksPublishScheduledRoute =
     path: '/api/public/hooks/publish-scheduled',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicHooksActivationReminderRoute =
+  ApiPublicHooksActivationReminderRouteImport.update({
+    id: '/api/public/hooks/activation-reminder',
+    path: '/api/public/hooks/activation-reminder',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicActivationReminderOptOutRoute =
+  ApiPublicActivationReminderOptOutRouteImport.update({
+    id: '/api/public/activation-reminder/opt-out',
+    path: '/api/public/activation-reminder/opt-out',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -476,6 +490,8 @@ export interface FileRoutesByFullPath {
   '/api/v1/health': typeof ApiV1HealthRoute
   '/api/v1/logs': typeof ApiV1LogsRoute
   '/api/v1/openapi.json': typeof ApiV1OpenapiDotjsonRoute
+  '/api/public/activation-reminder/opt-out': typeof ApiPublicActivationReminderOptOutRoute
+  '/api/public/hooks/activation-reminder': typeof ApiPublicHooksActivationReminderRoute
   '/api/public/hooks/publish-scheduled': typeof ApiPublicHooksPublishScheduledRoute
   '/api/public/webhooks/stripe': typeof ApiPublicWebhooksStripeRoute
   '/api/public/webhooks/syncpay': typeof ApiPublicWebhooksSyncpayRoute
@@ -545,6 +561,8 @@ export interface FileRoutesByTo {
   '/api/v1/health': typeof ApiV1HealthRoute
   '/api/v1/logs': typeof ApiV1LogsRoute
   '/api/v1/openapi.json': typeof ApiV1OpenapiDotjsonRoute
+  '/api/public/activation-reminder/opt-out': typeof ApiPublicActivationReminderOptOutRoute
+  '/api/public/hooks/activation-reminder': typeof ApiPublicHooksActivationReminderRoute
   '/api/public/hooks/publish-scheduled': typeof ApiPublicHooksPublishScheduledRoute
   '/api/public/webhooks/stripe': typeof ApiPublicWebhooksStripeRoute
   '/api/public/webhooks/syncpay': typeof ApiPublicWebhooksSyncpayRoute
@@ -616,6 +634,8 @@ export interface FileRoutesById {
   '/api/v1/health': typeof ApiV1HealthRoute
   '/api/v1/logs': typeof ApiV1LogsRoute
   '/api/v1/openapi.json': typeof ApiV1OpenapiDotjsonRoute
+  '/api/public/activation-reminder/opt-out': typeof ApiPublicActivationReminderOptOutRoute
+  '/api/public/hooks/activation-reminder': typeof ApiPublicHooksActivationReminderRoute
   '/api/public/hooks/publish-scheduled': typeof ApiPublicHooksPublishScheduledRoute
   '/api/public/webhooks/stripe': typeof ApiPublicWebhooksStripeRoute
   '/api/public/webhooks/syncpay': typeof ApiPublicWebhooksSyncpayRoute
@@ -687,6 +707,8 @@ export interface FileRouteTypes {
     | '/api/v1/health'
     | '/api/v1/logs'
     | '/api/v1/openapi.json'
+    | '/api/public/activation-reminder/opt-out'
+    | '/api/public/hooks/activation-reminder'
     | '/api/public/hooks/publish-scheduled'
     | '/api/public/webhooks/stripe'
     | '/api/public/webhooks/syncpay'
@@ -756,6 +778,8 @@ export interface FileRouteTypes {
     | '/api/v1/health'
     | '/api/v1/logs'
     | '/api/v1/openapi.json'
+    | '/api/public/activation-reminder/opt-out'
+    | '/api/public/hooks/activation-reminder'
     | '/api/public/hooks/publish-scheduled'
     | '/api/public/webhooks/stripe'
     | '/api/public/webhooks/syncpay'
@@ -826,6 +850,8 @@ export interface FileRouteTypes {
     | '/api/v1/health'
     | '/api/v1/logs'
     | '/api/v1/openapi.json'
+    | '/api/public/activation-reminder/opt-out'
+    | '/api/public/hooks/activation-reminder'
     | '/api/public/hooks/publish-scheduled'
     | '/api/public/webhooks/stripe'
     | '/api/public/webhooks/syncpay'
@@ -866,6 +892,8 @@ export interface RootRouteChildren {
   ApiV1HealthRoute: typeof ApiV1HealthRoute
   ApiV1LogsRoute: typeof ApiV1LogsRoute
   ApiV1OpenapiDotjsonRoute: typeof ApiV1OpenapiDotjsonRoute
+  ApiPublicActivationReminderOptOutRoute: typeof ApiPublicActivationReminderOptOutRoute
+  ApiPublicHooksActivationReminderRoute: typeof ApiPublicHooksActivationReminderRoute
   ApiPublicHooksPublishScheduledRoute: typeof ApiPublicHooksPublishScheduledRoute
   ApiPublicWebhooksStripeRoute: typeof ApiPublicWebhooksStripeRoute
   ApiPublicWebhooksSyncpayRoute: typeof ApiPublicWebhooksSyncpayRoute
@@ -1370,6 +1398,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicHooksPublishScheduledRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/hooks/activation-reminder': {
+      id: '/api/public/hooks/activation-reminder'
+      path: '/api/public/hooks/activation-reminder'
+      fullPath: '/api/public/hooks/activation-reminder'
+      preLoaderRoute: typeof ApiPublicHooksActivationReminderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/activation-reminder/opt-out': {
+      id: '/api/public/activation-reminder/opt-out'
+      path: '/api/public/activation-reminder/opt-out'
+      fullPath: '/api/public/activation-reminder/opt-out'
+      preLoaderRoute: typeof ApiPublicActivationReminderOptOutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -1485,6 +1527,9 @@ const rootRouteChildren: RootRouteChildren = {
   ApiV1HealthRoute: ApiV1HealthRoute,
   ApiV1LogsRoute: ApiV1LogsRoute,
   ApiV1OpenapiDotjsonRoute: ApiV1OpenapiDotjsonRoute,
+  ApiPublicActivationReminderOptOutRoute:
+    ApiPublicActivationReminderOptOutRoute,
+  ApiPublicHooksActivationReminderRoute: ApiPublicHooksActivationReminderRoute,
   ApiPublicHooksPublishScheduledRoute: ApiPublicHooksPublishScheduledRoute,
   ApiPublicWebhooksStripeRoute: ApiPublicWebhooksStripeRoute,
   ApiPublicWebhooksSyncpayRoute: ApiPublicWebhooksSyncpayRoute,

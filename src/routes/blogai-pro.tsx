@@ -14,6 +14,7 @@ import {
   Check
 } from "lucide-react";
 import { useState, useEffect } from "react";
+import { APP_INFO } from "@/lib/app-info";
 
 const SITE_URL = "https://app.monzart.com.br";
 
@@ -471,7 +472,7 @@ export function ProfessionalLandingPage() {
               },
               {
                 q: "Posso cancelar?",
-                a: "Sim, a qualquer momento em Financeiro. Como o Pix não renova automaticamente, cancelar registra que você não quer renovar: o acesso continua até o fim do período já pago e depois a conta volta ao plano gratuito, sem reembolso proporcional, salvo exigência legal. No Brasil, o direito de arrependimento em até 7 dias vale conforme o Código de Defesa do Consumidor, desde que não haja consumo relevante de créditos.",
+                a: "Sim, a qualquer momento em Financeiro. Como o Pix não renova automaticamente, cancelar registra que você não quer renovar: o acesso continua até o fim do período já pago e depois a conta volta ao plano gratuito, sem reembolso proporcional, salvo exigência legal. No Brasil, o direito de arrependimento em até 7 dias corridos vale conforme o Código de Defesa do Consumidor: com até 3 créditos do plano usados (1 artigo simples = 1 crédito; no Pro, 1 artigo com imagens = 3 créditos), o reembolso é integral; acima de 3 créditos, o pedido é analisado caso a caso e pode haver desconto proporcional, sem garantia de reembolso integral.",
               },
               {
                 q: "O artigo já sai pronto para publicar?",
@@ -483,7 +484,7 @@ export function ProfessionalLandingPage() {
               },
               {
                 q: "Como falo com o suporte?",
-                a: "Pela Central de Suporte dentro da ferramenta ou pelo e-mail junnior.monzart.santtos1997@gmail.com. Respondemos em até 48 horas úteis.",
+                a: `Pela Central de Suporte dentro da ferramenta ou pelo e-mail ${APP_INFO.supportEmail}. Respondemos em até 48 horas úteis.`,
               },
             ].map((item, i) => (
               <details

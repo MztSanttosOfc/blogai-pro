@@ -1,9 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useServerFn } from "@tanstack/react-start";
-import { Check, Info, Loader2 } from "lucide-react";
-import { toast } from "sonner";
+import { Check, Info } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -13,7 +11,6 @@ import { useCurrency } from "@/hooks/use-currency";
 import { PLANS } from "@/lib/constants";
 import { PixCheckoutDialog } from "@/components/PixCheckoutDialog";
 import { CurrencySwitcher } from "@/components/CurrencySwitcher";
-import { createStripeCheckout } from "@/lib/payments-stripe.functions";
 
 export const Route = createFileRoute("/_authenticated/pricing")({
   head: () => ({
@@ -27,24 +24,11 @@ function PricingPage() {
   const { profile } = useAuth();
   const { currency } = useCurrency();
   const isUSD = currency === "USD";
-  const startStripe = useServerFn(createStripeCheckout);
-  const [stripeLoading, setStripeLoading] = useState<string | null>(null);
   const [checkout, setCheckout] = useState<{
     planId: "pro" | "premium" | "teste";
     name: string;
     price: string;
   } | null>(null);
-
-  const handleStripe = async (planId: "pro" | "premium" | "teste") => {
-    setStripeLoading(planId);
-    try {
-      const res = await startStripe({ data: { planId } });
-      window.location.href = res.url;
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Falha ao iniciar checkout.");
-      setStripeLoading(null);
-    }
-  };
 
   return (
     <div className="mx-auto max-w-5xl space-y-8">
@@ -62,10 +46,7 @@ function PricingPage() {
           role="status"
         >
           <Info className="mt-0.5 h-4 w-4 shrink-0" />
-          <p>
-            International payments are processed securely by Stripe in USD.
-            Brazilian customers continue paying in BRL via Pix.
-          </p>
+          <p>{t("usdNotice")}</p>
         </div>
       )}
 
@@ -73,8 +54,7 @@ function PricingPage() {
         {PLANS.map((plan) => {
           const current = profile?.plan === plan.id;
           const isPaid = plan.id === "pro" || plan.id === "premium";
-          const usdLabel =
-            plan.id === "pro" ? "$9.90" : plan.id === "premium" ? "$24.90" : "$0";
+          const usdLabel = plan.id === "pro" ? "$9.90" : plan.id === "premium" ? "$24.90" : "$0";
           const usdPeriod = "/mo";
           const priceDisplay = isUSD ? usdLabel : plan.price;
           const periodDisplay = isUSD ? usdPeriod : plan.period;
@@ -113,38 +93,25 @@ function PricingPage() {
               <Button
                 variant={plan.highlight ? "hero" : "outline"}
                 className="mt-6 w-full"
-                disabled={current || !isPaid || stripeLoading === plan.id}
+                disabled={current || !isPaid}
                 onClick={() => {
                   if (current || !isPaid) return;
                   const id = plan.id as "pro" | "premium";
-                  if (isUSD) {
-                    void handleStripe(id);
-                  } else {
-                    setCheckout({
-                      planId: id,
-                      name: plan.name,
-                      price: `${plan.price}${plan.period}`,
-                    });
-                  }
+                  // USD é só visualização por enquanto ("em breve"): a
+                  // compra oferecida no checkout é Pix em reais (SyncPay).
+                  setCheckout({
+                    planId: id,
+                    name: plan.name,
+                    price: `${plan.price}${plan.period}`,
+                  });
                 }}
               >
-                {current ? (
-                  t("currentPlan")
-                ) : stripeLoading === plan.id ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Redirecting…
-                  </>
-                ) : isPaid ? (
-                  t("subscribe")
-                ) : (
-                  t("freePlan")
-                )}
+                {current ? t("currentPlan") : isPaid ? t("subscribe") : t("freePlan")}
               </Button>
             </Card>
           );
         })}
       </div>
-
 
       {!isUSD && (
         <div className="rounded-xl border border-dashed border-muted-foreground/30 bg-muted/30 p-4 text-center">
