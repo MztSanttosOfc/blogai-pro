@@ -52,12 +52,13 @@ function DashboardPage() {
     navigate({ to: "/generate", search: tema ? { tema } : {} });
   };
 
-  const { data: articles = [] } = useQuery({
+  const { data: articles = [], isLoading: articlesLoading, isSuccess: articlesLoaded } = useQuery({
     queryKey: ["articles", user?.id],
     queryFn: async () => {
       const { data } = await supabase
         .from("articles")
         .select("id, title, status, created_at, keyword")
+        .eq("user_id", user!.id)
         .order("created_at", { ascending: false });
       return data ?? [];
     },
@@ -65,7 +66,7 @@ function DashboardPage() {
   });
 
   const total = articles.length;
-  const showOnboarding = total === 0 && !onboardingSkipped;
+  const showOnboarding = articlesLoaded && total === 0 && !onboardingSkipped;
   const onboardingSteps = t("onboarding.steps", { returnObjects: true }) as Array<{
     title: string;
     text: string;
@@ -86,17 +87,17 @@ function DashboardPage() {
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label={t("stats.generated")} value={total} icon={FileText} accent="primary" />
-        <StatCard label={t("stats.published")} value={published} icon={Send} accent="success" />
+        <StatCard label={t("stats.generated")} value={articlesLoading ? "…" : total} icon={FileText} accent="primary" />
+        <StatCard label={t("stats.published")} value={articlesLoading ? "…" : published} icon={Send} accent="success" />
         <StatCard
           label={t("stats.credits")}
-          value={isUnlimited ? "∞" : (profile?.credits ?? 0)}
+          value={!profile ? "…" : isUnlimited ? "∞" : profile.credits}
           icon={Coins}
           accent="warning"
         />
         <StatCard
           label={t("stats.plan")}
-          value={PLAN_LABELS[profile?.plan ?? "free"]}
+          value={profile ? PLAN_LABELS[profile.plan] : "…"}
           icon={Crown}
           accent="chart"
         />
@@ -208,7 +209,9 @@ function DashboardPage() {
             <Link to="/library">{t("recent.viewAll")}</Link>
           </Button>
         </div>
-        {articles.length === 0 ? (
+        {articlesLoading ? (
+          <Card className="p-10 text-center text-sm text-muted-foreground">…</Card>
+        ) : articles.length === 0 ? (
           <Card className="flex flex-col items-center gap-3 p-10 text-center">
             <FileText className="h-10 w-10 text-muted-foreground/50" />
             <p className="text-sm text-muted-foreground">{t("recent.emptyText")}</p>

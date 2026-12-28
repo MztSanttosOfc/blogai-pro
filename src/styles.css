@@ -330,3 +330,6 @@
   border: 1px solid var(--color-border);
   padding: 0.5rem;
 }
+
+/* Auditoria 28/12: sem rolagem horizontal no celular */
+html, body { overflow-x: clip; max-width: 100%; }

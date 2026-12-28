@@ -31,6 +31,7 @@
     "selectBlog": "Select a blog in Connections.",
     "published": "Published to Blogger!",
     "publishError": "Failed to publish.",
+    "deleted": "Article deleted.",
     "copied": "Content copied."
   },
   "detail": {

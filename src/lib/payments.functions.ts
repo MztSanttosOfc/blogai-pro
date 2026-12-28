@@ -50,6 +50,17 @@ export const createPixPayment = createServerFn({ method: "POST" })
     const origin = new URL(getRequestUrl()).origin;
     const webhookUrl = `${origin}/api/public/webhooks/syncpay`;
 
+    if (data.planId === "teste") {
+      const { data: roleRows } = await supabaseAdmin
+        .from("user_roles")
+        .select("role")
+        .eq("user_id", userId);
+      const isAdmin = (roleRows ?? []).some(
+        (r) => r.role === "owner" || r.role === "admin",
+      );
+      if (!isAdmin) throw new Error("Plano inválido para pagamento.");
+    }
+
     if (data.billingChoice === "automatic") {
       if (data.planId === "teste") {
         throw new Error("Renovação automática vale para os planos Pro e Premium.");

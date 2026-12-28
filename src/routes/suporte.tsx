@@ -98,6 +98,12 @@ function PublicSupportPage() {
         </Card>
       </div>
 
+      <footer className="flex flex-wrap justify-center gap-x-4 gap-y-2 border-t border-border pt-6 text-xs text-muted-foreground">
+        <Link to="/legal" className="hover:text-foreground">Legal</Link>
+        <Link to="/legal/termos" className="hover:text-foreground">Termos de Uso</Link>
+        <Link to="/legal/privacidade" className="hover:text-foreground">Privacidade</Link>
+      </footer>
+
       <div className="pt-8 text-center">
         <Button asChild variant="ghost">
           <Link to="/" className="gap-2">

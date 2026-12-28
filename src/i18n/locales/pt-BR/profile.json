@@ -41,6 +41,7 @@
     "lastAccess": "Último acesso",
     "subscriptionStatus": "Status da assinatura",
     "renewsOn": "Renova em {{date}}",
+    "validUntil": "Válido até {{date}}",
     "statusActive": "Ativa",
     "statusTrialing": "Período de teste",
     "statusCanceled": "Cancelada",
