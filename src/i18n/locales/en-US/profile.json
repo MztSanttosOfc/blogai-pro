@@ -41,6 +41,7 @@
     "lastAccess": "Last access",
     "subscriptionStatus": "Subscription status",
     "renewsOn": "Renews on {{date}}",
+    "validUntil": "Valid until {{date}}",
     "statusActive": "Active",
     "statusTrialing": "Trial period",
     "statusCanceled": "Canceled",

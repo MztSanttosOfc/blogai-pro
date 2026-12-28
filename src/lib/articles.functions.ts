@@ -322,45 +322,56 @@ export const analyzeTopic = createServerFn({ method: "POST" })
       `  "strategy": "estratégia recomendada de ranqueamento em 1-3 frases"\n` +
       `}`;
 
-    let response: Response;
-    try {
-      response = await fetch(GEMINI_CHAT_COMPLETIONS_URL, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          model: geminiTextModel(),
-          messages: [
-            { role: "system", content: systemPrompt },
-            { role: "user", content: userPrompt },
-          ],
-          max_tokens: 4000,
-          temperature: 0.6,
-          response_format: { type: "json_object" },
-        }),
-      });
-    } catch (err) {
-      console.error("[topic-ai:network-error]", err);
-      throw new Error("Falha de conexão com o serviço de IA. Tente novamente.");
+    // Análise com tentativas: timeout por tentativa e retry em erro
+    // transitório (rede, 429, 5xx, resposta vazia/inválida) para o modo
+    // Inteligente/Automático não morrer numa falha passageira da IA.
+    let obj: Record<string, unknown> | null = null;
+    let lastError: Error | null = null;
+    for (let attempt = 0; attempt < 3 && !obj; attempt++) {
+      if (attempt > 0) await new Promise((r) => setTimeout(r, 1500 * attempt));
+      try {
+        const response = await fetch(GEMINI_CHAT_COMPLETIONS_URL, {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${apiKey}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            model: geminiTextModel(),
+            messages: [
+              { role: "system", content: systemPrompt },
+              { role: "user", content: userPrompt },
+            ],
+            max_tokens: 2500,
+            temperature: 0.6,
+            response_format: { type: "json_object" },
+          }),
+          signal: AbortSignal.timeout(45000),
+        });
+        if (response.status === 402) {
+          throw new Error("Limite ou créditos da API do Gemini esgotados. Verifique a conta do Google AI Studio.");
+        }
+        if (!response.ok) {
+          const errText = await response.text().catch(() => "");
+          console.error("[topic-ai:gemini-error]", { status: response.status, errText, attempt });
+          throw new Error(
+            response.status === 429
+              ? "Limite de requisições atingido. Tente novamente em instantes."
+              : "Falha ao analisar o tema. Tente novamente.",
+          );
+        }
+        const completion = await response.json();
+        const raw: string = completion?.choices?.[0]?.message?.content ?? "";
+        if (!raw.trim()) throw new Error("A IA não retornou a análise. Tente novamente.");
+        obj = parseJsonObject(raw);
+      } catch (err) {
+        lastError = err instanceof Error ? err : new Error("Falha ao analisar o tema. Tente novamente.");
+        console.error("[topic-ai:attempt-error]", { attempt, message: lastError.message });
+        if (lastError.message.includes("créditos da API do Gemini")) throw lastError;
+      }
     }
+    if (!obj) throw lastError ?? new Error("Falha ao analisar o tema. Tente novamente.");
 
-    if (response.status === 429)
-      throw new Error("Limite de requisições atingido. Tente novamente em instantes.");
-    if (response.status === 402)
-      throw new Error("Limite ou créditos da API do Gemini esgotados. Verifique a conta do Google AI Studio.");
-    if (!response.ok) {
-      const errText = await response.text().catch(() => "");
-      console.error("[topic-ai:gemini-error]", { status: response.status, errText });
-      throw new Error("Falha ao analisar o tema. Tente novamente.");
-    }
-
-    const completion = await response.json();
-    const raw: string = completion?.choices?.[0]?.message?.content ?? "";
-    if (!raw.trim()) throw new Error("A IA não retornou a análise. Tente novamente.");
-
-    const obj = parseJsonObject(raw);
 
     const wc = Number(obj.recommendedWordCount);
     const analysis: TopicAnalysis = {

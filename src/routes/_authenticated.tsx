@@ -1,4 +1,4 @@
-import { createFileRoute, Outlet, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, useNavigate } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
@@ -40,8 +40,14 @@ function AuthenticatedLayout() {
               <BrandLogo withText={false} />
             </div>
           </header>
-          <main className="flex-1 p-4 md:p-8">
+          <main className="min-w-0 flex-1 overflow-x-clip p-4 md:p-8">
             <Outlet />
+            <footer className="mt-10 flex flex-wrap gap-x-4 gap-y-2 border-t border-border pt-4 text-xs text-muted-foreground">
+              <Link to="/legal" className="hover:text-foreground">Legal</Link>
+              <Link to="/legal/termos" className="hover:text-foreground">Termos de Uso</Link>
+              <Link to="/legal/privacidade" className="hover:text-foreground">Privacidade</Link>
+              <Link to="/suporte" className="hover:text-foreground">Suporte</Link>
+            </footer>
           </main>
         </div>
       </div>

@@ -21,7 +21,7 @@ export const Route = createFileRoute("/_authenticated/pricing")({
 
 function PricingPage() {
   const { t } = useTranslation("pricing");
-  const { profile } = useAuth();
+  const { profile, isAdmin } = useAuth();
   const { currency } = useCurrency();
   const isUSD = currency === "USD";
   const [checkout, setCheckout] = useState<{
@@ -113,7 +113,7 @@ function PricingPage() {
         })}
       </div>
 
-      {!isUSD && (
+      {!isUSD && isAdmin && (
         <div className="rounded-xl border border-dashed border-muted-foreground/30 bg-muted/30 p-4 text-center">
           <p className="text-sm font-medium">{t("testTitle")}</p>
           <p className="mt-1 text-xs text-muted-foreground">{t("testHint")}</p>
