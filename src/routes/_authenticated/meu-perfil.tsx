@@ -105,6 +105,7 @@ function MyProfilePage() {
   const [emailLoading, setEmailLoading] = useState(false);
 
   const [bloggerConnected, setBloggerConnected] = useState<boolean | null>(null);
+  const [wordpressConnected, setWordpressConnected] = useState<boolean | null>(null);
   const [subscription, setSubscription] = useState<{
     status: string;
     current_period_end: string | null;
@@ -128,15 +129,21 @@ function MyProfilePage() {
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const [{ data: bc }, { data: sub }] = await Promise.all([
+      const [{ data: bc }, { data: sub }, { data: wpKeys }] = await Promise.all([
         supabase.from("blogger_connections").select("id").maybeSingle(),
         supabase
           .from("subscriptions")
           .select("status, current_period_end, billing_method, syncpay_subscription_id")
           .maybeSingle(),
+        supabase
+          .from("api_keys")
+          .select("id")
+          .is("revoked_at", null)
+          .limit(1),
       ]);
       if (cancelled) return;
       setBloggerConnected(!!bc);
+      setWordpressConnected(!!wpKeys && wpKeys.length > 0);
       setSubscription((sub as { status: string; current_period_end: string | null; billing_method?: string | null; syncpay_subscription_id?: string | null } | null) ?? null);
     })();
     return () => {
@@ -636,9 +643,17 @@ function MyProfilePage() {
                 icon={<Newspaper className="h-5 w-5" />}
                 title={t("integrations.wordpress")}
                 description={t("integrations.wordpressDesc")}
-                status="coming-soon"
+                status={
+                  wordpressConnected === null
+                    ? "loading"
+                    : wordpressConnected
+                      ? "connected"
+                      : "disconnected"
+                }
                 connectedLabel={t("integrations.connected")}
-                disconnectedLabel={t("integrations.comingSoon")}
+                disconnectedLabel={t("integrations.disconnected")}
+                manageHref="/conectar-wordpress"
+                manageLabel={t("integrations.manage")}
               />
             </div>
           </Card>

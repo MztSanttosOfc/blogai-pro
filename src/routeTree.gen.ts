@@ -21,6 +21,7 @@ import { Route as LegalTermosRouteImport } from './routes/legal.termos'
 import { Route as LegalSobreRouteImport } from './routes/legal.sobre'
 import { Route as LegalPrivacidadeRouteImport } from './routes/legal.privacidade'
 import { Route as LegalCookiesRouteImport } from './routes/legal.cookies'
+import { Route as DownloadsBlogaiProDotzipRouteImport } from './routes/downloads/blogai-pro[.]zip'
 import { Route as AuthenticatedVerificarBlogRouteImport } from './routes/_authenticated/verificar-blog'
 import { Route as AuthenticatedTemplatesRouteImport } from './routes/_authenticated/templates'
 import { Route as AuthenticatedRecompensasRouteImport } from './routes/_authenticated/recompensas'
@@ -39,6 +40,7 @@ import { Route as AuthenticatedDashboardRouteImport } from './routes/_authentica
 import { Route as AuthenticatedCriadorRouteImport } from './routes/_authenticated/criador'
 import { Route as AuthenticatedConvitesRouteImport } from './routes/_authenticated/convites'
 import { Route as AuthenticatedConnectionsRouteImport } from './routes/_authenticated/connections'
+import { Route as AuthenticatedConectarWordpressRouteImport } from './routes/_authenticated/conectar-wordpress'
 import { Route as AuthenticatedClustersRouteImport } from './routes/_authenticated/clusters'
 import { Route as AuthenticatedAtualizacoesRouteImport } from './routes/_authenticated/atualizacoes'
 import { Route as AuthenticatedAnalyticsRouteImport } from './routes/_authenticated/analytics'
@@ -139,6 +141,12 @@ const LegalCookiesRoute = LegalCookiesRouteImport.update({
   path: '/cookies',
   getParentRoute: () => LegalRoute,
 } as any)
+const DownloadsBlogaiProDotzipRoute =
+  DownloadsBlogaiProDotzipRouteImport.update({
+    id: '/downloads/blogai-pro.zip',
+    path: '/downloads/blogai-pro.zip',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AuthenticatedVerificarBlogRoute =
   AuthenticatedVerificarBlogRouteImport.update({
     id: '/verificar-blog',
@@ -233,6 +241,12 @@ const AuthenticatedConnectionsRoute =
   AuthenticatedConnectionsRouteImport.update({
     id: '/connections',
     path: '/connections',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedConectarWordpressRoute =
+  AuthenticatedConectarWordpressRouteImport.update({
+    id: '/conectar-wordpress',
+    path: '/conectar-wordpress',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
 const AuthenticatedClustersRoute = AuthenticatedClustersRouteImport.update({
@@ -460,6 +474,7 @@ export interface FileRoutesByFullPath {
   '/analytics': typeof AuthenticatedAnalyticsRoute
   '/atualizacoes': typeof AuthenticatedAtualizacoesRoute
   '/clusters': typeof AuthenticatedClustersRoute
+  '/conectar-wordpress': typeof AuthenticatedConectarWordpressRoute
   '/connections': typeof AuthenticatedConnectionsRoute
   '/convites': typeof AuthenticatedConvitesRoute
   '/criador': typeof AuthenticatedCriadorRoute
@@ -478,6 +493,7 @@ export interface FileRoutesByFullPath {
   '/recompensas': typeof AuthenticatedRecompensasRoute
   '/templates': typeof AuthenticatedTemplatesRoute
   '/verificar-blog': typeof AuthenticatedVerificarBlogRoute
+  '/downloads/blogai-pro.zip': typeof DownloadsBlogaiProDotzipRoute
   '/legal/cookies': typeof LegalCookiesRoute
   '/legal/privacidade': typeof LegalPrivacidadeRoute
   '/legal/sobre': typeof LegalSobreRoute
@@ -531,6 +547,7 @@ export interface FileRoutesByTo {
   '/analytics': typeof AuthenticatedAnalyticsRoute
   '/atualizacoes': typeof AuthenticatedAtualizacoesRoute
   '/clusters': typeof AuthenticatedClustersRoute
+  '/conectar-wordpress': typeof AuthenticatedConectarWordpressRoute
   '/connections': typeof AuthenticatedConnectionsRoute
   '/convites': typeof AuthenticatedConvitesRoute
   '/criador': typeof AuthenticatedCriadorRoute
@@ -549,6 +566,7 @@ export interface FileRoutesByTo {
   '/recompensas': typeof AuthenticatedRecompensasRoute
   '/templates': typeof AuthenticatedTemplatesRoute
   '/verificar-blog': typeof AuthenticatedVerificarBlogRoute
+  '/downloads/blogai-pro.zip': typeof DownloadsBlogaiProDotzipRoute
   '/legal/cookies': typeof LegalCookiesRoute
   '/legal/privacidade': typeof LegalPrivacidadeRoute
   '/legal/sobre': typeof LegalSobreRoute
@@ -604,6 +622,7 @@ export interface FileRoutesById {
   '/_authenticated/analytics': typeof AuthenticatedAnalyticsRoute
   '/_authenticated/atualizacoes': typeof AuthenticatedAtualizacoesRoute
   '/_authenticated/clusters': typeof AuthenticatedClustersRoute
+  '/_authenticated/conectar-wordpress': typeof AuthenticatedConectarWordpressRoute
   '/_authenticated/connections': typeof AuthenticatedConnectionsRoute
   '/_authenticated/convites': typeof AuthenticatedConvitesRoute
   '/_authenticated/criador': typeof AuthenticatedCriadorRoute
@@ -622,6 +641,7 @@ export interface FileRoutesById {
   '/_authenticated/recompensas': typeof AuthenticatedRecompensasRoute
   '/_authenticated/templates': typeof AuthenticatedTemplatesRoute
   '/_authenticated/verificar-blog': typeof AuthenticatedVerificarBlogRoute
+  '/downloads/blogai-pro.zip': typeof DownloadsBlogaiProDotzipRoute
   '/legal/cookies': typeof LegalCookiesRoute
   '/legal/privacidade': typeof LegalPrivacidadeRoute
   '/legal/sobre': typeof LegalSobreRoute
@@ -677,6 +697,7 @@ export interface FileRouteTypes {
     | '/analytics'
     | '/atualizacoes'
     | '/clusters'
+    | '/conectar-wordpress'
     | '/connections'
     | '/convites'
     | '/criador'
@@ -695,6 +716,7 @@ export interface FileRouteTypes {
     | '/recompensas'
     | '/templates'
     | '/verificar-blog'
+    | '/downloads/blogai-pro.zip'
     | '/legal/cookies'
     | '/legal/privacidade'
     | '/legal/sobre'
@@ -748,6 +770,7 @@ export interface FileRouteTypes {
     | '/analytics'
     | '/atualizacoes'
     | '/clusters'
+    | '/conectar-wordpress'
     | '/connections'
     | '/convites'
     | '/criador'
@@ -766,6 +789,7 @@ export interface FileRouteTypes {
     | '/recompensas'
     | '/templates'
     | '/verificar-blog'
+    | '/downloads/blogai-pro.zip'
     | '/legal/cookies'
     | '/legal/privacidade'
     | '/legal/sobre'
@@ -820,6 +844,7 @@ export interface FileRouteTypes {
     | '/_authenticated/analytics'
     | '/_authenticated/atualizacoes'
     | '/_authenticated/clusters'
+    | '/_authenticated/conectar-wordpress'
     | '/_authenticated/connections'
     | '/_authenticated/convites'
     | '/_authenticated/criador'
@@ -838,6 +863,7 @@ export interface FileRouteTypes {
     | '/_authenticated/recompensas'
     | '/_authenticated/templates'
     | '/_authenticated/verificar-blog'
+    | '/downloads/blogai-pro.zip'
     | '/legal/cookies'
     | '/legal/privacidade'
     | '/legal/sobre'
@@ -887,6 +913,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   SignupRoute: typeof SignupRoute
   SuporteRoute: typeof SuporteRoute
+  DownloadsBlogaiProDotzipRoute: typeof DownloadsBlogaiProDotzipRoute
   ApiPublicAnalyticsRoute: typeof ApiPublicAnalyticsRoute
   ApiPublicLikesRoute: typeof ApiPublicLikesRoute
   ApiV1HealthRoute: typeof ApiV1HealthRoute
@@ -1005,6 +1032,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/legal/cookies'
       preLoaderRoute: typeof LegalCookiesRouteImport
       parentRoute: typeof LegalRoute
+    }
+    '/downloads/blogai-pro.zip': {
+      id: '/downloads/blogai-pro.zip'
+      path: '/downloads/blogai-pro.zip'
+      fullPath: '/downloads/blogai-pro.zip'
+      preLoaderRoute: typeof DownloadsBlogaiProDotzipRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/verificar-blog': {
       id: '/_authenticated/verificar-blog'
@@ -1130,6 +1164,13 @@ declare module '@tanstack/react-router' {
       path: '/connections'
       fullPath: '/connections'
       preLoaderRoute: typeof AuthenticatedConnectionsRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/conectar-wordpress': {
+      id: '/_authenticated/conectar-wordpress'
+      path: '/conectar-wordpress'
+      fullPath: '/conectar-wordpress'
+      preLoaderRoute: typeof AuthenticatedConectarWordpressRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
     '/_authenticated/clusters': {
@@ -1444,6 +1485,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedAnalyticsRoute: typeof AuthenticatedAnalyticsRoute
   AuthenticatedAtualizacoesRoute: typeof AuthenticatedAtualizacoesRoute
   AuthenticatedClustersRoute: typeof AuthenticatedClustersRoute
+  AuthenticatedConectarWordpressRoute: typeof AuthenticatedConectarWordpressRoute
   AuthenticatedConnectionsRoute: typeof AuthenticatedConnectionsRoute
   AuthenticatedConvitesRoute: typeof AuthenticatedConvitesRoute
   AuthenticatedCriadorRoute: typeof AuthenticatedCriadorRoute
@@ -1472,6 +1514,7 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedAnalyticsRoute: AuthenticatedAnalyticsRoute,
   AuthenticatedAtualizacoesRoute: AuthenticatedAtualizacoesRoute,
   AuthenticatedClustersRoute: AuthenticatedClustersRoute,
+  AuthenticatedConectarWordpressRoute: AuthenticatedConectarWordpressRoute,
   AuthenticatedConnectionsRoute: AuthenticatedConnectionsRoute,
   AuthenticatedConvitesRoute: AuthenticatedConvitesRoute,
   AuthenticatedCriadorRoute: AuthenticatedCriadorRoute,
@@ -1522,6 +1565,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   SignupRoute: SignupRoute,
   SuporteRoute: SuporteRoute,
+  DownloadsBlogaiProDotzipRoute: DownloadsBlogaiProDotzipRoute,
   ApiPublicAnalyticsRoute: ApiPublicAnalyticsRoute,
   ApiPublicLikesRoute: ApiPublicLikesRoute,
   ApiV1HealthRoute: ApiV1HealthRoute,
