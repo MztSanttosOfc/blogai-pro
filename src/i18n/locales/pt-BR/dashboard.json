@@ -21,5 +21,38 @@
     "emptyCta": "Criar primeiro artigo",
     "statusPublished": "Publicado",
     "statusDraft": "Rascunho"
+  },
+  "onboarding": {
+    "badge": "COMECE AQUI",
+    "title": "Vamos criar seu primeiro artigo?",
+    "subtitle": "Você ganhou 10 créditos grátis — cada artigo custa 1 crédito, então dá pra criar 10 artigos sem pagar nada.",
+    "steps": [
+      {
+        "title": "Escolha o tema",
+        "text": "Digite sobre o que é seu blog ou o assunto do post."
+      },
+      {
+        "title": "Gere o artigo",
+        "text": "A IA monta título, texto, subtítulos, FAQ e tags."
+      },
+      {
+        "title": "Revise",
+        "text": "Leia, ajuste do seu jeito na biblioteca."
+      },
+      {
+        "title": "Publique",
+        "text": "Conecte seu Blogger quando quiser — opcional, pode ser depois."
+      }
+    ],
+    "topicLabel": "QUAL É O TEMA DO SEU PRIMEIRO ARTIGO?",
+    "topicPlaceholder": "Ex.: como ganhar dinheiro com blog no Blogger",
+    "suggestions": [
+      "Como criar um blog no Blogger do zero",
+      "Dicas de SEO para blog iniciante",
+      "Como monetizar meu blog com AdSense"
+    ],
+    "cta": "Gerar meu primeiro artigo grátis",
+    "credits": "Custa 1 dos seus 10 créditos. Sem cartão.",
+    "skip": "Pular por agora"
   }
 }
