@@ -18,6 +18,16 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/conectar-wordpress")({
@@ -113,6 +123,7 @@ function ConnectWordPressPage() {
   const [newToken, setNewToken] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [revokingId, setRevokingId] = useState<string | null>(null);
+  const [keyToRevoke, setKeyToRevoke] = useState<ApiKeyItem | null>(null);
 
   const {
     data: keys,
@@ -144,8 +155,16 @@ function ConnectWordPressPage() {
       apiFetch<{ id: string; revoked_at: string }>(`/api/v1/api-keys/${id}`, {
         method: "DELETE",
       }),
-    onSuccess: () => {
+    onSuccess: (revoked) => {
+      queryClient.setQueryData<ApiKeyItem[]>(["api-keys"], (current) =>
+        current?.map((key) =>
+          key.id === revoked.id
+            ? { ...key, revoked_at: revoked.revoked_at }
+            : key,
+        ),
+      );
       queryClient.invalidateQueries({ queryKey: ["api-keys"] });
+      setKeyToRevoke(null);
       toast.success("Chave revogada. O plugin que usava essa chave perde o acesso.");
     },
     onError: (e) =>
@@ -164,13 +183,10 @@ function ConnectWordPressPage() {
     }
   };
 
-  const handleRevoke = (key: ApiKeyItem) => {
-    const ok = window.confirm(
-      `Revogar a chave "${key.name}" (${key.prefix}…)? O site WordPress que usa essa chave vai perder o acesso na hora.`,
-    );
-    if (!ok) return;
-    setRevokingId(key.id);
-    revokeKey.mutate(key.id);
+  const handleRevoke = () => {
+    if (!keyToRevoke || revokeKey.isPending) return;
+    setRevokingId(keyToRevoke.id);
+    revokeKey.mutate(keyToRevoke.id);
   };
 
   const activeKeys = (keys ?? []).filter((k) => !k.revoked_at);
@@ -363,9 +379,10 @@ function ConnectWordPressPage() {
                 </p>
               </div>
               <Button
+                type="button"
                 variant="outline"
                 size="sm"
-                onClick={() => handleRevoke(key)}
+                onClick={() => setKeyToRevoke(key)}
                 disabled={revokingId === key.id}
                 className="text-destructive hover:text-destructive"
               >
@@ -396,6 +413,42 @@ function ConnectWordPressPage() {
           ))}
         </div>
       </Card>
+
+      <AlertDialog
+        open={keyToRevoke !== null}
+        onOpenChange={(open) => {
+          if (!open && !revokeKey.isPending) setKeyToRevoke(null);
+        }}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Revogar esta chave?</AlertDialogTitle>
+            <AlertDialogDescription>
+              {keyToRevoke
+                ? `A chave "${keyToRevoke.name}" (${keyToRevoke.prefix}…) será revogada e o site WordPress que usa essa chave vai perder o acesso na hora.`
+                : "O site WordPress que usa essa chave vai perder o acesso na hora."}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={revokeKey.isPending}>
+              Cancelar
+            </AlertDialogCancel>
+            <AlertDialogAction
+              disabled={revokeKey.isPending}
+              onClick={(event) => {
+                event.preventDefault();
+                handleRevoke();
+              }}
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            >
+              {revokeKey.isPending && (
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              )}
+              Revogar chave
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
