@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SuporteRouteImport } from './routes/suporte'
 import { Route as SignupRouteImport } from './routes/signup'
+import { Route as PersonagemLoopDotmp4RouteImport } from './routes/personagem-loop[.]mp4'
 import { Route as PersonagemHeroDotwebpRouteImport } from './routes/personagem-hero[.]webp'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as LegalRouteImport } from './routes/legal'
@@ -98,6 +99,11 @@ const SuporteRoute = SuporteRouteImport.update({
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
   path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PersonagemLoopDotmp4Route = PersonagemLoopDotmp4RouteImport.update({
+  id: '/personagem-loop.mp4',
+  path: '/personagem-loop.mp4',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PersonagemHeroDotwebpRoute = PersonagemHeroDotwebpRouteImport.update({
@@ -517,6 +523,7 @@ export interface FileRoutesByFullPath {
   '/legal': typeof LegalRouteWithChildren
   '/login': typeof LoginRoute
   '/personagem-hero.webp': typeof PersonagemHeroDotwebpRoute
+  '/personagem-loop.mp4': typeof PersonagemLoopDotmp4Route
   '/signup': typeof SignupRoute
   '/suporte': typeof SuporteRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
@@ -598,6 +605,7 @@ export interface FileRoutesByTo {
   '/legal': typeof LegalRouteWithChildren
   '/login': typeof LoginRoute
   '/personagem-hero.webp': typeof PersonagemHeroDotwebpRoute
+  '/personagem-loop.mp4': typeof PersonagemLoopDotmp4Route
   '/signup': typeof SignupRoute
   '/suporte': typeof SuporteRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
@@ -681,6 +689,7 @@ export interface FileRoutesById {
   '/legal': typeof LegalRouteWithChildren
   '/login': typeof LoginRoute
   '/personagem-hero.webp': typeof PersonagemHeroDotwebpRoute
+  '/personagem-loop.mp4': typeof PersonagemLoopDotmp4Route
   '/signup': typeof SignupRoute
   '/suporte': typeof SuporteRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
@@ -764,6 +773,7 @@ export interface FileRouteTypes {
     | '/legal'
     | '/login'
     | '/personagem-hero.webp'
+    | '/personagem-loop.mp4'
     | '/signup'
     | '/suporte'
     | '/admin'
@@ -845,6 +855,7 @@ export interface FileRouteTypes {
     | '/legal'
     | '/login'
     | '/personagem-hero.webp'
+    | '/personagem-loop.mp4'
     | '/signup'
     | '/suporte'
     | '/admin'
@@ -927,6 +938,7 @@ export interface FileRouteTypes {
     | '/legal'
     | '/login'
     | '/personagem-hero.webp'
+    | '/personagem-loop.mp4'
     | '/signup'
     | '/suporte'
     | '/_authenticated/admin'
@@ -1010,6 +1022,7 @@ export interface RootRouteChildren {
   LegalRoute: typeof LegalRouteWithChildren
   LoginRoute: typeof LoginRoute
   PersonagemHeroDotwebpRoute: typeof PersonagemHeroDotwebpRoute
+  PersonagemLoopDotmp4Route: typeof PersonagemLoopDotmp4Route
   SignupRoute: typeof SignupRoute
   SuporteRoute: typeof SuporteRoute
   DownloadsBlogaiProDotzipRoute: typeof DownloadsBlogaiProDotzipRoute
@@ -1064,6 +1077,13 @@ declare module '@tanstack/react-router' {
       path: '/signup'
       fullPath: '/signup'
       preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/personagem-loop.mp4': {
+      id: '/personagem-loop.mp4'
+      path: '/personagem-loop.mp4'
+      fullPath: '/personagem-loop.mp4'
+      preLoaderRoute: typeof PersonagemLoopDotmp4RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/personagem-hero.webp': {
@@ -1749,6 +1769,7 @@ const rootRouteChildren: RootRouteChildren = {
   LegalRoute: LegalRouteWithChildren,
   LoginRoute: LoginRoute,
   PersonagemHeroDotwebpRoute: PersonagemHeroDotwebpRoute,
+  PersonagemLoopDotmp4Route: PersonagemLoopDotmp4Route,
   SignupRoute: SignupRoute,
   SuporteRoute: SuporteRoute,
   DownloadsBlogaiProDotzipRoute: DownloadsBlogaiProDotzipRoute,

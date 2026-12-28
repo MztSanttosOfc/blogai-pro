@@ -13,7 +13,7 @@ import {
   CheckCircle2,
   Check
 } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { APP_INFO } from "@/lib/app-info";
 
 const SITE_URL = "https://app.monzart.com.br";
@@ -133,6 +133,30 @@ export function ProfessionalLandingPage() {
   const { t } = useTranslation();
   const [currentSlide, setCurrentSlide] = useState(0);
 
+  const videoRef = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduz) { video.pause(); return; }
+    let alvo = 0, atual = 0, raf = 0;
+    const desenha = () => {
+      atual += (alvo - atual) * 0.08;
+      const p = atual;
+      video.style.transform = `translateY(${-50 + p * 14}%) translateX(${-p * 10}vw) scale(${1 + p * 0.16}) rotate(${-2 + p * 5}deg)`;
+      if (Math.abs(alvo - atual) > 0.0005) raf = requestAnimationFrame(desenha);
+    };
+    const aoRolar = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      alvo = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(desenha);
+    };
+    aoRolar();
+    window.addEventListener("scroll", aoRolar, { passive: true });
+    window.addEventListener("resize", aoRolar);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", aoRolar); window.removeEventListener("resize", aoRolar); };
+  }, []);
+
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % SCREENSHOTS.length);
@@ -141,14 +165,12 @@ export function ProfessionalLandingPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background text-foreground selection:bg-primary/20 overflow-x-hidden">
-      {/* Background Animado Leve */}
-      <div className="fixed inset-0 -z-10 overflow-hidden">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-emerald-500/5 blur-[120px] rounded-full animate-pulse" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-teal-500/5 blur-[120px] rounded-full animate-pulse [animation-delay:2s]" />
-        
-        {/* Partículas Discretas */}
-        <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
+    <div className="relative min-h-screen bg-[#05051a] text-foreground selection:bg-primary/20 overflow-x-hidden">
+      {/* Personagem em vídeo: fixo atrás, acompanha a rolagem da página inteira */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[radial-gradient(60%_50%_at_85%_20%,rgba(124,58,237,.35),transparent_60%),radial-gradient(50%_40%_at_10%_80%,rgba(37,99,235,.28),transparent_60%),#05051a]">
+        <video ref={videoRef} autoPlay muted loop playsInline preload="metadata" poster="/personagem-hero.webp" className="absolute right-[-38%] top-1/2 h-[78svh] w-auto -translate-y-1/2 opacity-55 [mask-image:linear-gradient(90deg,transparent_0,#000_18%)] will-change-transform sm:right-[-6%] sm:h-[min(92svh,860px)] sm:opacity-90">
+          <source src="/personagem-loop.mp4" type="video/mp4" />
+        </video>
       </div>
 
       {/* Hero com personagem animado (prévia aprovada) */}
@@ -165,8 +187,7 @@ export function ProfessionalLandingPage() {
         .mz-grad{background:linear-gradient(90deg,#c4b5fd,#818cf8,#38bdf8);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:mz-shine 4s linear infinite}
         @media(prefers-reduced-motion:reduce){.mz-character,.mz-scan,.mz-particles,.mz-holo,.mz-grad{animation:none!important}.mz-character{transform:none}}
       `}</style>
-      <section className="relative overflow-hidden bg-[#05051a] text-white">
-        <img src="/personagem-hero.webp" alt="" aria-hidden="true" fetchPriority="high" className="mz-character pointer-events-none absolute inset-0 h-full w-full object-cover object-[68%_center] opacity-80 sm:object-right sm:opacity-100" />
+      <section className="relative z-10 overflow-hidden text-white">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(3,3,24,.88)_0%,rgba(3,3,24,.62)_42%,rgba(3,3,24,.94)_100%)] sm:bg-[linear-gradient(90deg,rgba(3,3,24,.96)_0%,rgba(5,5,32,.88)_38%,rgba(5,5,32,.28)_68%,rgba(5,5,32,.08)_100%),linear-gradient(0deg,rgba(3,3,24,.92),transparent_38%)]" />
         <div aria-hidden="true" className="mz-particles pointer-events-none absolute inset-0 opacity-35 [background-image:radial-gradient(circle,#93c5fd_1px,transparent_1.6px),radial-gradient(circle,#c4b5fd_1px,transparent_1.5px)] [background-size:130px_130px,190px_190px] [background-position:0_0,60px_80px]" />
         <div aria-hidden="true" className="mz-scan pointer-events-none absolute inset-x-0 -inset-y-[20%] bg-[linear-gradient(180deg,transparent_46%,rgba(56,189,248,.13)_50%,transparent_54%)]" />
@@ -246,6 +267,7 @@ export function ProfessionalLandingPage() {
       </main>
       </section>
 
+      <div className="relative z-10 bg-background/88 backdrop-blur-[2px]">
       <main className="container mx-auto px-6 pb-24">
         {/* Features Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-16 max-w-6xl mx-auto">
@@ -596,6 +618,7 @@ export function ProfessionalLandingPage() {
           </div>
         </div>
       </footer>
+      </div>
     </div>
   );
 }
