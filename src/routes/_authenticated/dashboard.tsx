@@ -1,10 +1,12 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { FileText, Send, Coins, Crown, Sparkles, ArrowRight } from "lucide-react";
 import { StatCard } from "@/components/StatCard";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
@@ -17,6 +19,34 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 function DashboardPage() {
   const { t, i18n } = useTranslation("dashboard");
   const { user, profile } = useAuth();
+  const navigate = useNavigate();
+  const [firstTopic, setFirstTopic] = useState("");
+  const [onboardingSkipped, setOnboardingSkipped] = useState(false);
+
+  useEffect(() => {
+    if (!user?.id) return;
+    try {
+      setOnboardingSkipped(
+        window.localStorage.getItem(`blogai-onboarding-skip:${user.id}`) === "1",
+      );
+    } catch {
+      setOnboardingSkipped(false);
+    }
+  }, [user?.id]);
+
+  const skipOnboarding = () => {
+    setOnboardingSkipped(true);
+    try {
+      if (user?.id) window.localStorage.setItem(`blogai-onboarding-skip:${user.id}`, "1");
+    } catch {
+      // Preferência local opcional; o cartão some nesta sessão mesmo sem salvar.
+    }
+  };
+
+  const startFirstArticle = () => {
+    const tema = firstTopic.trim();
+    navigate({ to: "/generate", search: tema ? { tema } : {} });
+  };
 
   const { data: articles = [] } = useQuery({
     queryKey: ["articles", user?.id],
@@ -31,6 +61,14 @@ function DashboardPage() {
   });
 
   const total = articles.length;
+  const showOnboarding = total === 0 && !onboardingSkipped;
+  const onboardingSteps = t("onboarding.steps", { returnObjects: true }) as Array<{
+    title: string;
+    text: string;
+  }>;
+  const onboardingSuggestions = t("onboarding.suggestions", {
+    returnObjects: true,
+  }) as string[];
   const published = articles.filter((a) => a.status === "published").length;
   const isUnlimited = profile?.plan === "premium";
   const firstName = profile?.full_name?.split(" ")[0] ?? t("greetingFallback");
@@ -60,6 +98,86 @@ function DashboardPage() {
         />
       </div>
 
+      {showOnboarding ? (
+        <Card className="relative overflow-hidden bg-gradient-hero p-6 text-sidebar-foreground md:p-8">
+          <div className="absolute inset-0 bg-gradient-glow" />
+          <div className="relative space-y-5">
+            <div className="space-y-2">
+              <Badge className="bg-white/15 text-white hover:bg-white/15">
+                {t("onboarding.badge")}
+              </Badge>
+              <h2 className="text-xl font-bold text-white md:text-2xl">
+                {t("onboarding.title")}
+              </h2>
+              <p className="max-w-2xl text-sm text-white/70">{t("onboarding.subtitle")}</p>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {onboardingSteps.map((step, index) => (
+                <div
+                  key={step.title}
+                  className="rounded-xl border border-white/15 bg-white/10 p-3 text-sm"
+                >
+                  <p className="mb-1 flex items-center gap-2 font-semibold text-white">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-xs font-bold text-white">
+                      {index + 1}
+                    </span>
+                    {step.title}
+                  </p>
+                  <p className="text-white/70">{step.text}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="space-y-3">
+              <label htmlFor="first-article-topic" className="text-xs font-bold tracking-wide text-white/80">
+                {t("onboarding.topicLabel")}
+              </label>
+              <Input
+                id="first-article-topic"
+                value={firstTopic}
+                maxLength={120}
+                placeholder={t("onboarding.topicPlaceholder")}
+                onChange={(event) => setFirstTopic(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") startFirstArticle();
+                }}
+                className="border-white/20 bg-white text-slate-900 placeholder:text-slate-400"
+              />
+              <div className="flex flex-wrap gap-2">
+                {onboardingSuggestions.map((suggestion) => (
+                  <button
+                    key={suggestion}
+                    type="button"
+                    onClick={() => setFirstTopic(suggestion)}
+                    className="rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-xs text-white transition-colors hover:bg-white/20"
+                  >
+                    {suggestion}
+                  </button>
+                ))}
+              </div>
+              <Button
+                type="button"
+                size="lg"
+                onClick={startFirstArticle}
+                className="w-full bg-emerald-500 font-bold text-white hover:bg-emerald-600"
+              >
+                <Sparkles className="h-4 w-4" /> {t("onboarding.cta")}
+              </Button>
+              <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
+                <span className="text-white/70">{t("onboarding.credits")}</span>
+                <button
+                  type="button"
+                  onClick={skipOnboarding}
+                  className="text-white/70 underline underline-offset-4 hover:text-white"
+                >
+                  {t("onboarding.skip")}
+                </button>
+              </div>
+            </div>
+          </div>
+        </Card>
+      ) : (
       <Card className="relative overflow-hidden bg-gradient-hero p-6 text-sidebar-foreground md:p-8">
         <div className="absolute inset-0 bg-gradient-glow" />
         <div className="relative flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -77,6 +195,7 @@ function DashboardPage() {
           </Button>
         </div>
       </Card>
+      )}
 
       <div className="space-y-3">
         <div className="flex items-center justify-between">

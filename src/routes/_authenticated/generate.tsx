@@ -41,6 +41,9 @@ import { IMAGE_STYLES, DEFAULT_IMAGE_STYLE, type ImageStyleKey } from "@/lib/ima
 import { getSmartProfile } from "@/lib/smart-profile.functions";
 
 export const Route = createFileRoute("/_authenticated/generate")({
+  validateSearch: (search: Record<string, unknown>): { tema?: string } => ({
+    tema: typeof search.tema === "string" && search.tema.trim() ? search.tema.slice(0, 120) : undefined,
+  }),
   component: GeneratePage,
 });
 
@@ -55,6 +58,7 @@ const COUNTRIES = [
 ] as const;
 
 function GeneratePage() {
+  const { tema } = Route.useSearch();
   const { t } = useTranslation("generate");
   const { profile } = useAuth();
   const noCredits = profile?.plan !== "premium" && (profile?.credits ?? 0) <= 0;
@@ -88,10 +92,10 @@ function GeneratePage() {
         </TabsList>
 
         <TabsContent value="smart" className="mt-6">
-          <SmartMode disabled={noCredits} />
+          <SmartMode disabled={noCredits} initialTopic={tema ?? ""} />
         </TabsContent>
         <TabsContent value="auto" className="mt-6">
-          <AutoMode disabled={noCredits} />
+          <AutoMode disabled={noCredits} initialTopic={tema ?? ""} />
         </TabsContent>
         <TabsContent value="advanced" className="mt-6">
           <AdvancedMode disabled={noCredits} />
@@ -258,12 +262,12 @@ function SmartProfileHint() {
 /* Smart mode — analyze topic, review/edit suggestions, then generate         */
 /* -------------------------------------------------------------------------- */
 
-function SmartMode({ disabled }: { disabled: boolean }) {
+function SmartMode({ disabled, initialTopic = "" }: { disabled: boolean; initialTopic?: string }) {
   const { t } = useTranslation("generate");
   const runAnalyze = useServerFn(analyzeTopic);
   const generate = useGenerate();
 
-  const [topic, setTopic] = useState("");
+  const [topic, setTopic] = useState(initialTopic);
   const [language, setLanguage] = useState<string>("Português");
   const [analyzing, setAnalyzing] = useState(false);
   const [generating, setGenerating] = useState(false);
@@ -551,12 +555,12 @@ function InfoBlock({
 /* Auto mode — one click does everything                                      */
 /* -------------------------------------------------------------------------- */
 
-function AutoMode({ disabled }: { disabled: boolean }) {
+function AutoMode({ disabled, initialTopic = "" }: { disabled: boolean; initialTopic?: string }) {
   const { t } = useTranslation("generate");
   const runAnalyze = useServerFn(analyzeTopic);
   const generate = useGenerate();
 
-  const [topic, setTopic] = useState("");
+  const [topic, setTopic] = useState(initialTopic);
   const [language, setLanguage] = useState<string>("Português");
   const [loading, setLoading] = useState(false);
   const [step, setStep] = useState("");

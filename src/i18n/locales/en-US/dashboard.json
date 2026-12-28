@@ -21,5 +21,38 @@
     "emptyCta": "Create first article",
     "statusPublished": "Published",
     "statusDraft": "Draft"
+  },
+  "onboarding": {
+    "badge": "START HERE",
+    "title": "Let's create your first article?",
+    "subtitle": "You got 10 free credits — each article costs 1 credit, so you can create 10 articles without paying anything.",
+    "steps": [
+      {
+        "title": "Choose the topic",
+        "text": "Type what your blog is about or the subject of the post."
+      },
+      {
+        "title": "Generate the article",
+        "text": "The AI builds the title, text, headings, FAQ and tags."
+      },
+      {
+        "title": "Review",
+        "text": "Read it and adjust it your way in the library."
+      },
+      {
+        "title": "Publish",
+        "text": "Connect your Blogger whenever you want — optional, it can wait."
+      }
+    ],
+    "topicLabel": "WHAT IS THE TOPIC OF YOUR FIRST ARTICLE?",
+    "topicPlaceholder": "E.g.: how to make money with a Blogger blog",
+    "suggestions": [
+      "How to create a Blogger blog from scratch",
+      "SEO tips for a beginner blog",
+      "How to monetize my blog with AdSense"
+    ],
+    "cta": "Generate my first article for free",
+    "credits": "Costs 1 of your 10 credits. No card required.",
+    "skip": "Skip for now"
   }
 }
