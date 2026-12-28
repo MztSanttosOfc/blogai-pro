@@ -258,6 +258,12 @@ export type Database = {
           updated_at: string
           user_id: string
           word_count: number
+          wordpress_post_id: number | null
+          wordpress_post_url: string | null
+          wordpress_published_at: string | null
+          wordpress_site_url: string | null
+          wordpress_status: string | null
+          wordpress_synced_at: string | null
         }
         Insert: {
           blogger_post_id?: string | null
@@ -278,6 +284,12 @@ export type Database = {
           updated_at?: string
           user_id: string
           word_count?: number
+          wordpress_post_id?: number | null
+          wordpress_post_url?: string | null
+          wordpress_published_at?: string | null
+          wordpress_site_url?: string | null
+          wordpress_status?: string | null
+          wordpress_synced_at?: string | null
         }
         Update: {
           blogger_post_id?: string | null
@@ -298,6 +310,12 @@ export type Database = {
           updated_at?: string
           user_id?: string
           word_count?: number
+          wordpress_post_id?: number | null
+          wordpress_post_url?: string | null
+          wordpress_published_at?: string | null
+          wordpress_site_url?: string | null
+          wordpress_status?: string | null
+          wordpress_synced_at?: string | null
         }
         Relationships: []
       }
@@ -1042,6 +1060,12 @@ export type Database = {
           type: string
           updated_at: string
           user_id: string
+          wordpress_page_id: number | null
+          wordpress_page_url: string | null
+          wordpress_published_at: string | null
+          wordpress_site_url: string | null
+          wordpress_status: string | null
+          wordpress_synced_at: string | null
         }
         Insert: {
           blogger_post_id?: string | null
@@ -1054,6 +1078,12 @@ export type Database = {
           type: string
           updated_at?: string
           user_id: string
+          wordpress_page_id?: number | null
+          wordpress_page_url?: string | null
+          wordpress_published_at?: string | null
+          wordpress_site_url?: string | null
+          wordpress_status?: string | null
+          wordpress_synced_at?: string | null
         }
         Update: {
           blogger_post_id?: string | null
@@ -1066,6 +1096,12 @@ export type Database = {
           type?: string
           updated_at?: string
           user_id?: string
+          wordpress_page_id?: number | null
+          wordpress_page_url?: string | null
+          wordpress_published_at?: string | null
+          wordpress_site_url?: string | null
+          wordpress_status?: string | null
+          wordpress_synced_at?: string | null
         }
         Relationships: []
       }

@@ -31,7 +31,7 @@ export const Route = createFileRoute("/api/v1/auth/me")({
           },
           { requestId },
         );
-      }),
+      }, { scope: "profile:read" }),
     },
   },
 });

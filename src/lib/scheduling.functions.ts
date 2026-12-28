@@ -28,7 +28,7 @@ const IdInput = z.object({ id: z.string().uuid() });
 
 export const listScheduledPosts = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .handler(({ context }) => listScheduledPostsFor(context.supabase));
+  .handler(({ context }) => listScheduledPostsFor(context.supabase, context.userId));
 
 export const schedulePost = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -39,7 +39,7 @@ export const rescheduleScheduledPost = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => RescheduleInput.parse(input))
   .handler(async ({ data, context }) => {
-    await rescheduleScheduledPostFor(context.supabase, data.id, data.scheduledAt);
+    await rescheduleScheduledPostFor(context.supabase, context.userId, data.id, data.scheduledAt);
     return { ok: true };
   });
 
@@ -47,7 +47,7 @@ export const cancelScheduledPost = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => IdInput.parse(input))
   .handler(async ({ data, context }) => {
-    await cancelScheduledPostFor(context.supabase, data.id);
+    await cancelScheduledPostFor(context.supabase, context.userId, data.id);
     return { ok: true };
   });
 
@@ -55,11 +55,11 @@ export const deleteScheduledPost = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => IdInput.parse(input))
   .handler(async ({ data, context }) => {
-    await deleteScheduledPostFor(context.supabase, data.id);
+    await deleteScheduledPostFor(context.supabase, context.userId, data.id);
     return { ok: true };
   });
 
 export const getScheduledPostLogs = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => IdInput.parse(input))
-  .handler(({ data, context }) => getScheduledPostLogsFor(context.supabase, data.id));
+  .handler(({ data, context }) => getScheduledPostLogsFor(context.supabase, context.userId, data.id));

@@ -7,6 +7,7 @@ import { corsPreflight, jsonOk } from "@/lib/api/v1/envelope";
 import { ApiError } from "@/lib/api/v1/errors";
 import { withAuth } from "@/lib/api/v1/_middleware";
 import { generateApiKey } from "@/lib/api/v1/api-keys.server";
+import { PLUGIN_SCOPES, isGrantableScope } from "@/lib/api/v1/scopes";
 
 const CreateSchema = z.object({
   name: z.string().trim().min(1).max(80),
@@ -34,7 +35,7 @@ export const Route = createFileRoute("/api/v1/api-keys/")({
           .order("created_at", { ascending: false });
         if (error) throw new ApiError("internal_error", error.message, 500);
         return jsonOk(data ?? [], { requestId });
-      }),
+      }, { jwtOnly: true }),
 
       POST: withAuth(async ({ ctx, request, requestId }) => {
         if (ctx.authType === "api_key") {
@@ -59,6 +60,15 @@ export const Route = createFileRoute("/api/v1/api-keys/")({
           );
         }
 
+        const scopes = parsed.data.scopes ?? [...PLUGIN_SCOPES];
+        const invalid = scopes.filter((s) => !isGrantableScope(s));
+        if (invalid.length > 0) {
+          throw new ApiError(
+            "validation_error",
+            `Escopos não permitidos para API Key: ${invalid.join(", ")}. Checkout, chaves e administração exigem login no app.`,
+            422,
+          );
+        }
         const generated = await generateApiKey();
         const { data, error } = await ctx.supabase
           .from("api_keys")
@@ -67,7 +77,7 @@ export const Route = createFileRoute("/api/v1/api-keys/")({
             name: parsed.data.name,
             prefix: generated.prefix,
             key_hash: generated.key_hash,
-            scopes: parsed.data.scopes ?? ["*"],
+            scopes,
             rate_limit_per_minute: parsed.data.rate_limit_per_minute ?? 60,
             expires_at: parsed.data.expires_at ?? null,
           })
@@ -78,7 +88,7 @@ export const Route = createFileRoute("/api/v1/api-keys/")({
         }
 
         return jsonOk({ ...data, token: generated.token }, { requestId, status: 201 });
-      }),
+      }, { jwtOnly: true }),
     },
   },
 });

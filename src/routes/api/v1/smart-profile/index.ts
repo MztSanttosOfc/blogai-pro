@@ -32,7 +32,7 @@ export const Route = createFileRoute("/api/v1/smart-profile/")({
       GET: withAuth(async ({ ctx, requestId }) => {
         const profile = await loadSmartProfile(ctx.supabase, ctx.userId);
         return jsonOk(profile, { requestId });
-      }),
+      }, { jwtOnly: true }),
       PUT: withAuth(async ({ ctx, request, requestId }) => {
         let raw: unknown;
         try {
@@ -54,7 +54,7 @@ export const Route = createFileRoute("/api/v1/smart-profile/")({
         }
         const profile = await saveSmartProfile(ctx.supabase, ctx.userId, parsed.data);
         return jsonOk(profile, { requestId });
-      }),
+      }, { jwtOnly: true }),
     },
   },
 });

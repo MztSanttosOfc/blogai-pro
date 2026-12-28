@@ -39,7 +39,7 @@ export const Route = createFileRoute("/api/v1/logs")({
           requestId,
           pagination: buildPagination(params, count ?? 0),
         });
-      }),
+      }, { jwtOnly: true }),
     },
   },
 });

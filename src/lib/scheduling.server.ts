@@ -150,12 +150,13 @@ export interface ScheduledPostRow {
   created_at: string;
 }
 
-export async function listScheduledPostsFor(supabase: SB): Promise<ScheduledPostRow[]> {
+export async function listScheduledPostsFor(supabase: SB, userId: string): Promise<ScheduledPostRow[]> {
   const { data, error } = await supabase
     .from("scheduled_posts")
     .select(
       "id, article_id, scheduled_at, status, attempts, blogger_post_url, error, executed_at, created_at, articles(title, keyword)",
     )
+    .eq("user_id", userId)
     .order("scheduled_at", { ascending: true });
   if (error) throw new Error("Não foi possível carregar os agendamentos.");
   return (data ?? []).map((r) => {
@@ -188,6 +189,7 @@ export async function createScheduledPostFor(
     .from("articles")
     .select("id")
     .eq("id", input.articleId)
+    .eq("user_id", userId)
     .maybeSingle();
   if (aErr || !article) throw new Error("Artigo não encontrado.");
 
@@ -207,6 +209,7 @@ export async function createScheduledPostFor(
 
 export async function rescheduleScheduledPostFor(
   supabase: SB,
+  userId: string,
   id: string,
   scheduledAt: string,
 ): Promise<void> {
@@ -218,25 +221,48 @@ export async function rescheduleScheduledPostFor(
     .from("scheduled_posts")
     .update({ scheduled_at: when.toISOString(), status: "pending", error: null })
     .eq("id", id)
+    .eq("user_id", userId)
     .in("status", ["pending", "failed", "canceled"]);
   if (error) throw new Error("Não foi possível reagendar.");
 }
 
-export async function cancelScheduledPostFor(supabase: SB, id: string): Promise<void> {
+export async function cancelScheduledPostFor(
+  supabase: SB,
+  userId: string,
+  id: string,
+): Promise<void> {
   const { error } = await supabase
     .from("scheduled_posts")
     .update({ status: "canceled" })
     .eq("id", id)
+    .eq("user_id", userId)
     .eq("status", "pending");
   if (error) throw new Error("Não foi possível cancelar o agendamento.");
 }
 
-export async function deleteScheduledPostFor(supabase: SB, id: string): Promise<void> {
-  const { error } = await supabase.from("scheduled_posts").delete().eq("id", id);
+export async function deleteScheduledPostFor(
+  supabase: SB,
+  userId: string,
+  id: string,
+): Promise<boolean> {
+  const { data, error } = await supabase
+    .from("scheduled_posts")
+    .delete()
+    .eq("id", id)
+    .eq("user_id", userId)
+    .select("id");
   if (error) throw new Error("Não foi possível excluir o agendamento.");
+  return (data ?? []).length > 0;
 }
 
-export async function getScheduledPostLogsFor(supabase: SB, id: string) {
+export async function getScheduledPostLogsFor(supabase: SB, userId: string, id: string) {
+  const { data: owner } = await supabase
+    .from("scheduled_posts")
+    .select("id")
+    .eq("id", id)
+    .eq("user_id", userId)
+    .maybeSingle();
+  if (!owner) return [];
   const { data, error } = await supabase
     .from("scheduled_post_logs")
     .select("id, level, message, created_at")

@@ -22,7 +22,7 @@ export const Route = createFileRoute("/api/v1/feedback/")({
       GET: withAuth(async ({ requestId, ctx }) => {
         const rows = await listMyFeedback(ctx.supabase, ctx.userId);
         return jsonOk(rows, { requestId });
-      }),
+      }, { jwtOnly: true }),
       POST: withAuth(async ({ request, requestId, ctx }) => {
         let body: unknown;
         try {
@@ -44,7 +44,7 @@ export const Route = createFileRoute("/api/v1/feedback/")({
         }
         const row = await createFeedback(ctx.supabase, ctx.userId, parsed.data);
         return jsonOk(row, { requestId, status: 201 });
-      }),
+      }, { jwtOnly: true }),
     },
   },
 });

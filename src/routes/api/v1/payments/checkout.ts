@@ -4,8 +4,8 @@
  *   • currency=BRL → SyncPay (retorna dados Pix)
  *   • currency=USD → Stripe (retorna URL do Checkout)
  *
- * Endpoint autenticado (JWT ou API Key). Usado pelo Plugin Oficial do
- * WordPress, pelo app Android (Capacitor) e por integrações externas.
+ * Endpoint SOMENTE com JWT do app logado. API Key (plugin) recebe 403:
+ * chave vazada do WordPress nunca pode gerar cobrança/checkout.
  */
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
@@ -135,7 +135,7 @@ export const Route = createFileRoute("/api/v1/payments/checkout")({
           },
           { requestId },
         );
-      }),
+      }, { jwtOnly: true }),
     },
   },
 });

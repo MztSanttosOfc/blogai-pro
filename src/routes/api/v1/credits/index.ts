@@ -12,7 +12,7 @@ export const Route = createFileRoute("/api/v1/credits/")({
       GET: withAuth(async ({ ctx, requestId }) => {
         const balance = await getCreditsBalanceFor(ctx.supabase, ctx.userId);
         return jsonOk(balance, { requestId });
-      }),
+      }, { scope: "credits:read" }),
     },
   },
 });

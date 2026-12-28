@@ -13,6 +13,7 @@ import { isTokenLikeApiKey, verifyApiKey, type ApiKeyRow } from "./api-keys.serv
 import { checkRateLimit, rateLimitHeaders } from "./rate-limit";
 import { extractIp, logRequest, type RequestLogEntry } from "./logging";
 import { lookupIdempotency, readIdempotencyKey, saveIdempotency } from "./idempotency";
+import { hasScope, type ApiScope } from "./scopes";
 
 export type AuthType = "jwt" | "api_key";
 
@@ -80,11 +81,10 @@ async function verifyBearer(request: Request): Promise<AuthContext> {
     // Atualiza last_used_at em background (não bloqueia).
     void admin.from("api_keys").update({ last_used_at: new Date().toISOString() }).eq("id", row.id);
 
-    // Client Supabase impersonando o dono da API Key (RLS aplicada).
-    // Gera um "session-less" client usando a service key mas filtrando
-    // pelo user_id — para respeitar isolamento, usamos admin apenas para
-    // handlers que já filtram por ctx.userId. Aqui devolvemos o admin
-    // com o cuidado obrigatório de sempre filtrar por userId.
+    // ATENÇÃO (P0): o client abaixo é service-role e IGNORA RLS. O
+    // isolamento entre usuários depende de TODA consulta filtrar por
+    // ctx.userId (helpers em src/lib/*.server.ts exigem userId) e de o
+    // escopo da chave ser conferido em withAuth antes do handler.
     return {
       supabase: admin,
       userId: row.user_id,
@@ -118,7 +118,14 @@ function mergeHeaders(res: Response, extra: Record<string, string>): Response {
   return new Response(res.body, { status: res.status, headers });
 }
 
-export function withAuth(handler: AuthedHandler) {
+export interface WithAuthOptions {
+  /** Escopo exigido quando a autenticação é por API Key. JWT sempre passa. */
+  scope?: ApiScope;
+  /** Rota exclusiva do app logado: API Key recebe 403 mesmo com "*". */
+  jwtOnly?: boolean;
+}
+
+export function withAuth(handler: AuthedHandler, options: WithAuthOptions = {}) {
   return async ({ request }: { request: Request }): Promise<Response> => {
     if (request.method === "OPTIONS") return corsPreflight();
     const requestId = newRequestId();
@@ -130,6 +137,24 @@ export function withAuth(handler: AuthedHandler) {
 
     try {
       ctx = await verifyBearer(request);
+
+      // Escopos da API Key (P0): chave de plugin não é login do usuário.
+      if (ctx.authType === "api_key") {
+        if (options.jwtOnly) {
+          throw new ApiError(
+            "forbidden",
+            "Este recurso exige login no BlogAI Pro e não aceita API Key.",
+            403,
+          );
+        }
+        if (options.scope && !hasScope(ctx.apiKey?.scopes, options.scope)) {
+          throw new ApiError(
+            "forbidden",
+            `API Key sem o escopo necessário (${options.scope}). Gere uma nova chave em Conectar WordPress.`,
+            403,
+          );
+        }
+      }
 
       // Rate limit (aplicado apenas quando existir client admin disponível)
       const admin = await adminClient();

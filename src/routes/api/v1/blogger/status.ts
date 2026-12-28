@@ -13,6 +13,7 @@ export const Route = createFileRoute("/api/v1/blogger/status")({
         const { data } = await ctx.supabase
           .from("blogger_connections")
           .select("created_at, google_email, selected_blog_id, selected_blog_name, updated_at")
+          .eq("user_id", ctx.userId)
           .maybeSingle();
         return jsonOk(
           {
@@ -25,7 +26,7 @@ export const Route = createFileRoute("/api/v1/blogger/status")({
           },
           { requestId },
         );
-      }),
+      }, { scope: "blogger:read" }),
     },
   },
 });

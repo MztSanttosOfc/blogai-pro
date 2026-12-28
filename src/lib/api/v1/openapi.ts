@@ -78,9 +78,9 @@ export function buildOpenApiDocument(origin: string) {
     openapi: "3.1.0",
     info: {
       title: "BlogAI Pro — API Oficial",
-      version: "1.2.0",
+      version: "1.3.0",
       description:
-        "API REST oficial do BlogAI Pro (v1). Base para o Plugin Oficial do WordPress, Aplicativo Web, Android (Capacitor), futura versão iOS e integrações externas. Autenticação via JWT (Supabase) ou API Key (bap_live_...). Pagamentos BRL via SyncPay (Pix) e USD via Stripe Checkout.",
+        "API REST oficial do BlogAI Pro (v1). Base para o Plugin Oficial do WordPress, Aplicativo Web, Android (Capacitor), futura versão iOS e integrações externas. Autenticação via JWT (Supabase) ou API Key (bap_live_...) com escopos de plugin (dashboard/articles/pages/scheduling/clusters/credits/profile/seo). API Key NÃO acessa checkout, gestão de chaves, logs, perfil inteligente nem administração — essas rotas exigem JWT do app. Pagamentos BRL via SyncPay (Pix) e USD via Stripe Checkout.",
       contact: { name: "BlogAI Pro", url: "https://monzart.com.br" },
     },
     servers: [{ url: `${origin}/api/v1`, description: "API v1" }],
@@ -285,6 +285,29 @@ export function buildOpenApiDocument(origin: string) {
         },
       },
       "/articles/{id}": {
+        patch: {
+          summary: "Edita artigo da biblioteca (escopo articles:write)",
+          parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }],
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  properties: {
+                    title: { type: "string" },
+                    content: { type: "string" },
+                    meta_description: { type: "string" },
+                    keyword: { type: "string" },
+                    tags: { type: "array", items: { type: "string" } },
+                    status: { type: "string", enum: ["draft", "published"] },
+                  },
+                },
+              },
+            },
+          },
+          responses: { "200": envelopeResponse("Artigo atualizado"), ...commonErrors },
+        },
         get: {
           summary: "Detalhe do artigo",
           parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }],
@@ -362,7 +385,7 @@ export function buildOpenApiDocument(origin: string) {
       "/payments/checkout": {
         post: {
           summary:
-            "Cria um checkout usando o gateway correto (BRL → SyncPay/Pix, USD → Stripe).",
+            "Cria checkout (BRL → SyncPay/Pix, USD → Stripe). Somente JWT do app; API Key recebe 403.",
           parameters: [{ $ref: "#/components/parameters/IdempotencyKey" }],
           requestBody: {
             required: true,
@@ -457,6 +480,130 @@ export function buildOpenApiDocument(origin: string) {
             },
           },
           responses: { "200": envelopeResponse("Perfil atualizado"), ...commonErrors },
+        },
+      },
+      "/dashboard": {
+        get: {
+          summary: "Resumo agregado da conta (escopo dashboard:read)",
+          responses: { "200": envelopeResponse("Dashboard"), ...commonErrors },
+        },
+      },
+      "/articles/{id}/duplicate": {
+        post: {
+          summary: "Duplica artigo como rascunho (escopo articles:write)",
+          parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }],
+          responses: { "201": envelopeResponse("Cópia criada"), ...commonErrors },
+        },
+      },
+      "/articles/{id}/wordpress": {
+        post: {
+          summary:
+            "Callback do plugin: registra post/URL/status do WordPress e marca published quando status=publish (idempotente, escopo articles:write)",
+          parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }],
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  required: ["wordpress_post_id", "wordpress_post_url", "status"],
+                  properties: {
+                    wordpress_post_id: { type: "integer" },
+                    wordpress_post_url: { type: "string", format: "uri" },
+                    site_url: { type: "string", format: "uri" },
+                    status: {
+                      type: "string",
+                      enum: ["publish", "draft", "pending", "private", "future", "trash"],
+                    },
+                    published_at: { type: "string", format: "date-time" },
+                  },
+                },
+              },
+            },
+          },
+          responses: { "200": envelopeResponse("Vínculo registrado"), ...commonErrors },
+        },
+      },
+      "/pages": {
+        get: {
+          summary: "Lista páginas institucionais (escopo pages:read)",
+          responses: { "200": envelopeResponse("Páginas"), ...commonErrors },
+        },
+        post: {
+          summary: "Gera página(s) com IA: type, types ou kit (escopo pages:write)",
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  properties: {
+                    type: {
+                      type: "string",
+                      enum: ["sobre", "contato", "privacidade", "termos", "disclaimer", "cookies"],
+                    },
+                    types: { type: "array", items: { type: "string" } },
+                    kit: { type: "boolean" },
+                    blog_name: { type: "string" },
+                    owner_name: { type: "string" },
+                    contact_email: { type: "string" },
+                    domain: { type: "string" },
+                    site_url: { type: "string" },
+                    niche: { type: "string" },
+                  },
+                },
+              },
+            },
+          },
+          responses: { "201": envelopeResponse("Página gerada"), ...commonErrors },
+        },
+      },
+      "/pages/{type}": {
+        patch: {
+          summary: "Edita página (escopo pages:write)",
+          parameters: [{ name: "type", in: "path", required: true, schema: { type: "string" } }],
+          responses: { "200": envelopeResponse("Página atualizada"), ...commonErrors },
+        },
+        delete: {
+          summary: "Exclui página (escopo pages:write)",
+          parameters: [{ name: "type", in: "path", required: true, schema: { type: "string" } }],
+          responses: { "200": envelopeResponse("Excluída"), ...commonErrors },
+        },
+      },
+      "/pages/{type}/wordpress": {
+        post: {
+          summary: "Callback do plugin: registra página publicada no WordPress (idempotente)",
+          parameters: [{ name: "type", in: "path", required: true, schema: { type: "string" } }],
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  required: ["wordpress_page_id", "wordpress_page_url", "status"],
+                  properties: {
+                    wordpress_page_id: { type: "integer" },
+                    wordpress_page_url: { type: "string", format: "uri" },
+                    site_url: { type: "string", format: "uri" },
+                    status: { type: "string", enum: ["publish", "draft", "pending", "private", "future", "trash"] },
+                    published_at: { type: "string", format: "date-time" },
+                  },
+                },
+              },
+            },
+          },
+          responses: { "200": envelopeResponse("Vínculo registrado"), ...commonErrors },
+        },
+      },
+      "/seo/performance": {
+        get: {
+          summary:
+            "Search Console por site_url, sem depender do Blogger (escopo seo:read). Sem dados retorna available:false com motivo.",
+          parameters: [
+            { name: "site_url", in: "query", required: true, schema: { type: "string", format: "uri" } },
+            { name: "days", in: "query", schema: { type: "integer", minimum: 1, maximum: 365, default: 28 } },
+          ],
+          responses: { "200": envelopeResponse("Desempenho ou estado honesto sem dados"), ...commonErrors },
         },
       },
     },

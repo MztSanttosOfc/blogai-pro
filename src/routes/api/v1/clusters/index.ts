@@ -10,9 +10,9 @@ export const Route = createFileRoute("/api/v1/clusters/")({
     handlers: {
       OPTIONS: () => corsPreflight(),
       GET: withAuth(async ({ ctx, requestId }) => {
-        const items = await listClustersFor(ctx.supabase);
+        const items = await listClustersFor(ctx.supabase, ctx.userId);
         return jsonOk(items, { requestId });
-      }),
+      }, { scope: "clusters:read" }),
     },
   },
 });
