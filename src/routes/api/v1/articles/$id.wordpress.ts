@@ -10,13 +10,28 @@ import { ApiError } from "@/lib/api/v1/errors";
 import { withAuth } from "@/lib/api/v1/_middleware";
 import { recordWordPressPublicationFor } from "@/lib/articles.server";
 
-const Body = z.object({
-  wordpress_post_id: z.number().int().positive(),
-  wordpress_post_url: z.string().url().max(2000),
-  site_url: z.string().url().max(2000).optional().nullable(),
-  status: z.enum(["publish", "draft", "pending", "private", "future", "trash"]),
-  published_at: z.string().datetime({ offset: true }).optional().nullable(),
-});
+// Contrato canônico + aliases do plugin (wp_post_id/wp_url/wp_status/
+// scheduled_at): os dois conjuntos são aceitos e normalizados aqui.
+const Body = z.preprocess(
+  (raw) => {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return raw;
+    const r = raw as Record<string, unknown>;
+    return {
+      ...r,
+      wordpress_post_id: r.wordpress_post_id ?? r.wp_post_id,
+      wordpress_post_url: r.wordpress_post_url ?? r.wp_url,
+      status: r.status ?? r.wp_status,
+      published_at: r.published_at ?? r.scheduled_at ?? null,
+    };
+  },
+  z.object({
+    wordpress_post_id: z.number().int().positive(),
+    wordpress_post_url: z.string().url().max(2000),
+    site_url: z.string().url().max(2000).optional().nullable(),
+    status: z.enum(["publish", "draft", "pending", "private", "future", "trash"]),
+    published_at: z.string().datetime({ offset: true }).optional().nullable(),
+  }),
+);
 
 export const Route = createFileRoute("/api/v1/articles/$id/wordpress")({
   server: {

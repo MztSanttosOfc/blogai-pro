@@ -52,6 +52,10 @@ export const Route = createFileRoute("/api/v1/dashboard/")({
                 published: articles.filter((a) => a.status === "published").length,
                 wordpress: articles.filter((a) => a.wordpress_post_id != null).length,
               },
+              // Aliases planos (plugin <= 1.1.0 lia estes nomes).
+              articles_generated: articles.length,
+              articles_total: articles.length,
+              articles_published: articles.filter((a) => a.status === "published").length,
               pages: {
                 total: pages.length,
                 published: pages.filter((p) => p.status === "published").length,

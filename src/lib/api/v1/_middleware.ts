@@ -12,7 +12,12 @@ import { corsPreflight, jsonError, jsonOk, newRequestId, toErrorResponse } from 
 import { isTokenLikeApiKey, verifyApiKey, type ApiKeyRow } from "./api-keys.server";
 import { checkRateLimit, rateLimitHeaders } from "./rate-limit";
 import { extractIp, logRequest, type RequestLogEntry } from "./logging";
-import { lookupIdempotency, readIdempotencyKey, saveIdempotency } from "./idempotency";
+import {
+  finalizeIdempotency,
+  readIdempotencyKey,
+  releaseIdempotency,
+  reserveIdempotency,
+} from "./idempotency";
 import { hasScope, type ApiScope } from "./scopes";
 
 export type AuthType = "jwt" | "api_key";
@@ -137,6 +142,14 @@ export function withAuth(handler: AuthedHandler, options: WithAuthOptions = {}) 
 
     let ctx: AuthContext | null = null;
     let response: Response;
+    // Reserva de idempotência ativa (para liberar se o handler falhar).
+    let idemReservation: {
+      userId: string;
+      key: string;
+      method: string;
+      path: string;
+      requestBody: unknown;
+    } | null = null;
 
     try {
       ctx = await verifyBearer(request);
@@ -181,13 +194,20 @@ export function withAuth(handler: AuthedHandler, options: WithAuthOptions = {}) 
           requestBodyForIdem = null;
         }
 
-        const cached = await lookupIdempotency(admin, {
+        // Reserva ANTES de executar: se a resposta se perder depois de
+        // a ação concluir, o retry encontra a reserva/resposta e não
+        // reexecuta (não duplica artigo nem cobra de novo).
+        const reservation = {
           userId: ctx.userId,
           key: idKey,
           method: request.method,
           path: url.pathname,
           requestBody: requestBodyForIdem,
-        });
+        };
+        const cached = await reserveIdempotency(admin, reservation);
+        // Só marca como nossa depois de reservar: um 409 (conflito/em
+        // andamento de outra requisição) não pode liberar a reserva alheia.
+        if (!cached) idemReservation = reservation;
         if (cached) {
           response = new Response(JSON.stringify(cached.response_body), {
             status: cached.response_status,
@@ -209,23 +229,26 @@ export function withAuth(handler: AuthedHandler, options: WithAuthOptions = {}) 
       response = await handler({ request, url, requestId, ctx });
       response = mergeHeaders(response, rateLimitHeaders(info));
 
-      // Persistir idempotência ao final (best-effort para 2xx).
-      if (idKey && isWrite && response.status >= 200 && response.status < 300) {
-        try {
-          const bodyText = await response.clone().text();
-          const bodyJson = bodyText ? JSON.parse(bodyText) : null;
-          await saveIdempotency(admin, {
-            userId: ctx.userId,
-            key: idKey,
-            method: request.method,
-            path: url.pathname,
-            requestBody: requestBodyForIdem,
-            responseStatus: response.status,
-            responseBody: bodyJson,
-          });
-        } catch (e) {
-          console.error("[api:v1] idempotency save failed", e);
+      // Finalizar a reserva com a resposta real (2xx) ANTES do log:
+      // é o que o retry vai receber em replay. Falha do handler
+      // (não-2xx) libera a reserva para o retry poder executar.
+      if (idemReservation) {
+        if (response.status >= 200 && response.status < 300) {
+          try {
+            const bodyText = await response.clone().text();
+            const bodyJson = bodyText ? JSON.parse(bodyText) : null;
+            await finalizeIdempotency(admin, {
+              ...idemReservation,
+              responseStatus: response.status,
+              responseBody: bodyJson,
+            });
+          } catch (e) {
+            console.error("[api:v1] idempotency finalize failed", e);
+          }
+        } else {
+          await releaseIdempotency(admin, idemReservation);
         }
+        idemReservation = null;
       }
 
       await logRequest(
@@ -235,6 +258,17 @@ export function withAuth(handler: AuthedHandler, options: WithAuthOptions = {}) 
       return response;
     } catch (err) {
       response = toErrorResponse(err, requestId);
+      if (ctx && idemReservation) {
+        // Handler falhou: libera a reserva (retry com a mesma chave
+        // executa de verdade em vez de replay de erro).
+        try {
+          const admin = await adminClient();
+          await releaseIdempotency(admin, idemReservation);
+        } catch (e) {
+          console.error("[api:v1] idempotency release failed", e);
+        }
+        idemReservation = null;
+      }
       if (ctx) {
         const admin = await adminClient();
         const code = err instanceof ApiError ? err.code : "internal_error";
