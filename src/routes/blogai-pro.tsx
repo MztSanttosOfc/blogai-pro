@@ -190,14 +190,14 @@ export function ProfessionalLandingPage() {
         /* Seções abaixo do hero: escuras e translúcidas, personagem visível rolando */
         .mz-below{color:#fff}
         .mz-below h2,.mz-below h3,.mz-below h4,.mz-below summary{text-shadow:0 2px 18px rgba(0,0,0,.65)}
-        .mz-below .bg-card,.mz-below .bg-card\/50,.mz-below .bg-white{background:rgba(9,9,38,.60)!important;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
-        .mz-below .bg-card\/30{background:rgba(5,5,26,.45)!important}
+        .mz-below .bg-card,.mz-below .bg-card\\/50,.mz-below .bg-white{background:rgba(9,9,38,.60)!important;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+        .mz-below .bg-card\\/30{background:rgba(5,5,26,.45)!important}
         .mz-below .bg-muted,.mz-below .bg-violet-50,.mz-below .bg-violet-100{background:rgba(124,58,237,.22)!important}
         .mz-below .text-muted-foreground{color:#cbd5e1!important}
         .mz-below .text-card-foreground{color:#fff!important}
         .mz-below .text-violet-700,.mz-below .text-violet-800{color:#c4b5fd!important}
         .mz-below .text-emerald-600{color:#34d399!important}
-        .mz-below .border-border,.mz-below .border-border\/50,.mz-below .border-border\/40,.mz-below .border-border\/20,.mz-below .border-violet-200,.mz-below .border-violet-100{border-color:rgba(255,255,255,.14)!important}
+        .mz-below .border-border,.mz-below .border-border\\/50,.mz-below .border-border\\/40,.mz-below .border-border\\/20,.mz-below .border-violet-200,.mz-below .border-violet-100{border-color:rgba(255,255,255,.14)!important}
         .mz-below footer span{color:#fff}
       `}</style>
       <section className="relative z-10 overflow-hidden text-white">
