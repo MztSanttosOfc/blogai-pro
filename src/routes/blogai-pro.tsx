@@ -143,7 +143,8 @@ export function ProfessionalLandingPage() {
     const desenha = () => {
       atual += (alvo - atual) * 0.08;
       const p = atual;
-      video.style.transform = `translateY(${-50 + p * 14}%) translateX(${-p * 10}vw) scale(${1 + p * 0.16}) rotate(${-2 + p * 5}deg)`;
+      video.style.transform = `translateY(${-50 + p * 10}%) translateX(${-p * 4}vw) scale(${1 + p * 0.06})`;
+      video.style.opacity = String((window.innerWidth < 640 ? 0.8 : 0.95) - p * 0.35);
       if (Math.abs(alvo - atual) > 0.0005) raf = requestAnimationFrame(desenha);
     };
     const aoRolar = () => {
@@ -168,7 +169,7 @@ export function ProfessionalLandingPage() {
     <div className="relative min-h-screen bg-[#05051a] text-foreground selection:bg-primary/20 overflow-x-hidden">
       {/* Personagem em vídeo: fixo atrás, acompanha a rolagem da página inteira */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[radial-gradient(60%_50%_at_85%_20%,rgba(124,58,237,.35),transparent_60%),radial-gradient(50%_40%_at_10%_80%,rgba(37,99,235,.28),transparent_60%),#05051a]">
-        <video ref={videoRef} autoPlay muted loop playsInline preload="metadata" poster="/personagem-hero.webp" className="absolute right-[-38%] top-1/2 h-[78svh] w-auto -translate-y-1/2 opacity-55 [mask-image:linear-gradient(90deg,transparent_0,#000_18%)] will-change-transform sm:right-[-6%] sm:h-[min(92svh,860px)] sm:opacity-90">
+        <video ref={videoRef} autoPlay muted loop playsInline preload="metadata" poster="/personagem-hero.webp" className="absolute right-[-30%] top-[38%] h-[58svh] w-auto opacity-80 [mask-image:linear-gradient(90deg,transparent_0,#000_22%),linear-gradient(180deg,transparent_0,#000_12%,#000_82%,transparent_100%)] [mask-composite:intersect] will-change-transform sm:right-[-4%] sm:top-1/2 sm:h-[88svh] sm:opacity-95">
           <source src="/personagem-loop.mp4" type="video/mp4" />
         </video>
       </div>
@@ -267,7 +268,7 @@ export function ProfessionalLandingPage() {
       </main>
       </section>
 
-      <div className="relative z-10 bg-background/88 backdrop-blur-[2px]">
+      <div className="relative z-10 bg-background/92 backdrop-blur-[2px]">
       <main className="container mx-auto px-6 pb-24">
         {/* Features Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-16 max-w-6xl mx-auto">
