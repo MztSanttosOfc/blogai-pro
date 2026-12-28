@@ -1,10 +1,25 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
+import { queryOptions, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+import { useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 import { Coins, CreditCard, Receipt, Wallet } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { getFinancialOverview } from "@/lib/payments.functions";
+import { cancelSubscription, getFinancialOverview } from "@/lib/payments.functions";
+import { Button } from "@/components/ui/button";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { PLAN_LABELS, type PlanId } from "@/lib/constants";
 import i18n from "@/i18n";
 
@@ -53,6 +68,24 @@ function FinancialPage() {
     .reduce((sum, p) => sum + p.amount_cents, 0);
 
   const planLabel = PLAN_LABELS[(subscription?.plan_id as PlanId) ?? "free"];
+  const queryClient = useQueryClient();
+  const cancelFn = useServerFn(cancelSubscription);
+  const [canceling, setCanceling] = useState(false);
+  const isPaidPlan = subscription != null && subscription.plan_id !== "free";
+  const isCanceled = subscription?.status === "canceled";
+
+  const handleCancel = async () => {
+    setCanceling(true);
+    try {
+      await cancelFn();
+      toast.success(t("subscription.canceledToast"));
+      await queryClient.invalidateQueries({ queryKey: ["financial-overview"] });
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : t("subscription.cancelError"));
+    } finally {
+      setCanceling(false);
+    }
+  };
 
   return (
     <div className="mx-auto max-w-5xl space-y-8">
@@ -70,7 +103,9 @@ function FinancialPage() {
           <p className="mt-2 text-2xl font-bold">{planLabel}</p>
           {subscription?.current_period_end && subscription.plan_id !== "free" && (
             <p className="mt-1 text-xs text-muted-foreground">
-              {t("cards.renewsAt", { date: fmtDate(subscription.current_period_end) })}
+              {isCanceled
+                ? t("cards.accessUntil", { date: fmtDate(subscription.current_period_end) })
+                : t("cards.validUntil", { date: fmtDate(subscription.current_period_end) })}
             </p>
           )}
         </Card>
@@ -93,6 +128,57 @@ function FinancialPage() {
           <p className="mt-1 text-xs text-muted-foreground">{t("cards.recentRecords")}</p>
         </Card>
       </div>
+
+
+      {isPaidPlan && (
+        <Card className="p-5">
+          <h2 className="font-semibold">{t("subscription.title")}</h2>
+          {isCanceled ? (
+            <p className="mt-2 text-sm text-muted-foreground">
+              {t("subscription.canceledInfo", {
+                date: fmtDate(subscription?.current_period_end ?? null),
+              })}
+            </p>
+          ) : (
+            <>
+              <p className="mt-2 text-sm text-muted-foreground">
+                {t("subscription.activeInfo", {
+                  date: fmtDate(subscription?.current_period_end ?? null),
+                })}
+              </p>
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <Button variant="outline" className="mt-4" disabled={canceling}>
+                    {t("subscription.cancelButton")}
+                  </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>{t("subscription.confirmTitle")}</AlertDialogTitle>
+                    <AlertDialogDescription>
+                      {t("subscription.confirmDescription", {
+                        date: fmtDate(subscription?.current_period_end ?? null),
+                      })}
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>{t("subscription.keepButton")}</AlertDialogCancel>
+                    <AlertDialogAction
+                      disabled={canceling}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        void handleCancel();
+                      }}
+                    >
+                      {t("subscription.confirmButton")}
+                    </AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
+            </>
+          )}
+        </Card>
+      )}
 
       <Card className="overflow-hidden">
         <div className="flex items-center gap-2 border-b p-4">

@@ -436,6 +436,95 @@ export function ProfessionalLandingPage() {
             </Link>
           </p>
         </section>
+
+        {/* Perguntas frequentes */}
+        <section className="mx-auto mt-32 max-w-3xl text-left" aria-labelledby="faq-title">
+          <div className="space-y-4 text-center">
+            <div className="inline-flex items-center gap-2 rounded-full border border-violet-200 bg-violet-50 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-violet-700">
+              Sem letra miúda
+            </div>
+            <h2 id="faq-title" className="font-display text-3xl font-extrabold tracking-tight md:text-5xl">
+              Perguntas frequentes
+            </h2>
+            <p className="text-muted-foreground">
+              O que você precisa saber antes de começar — direto, sem promessa exagerada.
+            </p>
+          </div>
+
+          <div className="mt-10 space-y-3">
+            {[
+              {
+                q: "Preciso de cartão para usar o plano grátis?",
+                a: "Não. Você cria a conta, ganha 10 créditos e testa sem informar dados de pagamento.",
+              },
+              {
+                q: "1 crédito vale quanto?",
+                a: "1 crédito gera 1 artigo. No grátis são 10 artigos. Artigo com imagens no Pro custa 3 créditos; no Premium está incluído.",
+              },
+              {
+                q: "Preciso conectar meu Blogger para começar?",
+                a: "Não. Você gera e revisa o artigo primeiro. Conectar o Blogger é opcional, depois, quando quiser publicar pela ferramenta — você autoriza com sua própria conta Google.",
+              },
+              {
+                q: "Como funciona o pagamento?",
+                a: "No Brasil é Pix, processado pela SyncPay. Você escolhe o plano, paga o QR Code e o acesso é liberado após a confirmação do pagamento. O Pix é pagamento único pelo período do plano, sem cobrança automática de renovação.",
+              },
+              {
+                q: "Posso cancelar?",
+                a: "Sim, a qualquer momento em Financeiro. Como o Pix não renova automaticamente, cancelar registra que você não quer renovar: o acesso continua até o fim do período já pago e depois a conta volta ao plano gratuito, sem reembolso proporcional, salvo exigência legal. No Brasil, o direito de arrependimento em até 7 dias vale conforme o Código de Defesa do Consumidor, desde que não haja consumo relevante de créditos.",
+              },
+              {
+                q: "O artigo já sai pronto para publicar?",
+                a: "Ele sai estruturado e pronto para revisar. A revisão final é sua: confira fatos, links e o tom do seu blog antes de publicar.",
+              },
+              {
+                q: "Vocês garantem posição no Google ou aprovação no AdSense?",
+                a: "Não. Ninguém pode garantir isso. A ferramenta ajuda a criar conteúdo organizado para SEO, mas posicionamento e monetização dependem do Google e do seu blog.",
+              },
+              {
+                q: "Como falo com o suporte?",
+                a: "Pela Central de Suporte dentro da ferramenta ou pelo e-mail junnior.monzart.santtos1997@gmail.com. Respondemos em até 48 horas úteis.",
+              },
+            ].map((item, i) => (
+              <details
+                key={item.q}
+                open={i === 0}
+                className="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm"
+              >
+                <summary className="cursor-pointer font-bold">{item.q}</summary>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.a}</p>
+              </details>
+            ))}
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 gap-3 text-center text-sm font-bold sm:grid-cols-3">
+            <div className="rounded-2xl bg-[#17122b] p-4 text-white">
+              Pagamento via Pix
+              <span className="block font-normal text-white/70">processado pela SyncPay</span>
+            </div>
+            <div className="rounded-2xl bg-[#17122b] p-4 text-white">
+              Seu conteúdo é seu
+              <span className="block font-normal text-white/70">titularidade garantida nos Termos</span>
+            </div>
+            <div className="rounded-2xl bg-[#17122b] p-4 text-white">
+              Sem promessa milagrosa
+              <span className="block font-normal text-white/70">SEO com revisão humana</span>
+            </div>
+          </div>
+
+          <div className="mt-10 text-center">
+            <Button
+              asChild
+              size="xl"
+              className="h-14 rounded-full bg-gradient-to-r from-violet-600 to-blue-600 px-8 text-base font-bold text-white shadow-xl shadow-violet-500/25 transition-all hover:scale-105 active:scale-95 sm:px-10 sm:text-lg"
+            >
+              <Link to="/signup">
+                Criar meu primeiro artigo grátis <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
+            </Button>
+          </div>
+        </section>
+
       </main>
 
       {/* Footer Profissional */}

@@ -9,7 +9,9 @@
     "totalInvested": "Total invested",
     "transactions": "{{count}} transaction(s)",
     "creditMoves": "Credit activity",
-    "recentRecords": "recent records"
+    "recentRecords": "recent records",
+    "validUntil": "Valid until {{date}} — Pix, no automatic renewal",
+    "accessUntil": "Canceled — access until {{date}}"
   },
   "payments": {
     "title": "Payment history",
@@ -27,5 +29,17 @@
     "failed": "Failed",
     "refunded": "Refunded",
     "canceled": "Canceled"
+  },
+  "subscription": {
+    "title": "Subscription",
+    "activeInfo": "Your plan is active until {{date}}. Pix is a one-off payment with no automatic renewal charge. Canceling records that you do not want to renew.",
+    "cancelButton": "Cancel subscription",
+    "confirmTitle": "Cancel plan renewal?",
+    "confirmDescription": "You keep access until {{date}}. After that the account returns to the free plan and no new charge is made. There is no proportional refund for the paid period, except where required by law.",
+    "keepButton": "Keep plan",
+    "confirmButton": "Yes, cancel",
+    "canceledInfo": "Renewal canceled. Access continues until {{date}}; after that the account returns to the free plan. To go paid again, subscribe again under Plans.",
+    "canceledToast": "Renewal canceled. Access kept until the end of the paid period.",
+    "cancelError": "Could not cancel. Please try again."
   }
 }
