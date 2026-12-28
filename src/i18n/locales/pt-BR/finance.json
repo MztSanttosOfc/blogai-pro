@@ -9,7 +9,9 @@
     "totalInvested": "Total investido",
     "transactions": "{{count}} transação(ões)",
     "creditMoves": "Movimentações de crédito",
-    "recentRecords": "registros recentes"
+    "recentRecords": "registros recentes",
+    "validUntil": "Válido até {{date}} — Pix sem renovação automática",
+    "accessUntil": "Cancelado — acesso até {{date}}"
   },
   "payments": {
     "title": "Histórico de pagamentos",
@@ -27,5 +29,17 @@
     "failed": "Falhou",
     "refunded": "Reembolsado",
     "canceled": "Cancelado"
+  },
+  "subscription": {
+    "title": "Assinatura",
+    "activeInfo": "Seu plano está ativo até {{date}}. O Pix é pagamento único, sem cobrança automática de renovação. Cancelar registra que você não quer renovar.",
+    "cancelButton": "Cancelar assinatura",
+    "confirmTitle": "Cancelar a renovação do plano?",
+    "confirmDescription": "Você mantém o acesso até {{date}}. Depois disso a conta volta ao plano gratuito e nenhuma cobrança nova é feita. Não há reembolso proporcional do período já pago, salvo exigência legal.",
+    "keepButton": "Manter plano",
+    "confirmButton": "Sim, cancelar",
+    "canceledInfo": "Renovação cancelada. Seu acesso continua até {{date}}; depois a conta volta ao plano gratuito. Para voltar ao plano pago, assine de novo em Planos.",
+    "canceledToast": "Renovação cancelada. Acesso mantido até o fim do período pago.",
+    "cancelError": "Não foi possível cancelar. Tente de novo."
   }
 }

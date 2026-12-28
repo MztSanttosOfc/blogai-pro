@@ -138,7 +138,7 @@ export const getFinancialOverview = createServerFn({ method: "GET" })
     const [{ data: subscription }, { data: payments }, { data: credits }] = await Promise.all([
       supabase
         .from("subscriptions")
-        .select("plan_id, status, started_at, current_period_end")
+        .select("plan_id, status, started_at, current_period_end, stripe_subscription_id")
         .maybeSingle(),
       supabase
         .from("payments")
@@ -156,5 +156,79 @@ export const getFinancialOverview = createServerFn({ method: "GET" })
       subscription: subscription ?? null,
       payments: payments ?? [],
       credits: credits ?? [],
+    };
+  });
+
+/**
+ * Cancels future renewal of the user's paid plan.
+ * Pix (SyncPay) is a one-off charge per period with no automatic renewal, so
+ * canceling records the intent (status=canceled) and keeps access until
+ * current_period_end; after that the account returns to free. Stripe
+ * subscriptions are set to cancel at period end. No refund is issued here.
+ */
+export const cancelSubscription = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { userId } = context;
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+
+    const { data: subscription } = await supabaseAdmin
+      .from("subscriptions")
+      .select("plan_id, status, current_period_end, stripe_subscription_id")
+      .eq("user_id", userId)
+      .maybeSingle();
+
+    if (!subscription || subscription.plan_id === "free") {
+      throw new Error("Você não tem um plano pago ativo para cancelar.");
+    }
+    if (subscription.status === "canceled") {
+      return {
+        status: "canceled" as const,
+        currentPeriodEnd: subscription.current_period_end,
+        alreadyCanceled: true,
+      };
+    }
+
+    if (subscription.stripe_subscription_id) {
+      const { cancelStripeSubscriptionAtPeriodEnd } = await import("./stripe.server");
+      await cancelStripeSubscriptionAtPeriodEnd(subscription.stripe_subscription_id);
+    }
+
+    const periodEnded =
+      subscription.current_period_end != null &&
+      new Date(subscription.current_period_end).getTime() <= Date.now();
+
+    const { error } = await supabaseAdmin
+      .from("subscriptions")
+      .update(
+        periodEnded
+          ? { status: "canceled", plan_id: "free", updated_at: new Date().toISOString() }
+          : { status: "canceled", updated_at: new Date().toISOString() },
+      )
+      .eq("user_id", userId);
+    if (error) throw new Error("Não foi possível cancelar a assinatura.");
+
+    if (periodEnded) {
+      await supabaseAdmin
+        .from("profiles")
+        .update({ plan: "free", updated_at: new Date().toISOString() })
+        .eq("id", userId);
+    }
+
+    await supabaseAdmin.from("financial_logs").insert({
+      event: "subscription.canceled",
+      level: "info",
+      user_id: userId,
+      payload: {
+        plan_id: subscription.plan_id,
+        current_period_end: subscription.current_period_end,
+        provider: subscription.stripe_subscription_id ? "stripe" : "syncpay_pix",
+      },
+    });
+
+    return {
+      status: "canceled" as const,
+      currentPeriodEnd: subscription.current_period_end,
+      alreadyCanceled: false,
     };
   });

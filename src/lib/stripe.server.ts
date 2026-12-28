@@ -135,3 +135,8 @@ export async function getStripeSession(sessionId: string): Promise<Stripe.Checko
     expand: ["subscription", "payment_intent"],
   });
 }
+
+/** Cancels a Stripe subscription at period end, keeping paid access until then. */
+export async function cancelStripeSubscriptionAtPeriodEnd(subscriptionId: string): Promise<void> {
+  await getStripe().subscriptions.update(subscriptionId, { cancel_at_period_end: true });
+}
