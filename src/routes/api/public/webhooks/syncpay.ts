@@ -3,12 +3,13 @@ import { createFileRoute } from "@tanstack/react-router";
 /**
  * SyncPay webhook receiver.
  *
- * SyncPay does NOT provide a webhook signing secret, so the payload itself is
- * treated as UNTRUSTED. We only use it to learn which transaction changed, then
- * we independently re-query SyncPay's API for the real status before activating
- * any plan. This makes the endpoint safe to expose publicly.
+ * Legacy cash-in payloads are UNTRUSTED: we re-query SyncPay's API for the
+ * real status before activating any plan. Subscription events
+ * (Pix Automático) carry X-Subscription-Event + X-Webhook-Signature
+ * (HMAC-SHA256 of the raw body with the per-webhook secret registered in
+ * syncpay_webhooks) and are validated before processing.
  *
- * URL (production): https://monzart.com.br/api/public/webhooks/syncpay
+ * URL (production): https://app.monzart.com.br/api/public/webhooks/syncpay
  */
 
 // Best-effort, in-process rate limiter (per source IP). Worker instances are
@@ -48,6 +49,40 @@ export const Route = createFileRoute("/api/public/webhooks/syncpay")({
             return new Response("payload too large", { status: 413 });
           }
           const body = raw ? (JSON.parse(raw) as Record<string, unknown>) : {};
+
+          // Assinatura / Pix Automático: valida HMAC com o segredo do
+          // webhook daquele evento antes de qualquer efeito.
+          const subscriptionEvent = request.headers.get("x-subscription-event");
+          if (subscriptionEvent) {
+            if (subscriptionEvent === "webhook.test") {
+              return new Response("ok");
+            }
+            const { supabaseAdmin } = await import(
+              "@/integrations/supabase/client.server"
+            );
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            const admin = supabaseAdmin as any;
+            const { data: hook } = await admin
+              .from("syncpay_webhooks")
+              .select("secret")
+              .eq("event", subscriptionEvent)
+              .maybeSingle();
+            if (!hook?.secret) {
+              return new Response("webhook not registered", { status: 401 });
+            }
+            const { verifySubscriptionSignature, processSubscriptionEvent } =
+              await import("@/lib/pix-automatico.server");
+            const valid = await verifySubscriptionSignature(
+              raw,
+              request.headers.get("x-webhook-signature"),
+              hook.secret,
+            );
+            if (!valid) {
+              return new Response("invalid signature", { status: 401 });
+            }
+            await processSubscriptionEvent(admin, subscriptionEvent, body);
+            return new Response("ok");
+          }
 
           // SyncPay payloads vary; accept the most common identifier fields.
           const data = (body.data as Record<string, unknown>) ?? body;

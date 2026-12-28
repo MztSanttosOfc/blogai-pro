@@ -105,7 +105,9 @@ function FinancialPage() {
             <p className="mt-1 text-xs text-muted-foreground">
               {isCanceled
                 ? t("cards.accessUntil", { date: fmtDate(subscription.current_period_end) })
-                : t("cards.validUntil", { date: fmtDate(subscription.current_period_end) })}
+                : subscription.billing_method === "pix_automatico"
+                  ? t("cards.renewsAt", { date: fmtDate(subscription.current_period_end) })
+                  : t("cards.validUntil", { date: fmtDate(subscription.current_period_end) })}
             </p>
           )}
         </Card>
@@ -142,9 +144,13 @@ function FinancialPage() {
           ) : (
             <>
               <p className="mt-2 text-sm text-muted-foreground">
-                {t("subscription.activeInfo", {
-                  date: fmtDate(subscription?.current_period_end ?? null),
-                })}
+                {subscription?.billing_method === "pix_automatico"
+                  ? t("subscription.activeInfoAutomatic", {
+                      date: fmtDate(subscription?.current_period_end ?? null),
+                    })
+                  : t("subscription.activeInfo", {
+                      date: fmtDate(subscription?.current_period_end ?? null),
+                    })}
               </p>
               <AlertDialog>
                 <AlertDialogTrigger asChild>

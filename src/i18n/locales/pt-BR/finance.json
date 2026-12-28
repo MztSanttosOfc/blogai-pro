@@ -5,7 +5,7 @@
   "loadError": "Não foi possível carregar os dados financeiros: {{error}}",
   "cards": {
     "plan": "Plano atual",
-    "renewsAt": "Renova em {{date}}",
+    "renewsAt": "Renova automaticamente em {{date}} — Pix Automático",
     "totalInvested": "Total investido",
     "transactions": "{{count}} transação(ões)",
     "creditMoves": "Movimentações de crédito",
@@ -40,6 +40,7 @@
     "confirmButton": "Sim, cancelar",
     "canceledInfo": "Renovação cancelada. Seu acesso continua até {{date}}; depois a conta volta ao plano gratuito. Para voltar ao plano pago, assine de novo em Planos.",
     "canceledToast": "Renovação cancelada. Acesso mantido até o fim do período pago.",
-    "cancelError": "Não foi possível cancelar. Tente de novo."
+    "cancelError": "Não foi possível cancelar. Tente de novo.",
+    "activeInfoAutomatic": "Seu plano renova automaticamente via Pix Automático em {{date}}. Cancelar encerra a autorização no banco e as próximas cobranças; o acesso continua até o fim do período já pago."
   }
 }

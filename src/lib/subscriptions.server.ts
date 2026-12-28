@@ -10,6 +10,8 @@ export interface CurrentSubscription {
   started_at: string | null;
   current_period_end: string | null;
   stripe_subscription_id?: string | null;
+  billing_method?: string | null;
+  provider_status?: string | null;
 }
 
 export interface ExpirableSubscription {
@@ -17,6 +19,8 @@ export interface ExpirableSubscription {
   status: string;
   current_period_end: string | null;
   stripe_subscription_id?: string | null;
+  billing_method?: string | null;
+  provider_status?: string | null;
 }
 
 /**
@@ -33,6 +37,14 @@ export function shouldExpireSubscription(
   if (!sub || sub.plan_id === "free" || !sub.current_period_end) return false;
   if (new Date(sub.current_period_end).getTime() > now.getTime()) return false;
   if (sub.stripe_subscription_id && sub.status === "active") return false;
+  // Pix Automático ativo: tolerância de 7 dias após o fim do período para
+  // a cobrança automática confirmar; inadimplência confirmada pelo webhook
+  // (provider_status=delinquent) retira o acesso sem esperar a tolerância.
+  if (sub.billing_method === "pix_automatico" && sub.status === "active") {
+    if (sub.provider_status === "delinquent") return true;
+    const graceEnd = new Date(sub.current_period_end).getTime() + 7 * 24 * 60 * 60 * 1000;
+    return now.getTime() > graceEnd;
+  }
   return sub.status === "active" || sub.status === "canceled";
 }
 
@@ -49,7 +61,7 @@ export async function enforceExpiredSubscription(
 ): Promise<boolean> {
   const { data: sub } = await supabaseAdmin
     .from("subscriptions")
-    .select("plan_id, status, current_period_end, stripe_subscription_id")
+    .select("plan_id, status, current_period_end, stripe_subscription_id, billing_method, provider_status")
     .eq("user_id", userId)
     .maybeSingle();
   if (!shouldExpireSubscription(sub, now)) return false;
@@ -74,7 +86,7 @@ export async function enforceExpiredSubscription(
     payload: {
       plan_id: sub!.plan_id,
       current_period_end: sub!.current_period_end,
-      provider: sub!.stripe_subscription_id ? "stripe" : "syncpay_pix",
+      provider: sub!.stripe_subscription_id ? "stripe" : sub!.billing_method === "pix_automatico" ? "syncpay_pix_automatico" : "syncpay_pix",
     },
   });
   return true;

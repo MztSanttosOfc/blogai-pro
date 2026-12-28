@@ -5,7 +5,7 @@
   "loadError": "Could not load financial data: {{error}}",
   "cards": {
     "plan": "Current plan",
-    "renewsAt": "Renews on {{date}}",
+    "renewsAt": "Renews automatically on {{date}} — Pix Automático",
     "totalInvested": "Total invested",
     "transactions": "{{count}} transaction(s)",
     "creditMoves": "Credit activity",
@@ -40,6 +40,7 @@
     "confirmButton": "Yes, cancel",
     "canceledInfo": "Renewal canceled. Access continues until {{date}}; after that the account returns to the free plan. To go paid again, subscribe again under Plans.",
     "canceledToast": "Renewal canceled. Access kept until the end of the paid period.",
-    "cancelError": "Could not cancel. Please try again."
+    "cancelError": "Could not cancel. Please try again.",
+    "activeInfoAutomatic": "Your plan renews automatically via Pix Automático on {{date}}. Canceling ends the bank authorization and future charges; access continues until the end of the paid period."
   }
 }

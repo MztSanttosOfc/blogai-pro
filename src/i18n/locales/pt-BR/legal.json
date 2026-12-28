@@ -86,7 +86,7 @@
       },
       {
         "q": "Quais formas de pagamento são aceitas?",
-        "a": "Pix em reais, processado pela SyncPay, em pagamento único pelo período do plano e sem renovação automática. É o meio oferecido no checkout atualmente."
+        "a": "Pix em reais, processado pela SyncPay. No checkout você escolhe pagamento único pelo período de 30 dias ou renovação automática via Pix Automático, autorizada uma vez no app do seu banco e cancelável quando quiser em Financeiro."
       },
       {
         "q": "Como cancelo minha assinatura?",
