@@ -258,6 +258,31 @@ export function buildOpenApiDocument(origin: string) {
           parameters: paginationParams,
           responses: { "200": envelopeResponse("Artigos"), ...commonErrors },
         },
+        post: {
+          summary: "Gera artigo com IA (consome créditos do plano)",
+          parameters: [{ $ref: "#/components/parameters/IdempotencyKey" }],
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  properties: {
+                    topic: { type: "string", description: "Tema/palavra-chave (ou keyword)" },
+                    keyword: { type: "string" },
+                    title: { type: "string" },
+                    tone: { type: "string", example: "Profissional" },
+                    language: { type: "string", example: "Português" },
+                    length: { type: "integer", description: "Palavras (ou wordCount), 300-3000" },
+                    wordCount: { type: "integer" },
+                    includeImages: { type: "boolean" },
+                  },
+                },
+              },
+            },
+          },
+          responses: { "201": envelopeResponse("Artigo gerado"), ...commonErrors },
+        },
       },
       "/articles/{id}": {
         get: {
