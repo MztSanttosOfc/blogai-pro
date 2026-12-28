@@ -12,11 +12,11 @@ export const Route = createFileRoute("/api/v1/credits/transactions")({
       OPTIONS: () => corsPreflight(),
       GET: withAuth(async ({ ctx, url, requestId }) => {
         const params = parseListParams(url);
-        const items = await listCreditTransactionsFor(ctx.supabase, {
+        const items = await listCreditTransactionsFor(ctx.supabase, ctx.userId, {
           limit: params.per_page,
         });
         return jsonOk(items, { requestId });
-      }),
+      }, { scope: "credits:read" }),
     },
   },
 });

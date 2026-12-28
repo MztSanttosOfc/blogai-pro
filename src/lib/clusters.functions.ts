@@ -199,13 +199,13 @@ export const saveCluster = createServerFn({ method: "POST" })
 /** List the user's saved clusters. */
 export const listClusters = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .handler(({ context }): Promise<StoredCluster[]> => listClustersFor(context.supabase));
+  .handler(({ context }): Promise<StoredCluster[]> => listClustersFor(context.supabase, context.userId));
 
 /** Delete a saved cluster. */
 export const deleteCluster = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => z.object({ id: z.string().uuid() }).parse(input))
   .handler(async ({ data, context }) => {
-    await deleteClusterFor(context.supabase, data.id);
+    await deleteClusterFor(context.supabase, context.userId, data.id);
     return { ok: true };
   });

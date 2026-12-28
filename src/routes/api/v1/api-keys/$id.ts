@@ -23,7 +23,7 @@ export const Route = createFileRoute("/api/v1/api-keys/$id")({
         if (error) throw new ApiError("internal_error", error.message, 500);
         if (!data) throw new ApiError("not_found", "API Key não encontrada.", 404);
         return jsonOk({ id: data.id, revoked_at: data.revoked_at }, { requestId });
-      }),
+      }, { jwtOnly: true }),
     },
   },
 });

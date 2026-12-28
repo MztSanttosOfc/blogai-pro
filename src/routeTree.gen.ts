@@ -59,15 +59,19 @@ import { Route as ApiV1SmartProfileIndexRouteImport } from './routes/api/v1/smar
 import { Route as ApiV1SchedulingIndexRouteImport } from './routes/api/v1/scheduling/index'
 import { Route as ApiV1ProfileIndexRouteImport } from './routes/api/v1/profile/index'
 import { Route as ApiV1PlansIndexRouteImport } from './routes/api/v1/plans/index'
+import { Route as ApiV1PagesIndexRouteImport } from './routes/api/v1/pages/index'
 import { Route as ApiV1FeedbackIndexRouteImport } from './routes/api/v1/feedback/index'
+import { Route as ApiV1DashboardIndexRouteImport } from './routes/api/v1/dashboard/index'
 import { Route as ApiV1CreditsIndexRouteImport } from './routes/api/v1/credits/index'
 import { Route as ApiV1ClustersIndexRouteImport } from './routes/api/v1/clusters/index'
 import { Route as ApiV1ArticlesIndexRouteImport } from './routes/api/v1/articles/index'
 import { Route as ApiV1ApiKeysIndexRouteImport } from './routes/api/v1/api-keys/index'
 import { Route as ApiV1SubscriptionsCurrentRouteImport } from './routes/api/v1/subscriptions/current'
 import { Route as ApiV1SeoStatusRouteImport } from './routes/api/v1/seo/status'
+import { Route as ApiV1SeoPerformanceRouteImport } from './routes/api/v1/seo/performance'
 import { Route as ApiV1SchedulingIdRouteImport } from './routes/api/v1/scheduling/$id'
 import { Route as ApiV1PaymentsCheckoutRouteImport } from './routes/api/v1/payments/checkout'
+import { Route as ApiV1PagesTypeRouteImport } from './routes/api/v1/pages/$type'
 import { Route as ApiV1CreditsTransactionsRouteImport } from './routes/api/v1/credits/transactions'
 import { Route as ApiV1ClustersIdRouteImport } from './routes/api/v1/clusters/$id'
 import { Route as ApiV1BloggerStatusRouteImport } from './routes/api/v1/blogger/status'
@@ -81,6 +85,9 @@ import { Route as ApiPublicWebhooksStripeRouteImport } from './routes/api/public
 import { Route as ApiPublicHooksPublishScheduledRouteImport } from './routes/api/public/hooks/publish-scheduled'
 import { Route as ApiPublicHooksActivationReminderRouteImport } from './routes/api/public/hooks/activation-reminder'
 import { Route as ApiPublicActivationReminderOptOutRouteImport } from './routes/api/public/activation-reminder/opt-out'
+import { Route as ApiV1PagesTypeWordpressRouteImport } from './routes/api/v1/pages/$type.wordpress'
+import { Route as ApiV1ArticlesIdWordpressRouteImport } from './routes/api/v1/articles/$id.wordpress'
+import { Route as ApiV1ArticlesIdDuplicateRouteImport } from './routes/api/v1/articles/$id.duplicate'
 
 const SuporteRoute = SuporteRouteImport.update({
   id: '/suporte',
@@ -343,9 +350,19 @@ const ApiV1PlansIndexRoute = ApiV1PlansIndexRouteImport.update({
   path: '/api/v1/plans/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiV1PagesIndexRoute = ApiV1PagesIndexRouteImport.update({
+  id: '/api/v1/pages/',
+  path: '/api/v1/pages/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiV1FeedbackIndexRoute = ApiV1FeedbackIndexRouteImport.update({
   id: '/api/v1/feedback/',
   path: '/api/v1/feedback/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1DashboardIndexRoute = ApiV1DashboardIndexRouteImport.update({
+  id: '/api/v1/dashboard/',
+  path: '/api/v1/dashboard/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiV1CreditsIndexRoute = ApiV1CreditsIndexRouteImport.update({
@@ -379,6 +396,11 @@ const ApiV1SeoStatusRoute = ApiV1SeoStatusRouteImport.update({
   path: '/api/v1/seo/status',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiV1SeoPerformanceRoute = ApiV1SeoPerformanceRouteImport.update({
+  id: '/api/v1/seo/performance',
+  path: '/api/v1/seo/performance',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiV1SchedulingIdRoute = ApiV1SchedulingIdRouteImport.update({
   id: '/api/v1/scheduling/$id',
   path: '/api/v1/scheduling/$id',
@@ -387,6 +409,11 @@ const ApiV1SchedulingIdRoute = ApiV1SchedulingIdRouteImport.update({
 const ApiV1PaymentsCheckoutRoute = ApiV1PaymentsCheckoutRouteImport.update({
   id: '/api/v1/payments/checkout',
   path: '/api/v1/payments/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1PagesTypeRoute = ApiV1PagesTypeRouteImport.update({
+  id: '/api/v1/pages/$type',
+  path: '/api/v1/pages/$type',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiV1CreditsTransactionsRoute =
@@ -459,6 +486,23 @@ const ApiPublicActivationReminderOptOutRoute =
     path: '/api/public/activation-reminder/opt-out',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiV1PagesTypeWordpressRoute = ApiV1PagesTypeWordpressRouteImport.update({
+  id: '/wordpress',
+  path: '/wordpress',
+  getParentRoute: () => ApiV1PagesTypeRoute,
+} as any)
+const ApiV1ArticlesIdWordpressRoute =
+  ApiV1ArticlesIdWordpressRouteImport.update({
+    id: '/wordpress',
+    path: '/wordpress',
+    getParentRoute: () => ApiV1ArticlesIdRoute,
+  } as any)
+const ApiV1ArticlesIdDuplicateRoute =
+  ApiV1ArticlesIdDuplicateRouteImport.update({
+    id: '/duplicate',
+    path: '/duplicate',
+    getParentRoute: () => ApiV1ArticlesIdRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -512,26 +556,33 @@ export interface FileRoutesByFullPath {
   '/api/public/webhooks/stripe': typeof ApiPublicWebhooksStripeRoute
   '/api/public/webhooks/syncpay': typeof ApiPublicWebhooksSyncpayRoute
   '/api/v1/api-keys/$id': typeof ApiV1ApiKeysIdRoute
-  '/api/v1/articles/$id': typeof ApiV1ArticlesIdRoute
+  '/api/v1/articles/$id': typeof ApiV1ArticlesIdRouteWithChildren
   '/api/v1/auth/login': typeof ApiV1AuthLoginRoute
   '/api/v1/auth/me': typeof ApiV1AuthMeRoute
   '/api/v1/auth/refresh': typeof ApiV1AuthRefreshRoute
   '/api/v1/blogger/status': typeof ApiV1BloggerStatusRoute
   '/api/v1/clusters/$id': typeof ApiV1ClustersIdRoute
   '/api/v1/credits/transactions': typeof ApiV1CreditsTransactionsRoute
+  '/api/v1/pages/$type': typeof ApiV1PagesTypeRouteWithChildren
   '/api/v1/payments/checkout': typeof ApiV1PaymentsCheckoutRoute
   '/api/v1/scheduling/$id': typeof ApiV1SchedulingIdRoute
+  '/api/v1/seo/performance': typeof ApiV1SeoPerformanceRoute
   '/api/v1/seo/status': typeof ApiV1SeoStatusRoute
   '/api/v1/subscriptions/current': typeof ApiV1SubscriptionsCurrentRoute
   '/api/v1/api-keys/': typeof ApiV1ApiKeysIndexRoute
   '/api/v1/articles/': typeof ApiV1ArticlesIndexRoute
   '/api/v1/clusters/': typeof ApiV1ClustersIndexRoute
   '/api/v1/credits/': typeof ApiV1CreditsIndexRoute
+  '/api/v1/dashboard/': typeof ApiV1DashboardIndexRoute
   '/api/v1/feedback/': typeof ApiV1FeedbackIndexRoute
+  '/api/v1/pages/': typeof ApiV1PagesIndexRoute
   '/api/v1/plans/': typeof ApiV1PlansIndexRoute
   '/api/v1/profile/': typeof ApiV1ProfileIndexRoute
   '/api/v1/scheduling/': typeof ApiV1SchedulingIndexRoute
   '/api/v1/smart-profile/': typeof ApiV1SmartProfileIndexRoute
+  '/api/v1/articles/$id/duplicate': typeof ApiV1ArticlesIdDuplicateRoute
+  '/api/v1/articles/$id/wordpress': typeof ApiV1ArticlesIdWordpressRoute
+  '/api/v1/pages/$type/wordpress': typeof ApiV1PagesTypeWordpressRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -585,26 +636,33 @@ export interface FileRoutesByTo {
   '/api/public/webhooks/stripe': typeof ApiPublicWebhooksStripeRoute
   '/api/public/webhooks/syncpay': typeof ApiPublicWebhooksSyncpayRoute
   '/api/v1/api-keys/$id': typeof ApiV1ApiKeysIdRoute
-  '/api/v1/articles/$id': typeof ApiV1ArticlesIdRoute
+  '/api/v1/articles/$id': typeof ApiV1ArticlesIdRouteWithChildren
   '/api/v1/auth/login': typeof ApiV1AuthLoginRoute
   '/api/v1/auth/me': typeof ApiV1AuthMeRoute
   '/api/v1/auth/refresh': typeof ApiV1AuthRefreshRoute
   '/api/v1/blogger/status': typeof ApiV1BloggerStatusRoute
   '/api/v1/clusters/$id': typeof ApiV1ClustersIdRoute
   '/api/v1/credits/transactions': typeof ApiV1CreditsTransactionsRoute
+  '/api/v1/pages/$type': typeof ApiV1PagesTypeRouteWithChildren
   '/api/v1/payments/checkout': typeof ApiV1PaymentsCheckoutRoute
   '/api/v1/scheduling/$id': typeof ApiV1SchedulingIdRoute
+  '/api/v1/seo/performance': typeof ApiV1SeoPerformanceRoute
   '/api/v1/seo/status': typeof ApiV1SeoStatusRoute
   '/api/v1/subscriptions/current': typeof ApiV1SubscriptionsCurrentRoute
   '/api/v1/api-keys': typeof ApiV1ApiKeysIndexRoute
   '/api/v1/articles': typeof ApiV1ArticlesIndexRoute
   '/api/v1/clusters': typeof ApiV1ClustersIndexRoute
   '/api/v1/credits': typeof ApiV1CreditsIndexRoute
+  '/api/v1/dashboard': typeof ApiV1DashboardIndexRoute
   '/api/v1/feedback': typeof ApiV1FeedbackIndexRoute
+  '/api/v1/pages': typeof ApiV1PagesIndexRoute
   '/api/v1/plans': typeof ApiV1PlansIndexRoute
   '/api/v1/profile': typeof ApiV1ProfileIndexRoute
   '/api/v1/scheduling': typeof ApiV1SchedulingIndexRoute
   '/api/v1/smart-profile': typeof ApiV1SmartProfileIndexRoute
+  '/api/v1/articles/$id/duplicate': typeof ApiV1ArticlesIdDuplicateRoute
+  '/api/v1/articles/$id/wordpress': typeof ApiV1ArticlesIdWordpressRoute
+  '/api/v1/pages/$type/wordpress': typeof ApiV1PagesTypeWordpressRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -660,26 +718,33 @@ export interface FileRoutesById {
   '/api/public/webhooks/stripe': typeof ApiPublicWebhooksStripeRoute
   '/api/public/webhooks/syncpay': typeof ApiPublicWebhooksSyncpayRoute
   '/api/v1/api-keys/$id': typeof ApiV1ApiKeysIdRoute
-  '/api/v1/articles/$id': typeof ApiV1ArticlesIdRoute
+  '/api/v1/articles/$id': typeof ApiV1ArticlesIdRouteWithChildren
   '/api/v1/auth/login': typeof ApiV1AuthLoginRoute
   '/api/v1/auth/me': typeof ApiV1AuthMeRoute
   '/api/v1/auth/refresh': typeof ApiV1AuthRefreshRoute
   '/api/v1/blogger/status': typeof ApiV1BloggerStatusRoute
   '/api/v1/clusters/$id': typeof ApiV1ClustersIdRoute
   '/api/v1/credits/transactions': typeof ApiV1CreditsTransactionsRoute
+  '/api/v1/pages/$type': typeof ApiV1PagesTypeRouteWithChildren
   '/api/v1/payments/checkout': typeof ApiV1PaymentsCheckoutRoute
   '/api/v1/scheduling/$id': typeof ApiV1SchedulingIdRoute
+  '/api/v1/seo/performance': typeof ApiV1SeoPerformanceRoute
   '/api/v1/seo/status': typeof ApiV1SeoStatusRoute
   '/api/v1/subscriptions/current': typeof ApiV1SubscriptionsCurrentRoute
   '/api/v1/api-keys/': typeof ApiV1ApiKeysIndexRoute
   '/api/v1/articles/': typeof ApiV1ArticlesIndexRoute
   '/api/v1/clusters/': typeof ApiV1ClustersIndexRoute
   '/api/v1/credits/': typeof ApiV1CreditsIndexRoute
+  '/api/v1/dashboard/': typeof ApiV1DashboardIndexRoute
   '/api/v1/feedback/': typeof ApiV1FeedbackIndexRoute
+  '/api/v1/pages/': typeof ApiV1PagesIndexRoute
   '/api/v1/plans/': typeof ApiV1PlansIndexRoute
   '/api/v1/profile/': typeof ApiV1ProfileIndexRoute
   '/api/v1/scheduling/': typeof ApiV1SchedulingIndexRoute
   '/api/v1/smart-profile/': typeof ApiV1SmartProfileIndexRoute
+  '/api/v1/articles/$id/duplicate': typeof ApiV1ArticlesIdDuplicateRoute
+  '/api/v1/articles/$id/wordpress': typeof ApiV1ArticlesIdWordpressRoute
+  '/api/v1/pages/$type/wordpress': typeof ApiV1PagesTypeWordpressRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -742,19 +807,26 @@ export interface FileRouteTypes {
     | '/api/v1/blogger/status'
     | '/api/v1/clusters/$id'
     | '/api/v1/credits/transactions'
+    | '/api/v1/pages/$type'
     | '/api/v1/payments/checkout'
     | '/api/v1/scheduling/$id'
+    | '/api/v1/seo/performance'
     | '/api/v1/seo/status'
     | '/api/v1/subscriptions/current'
     | '/api/v1/api-keys/'
     | '/api/v1/articles/'
     | '/api/v1/clusters/'
     | '/api/v1/credits/'
+    | '/api/v1/dashboard/'
     | '/api/v1/feedback/'
+    | '/api/v1/pages/'
     | '/api/v1/plans/'
     | '/api/v1/profile/'
     | '/api/v1/scheduling/'
     | '/api/v1/smart-profile/'
+    | '/api/v1/articles/$id/duplicate'
+    | '/api/v1/articles/$id/wordpress'
+    | '/api/v1/pages/$type/wordpress'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -815,19 +887,26 @@ export interface FileRouteTypes {
     | '/api/v1/blogger/status'
     | '/api/v1/clusters/$id'
     | '/api/v1/credits/transactions'
+    | '/api/v1/pages/$type'
     | '/api/v1/payments/checkout'
     | '/api/v1/scheduling/$id'
+    | '/api/v1/seo/performance'
     | '/api/v1/seo/status'
     | '/api/v1/subscriptions/current'
     | '/api/v1/api-keys'
     | '/api/v1/articles'
     | '/api/v1/clusters'
     | '/api/v1/credits'
+    | '/api/v1/dashboard'
     | '/api/v1/feedback'
+    | '/api/v1/pages'
     | '/api/v1/plans'
     | '/api/v1/profile'
     | '/api/v1/scheduling'
     | '/api/v1/smart-profile'
+    | '/api/v1/articles/$id/duplicate'
+    | '/api/v1/articles/$id/wordpress'
+    | '/api/v1/pages/$type/wordpress'
   id:
     | '__root__'
     | '/'
@@ -889,19 +968,26 @@ export interface FileRouteTypes {
     | '/api/v1/blogger/status'
     | '/api/v1/clusters/$id'
     | '/api/v1/credits/transactions'
+    | '/api/v1/pages/$type'
     | '/api/v1/payments/checkout'
     | '/api/v1/scheduling/$id'
+    | '/api/v1/seo/performance'
     | '/api/v1/seo/status'
     | '/api/v1/subscriptions/current'
     | '/api/v1/api-keys/'
     | '/api/v1/articles/'
     | '/api/v1/clusters/'
     | '/api/v1/credits/'
+    | '/api/v1/dashboard/'
     | '/api/v1/feedback/'
+    | '/api/v1/pages/'
     | '/api/v1/plans/'
     | '/api/v1/profile/'
     | '/api/v1/scheduling/'
     | '/api/v1/smart-profile/'
+    | '/api/v1/articles/$id/duplicate'
+    | '/api/v1/articles/$id/wordpress'
+    | '/api/v1/pages/$type/wordpress'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -925,22 +1011,26 @@ export interface RootRouteChildren {
   ApiPublicWebhooksStripeRoute: typeof ApiPublicWebhooksStripeRoute
   ApiPublicWebhooksSyncpayRoute: typeof ApiPublicWebhooksSyncpayRoute
   ApiV1ApiKeysIdRoute: typeof ApiV1ApiKeysIdRoute
-  ApiV1ArticlesIdRoute: typeof ApiV1ArticlesIdRoute
+  ApiV1ArticlesIdRoute: typeof ApiV1ArticlesIdRouteWithChildren
   ApiV1AuthLoginRoute: typeof ApiV1AuthLoginRoute
   ApiV1AuthMeRoute: typeof ApiV1AuthMeRoute
   ApiV1AuthRefreshRoute: typeof ApiV1AuthRefreshRoute
   ApiV1BloggerStatusRoute: typeof ApiV1BloggerStatusRoute
   ApiV1ClustersIdRoute: typeof ApiV1ClustersIdRoute
   ApiV1CreditsTransactionsRoute: typeof ApiV1CreditsTransactionsRoute
+  ApiV1PagesTypeRoute: typeof ApiV1PagesTypeRouteWithChildren
   ApiV1PaymentsCheckoutRoute: typeof ApiV1PaymentsCheckoutRoute
   ApiV1SchedulingIdRoute: typeof ApiV1SchedulingIdRoute
+  ApiV1SeoPerformanceRoute: typeof ApiV1SeoPerformanceRoute
   ApiV1SeoStatusRoute: typeof ApiV1SeoStatusRoute
   ApiV1SubscriptionsCurrentRoute: typeof ApiV1SubscriptionsCurrentRoute
   ApiV1ApiKeysIndexRoute: typeof ApiV1ApiKeysIndexRoute
   ApiV1ArticlesIndexRoute: typeof ApiV1ArticlesIndexRoute
   ApiV1ClustersIndexRoute: typeof ApiV1ClustersIndexRoute
   ApiV1CreditsIndexRoute: typeof ApiV1CreditsIndexRoute
+  ApiV1DashboardIndexRoute: typeof ApiV1DashboardIndexRoute
   ApiV1FeedbackIndexRoute: typeof ApiV1FeedbackIndexRoute
+  ApiV1PagesIndexRoute: typeof ApiV1PagesIndexRoute
   ApiV1PlansIndexRoute: typeof ApiV1PlansIndexRoute
   ApiV1ProfileIndexRoute: typeof ApiV1ProfileIndexRoute
   ApiV1SchedulingIndexRoute: typeof ApiV1SchedulingIndexRoute
@@ -1299,11 +1389,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiV1PlansIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v1/pages/': {
+      id: '/api/v1/pages/'
+      path: '/api/v1/pages'
+      fullPath: '/api/v1/pages/'
+      preLoaderRoute: typeof ApiV1PagesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/v1/feedback/': {
       id: '/api/v1/feedback/'
       path: '/api/v1/feedback'
       fullPath: '/api/v1/feedback/'
       preLoaderRoute: typeof ApiV1FeedbackIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/dashboard/': {
+      id: '/api/v1/dashboard/'
+      path: '/api/v1/dashboard'
+      fullPath: '/api/v1/dashboard/'
+      preLoaderRoute: typeof ApiV1DashboardIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/v1/credits/': {
@@ -1348,6 +1452,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiV1SeoStatusRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v1/seo/performance': {
+      id: '/api/v1/seo/performance'
+      path: '/api/v1/seo/performance'
+      fullPath: '/api/v1/seo/performance'
+      preLoaderRoute: typeof ApiV1SeoPerformanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/v1/scheduling/$id': {
       id: '/api/v1/scheduling/$id'
       path: '/api/v1/scheduling/$id'
@@ -1360,6 +1471,13 @@ declare module '@tanstack/react-router' {
       path: '/api/v1/payments/checkout'
       fullPath: '/api/v1/payments/checkout'
       preLoaderRoute: typeof ApiV1PaymentsCheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/pages/$type': {
+      id: '/api/v1/pages/$type'
+      path: '/api/v1/pages/$type'
+      fullPath: '/api/v1/pages/$type'
+      preLoaderRoute: typeof ApiV1PagesTypeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/v1/credits/transactions': {
@@ -1452,6 +1570,27 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/public/activation-reminder/opt-out'
       preLoaderRoute: typeof ApiPublicActivationReminderOptOutRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/pages/$type/wordpress': {
+      id: '/api/v1/pages/$type/wordpress'
+      path: '/wordpress'
+      fullPath: '/api/v1/pages/$type/wordpress'
+      preLoaderRoute: typeof ApiV1PagesTypeWordpressRouteImport
+      parentRoute: typeof ApiV1PagesTypeRoute
+    }
+    '/api/v1/articles/$id/wordpress': {
+      id: '/api/v1/articles/$id/wordpress'
+      path: '/wordpress'
+      fullPath: '/api/v1/articles/$id/wordpress'
+      preLoaderRoute: typeof ApiV1ArticlesIdWordpressRouteImport
+      parentRoute: typeof ApiV1ArticlesIdRoute
+    }
+    '/api/v1/articles/$id/duplicate': {
+      id: '/api/v1/articles/$id/duplicate'
+      path: '/duplicate'
+      fullPath: '/api/v1/articles/$id/duplicate'
+      preLoaderRoute: typeof ApiV1ArticlesIdDuplicateRouteImport
+      parentRoute: typeof ApiV1ArticlesIdRoute
     }
   }
 }
@@ -1556,6 +1695,32 @@ const LegalRouteChildren: LegalRouteChildren = {
 
 const LegalRouteWithChildren = LegalRoute._addFileChildren(LegalRouteChildren)
 
+interface ApiV1ArticlesIdRouteChildren {
+  ApiV1ArticlesIdDuplicateRoute: typeof ApiV1ArticlesIdDuplicateRoute
+  ApiV1ArticlesIdWordpressRoute: typeof ApiV1ArticlesIdWordpressRoute
+}
+
+const ApiV1ArticlesIdRouteChildren: ApiV1ArticlesIdRouteChildren = {
+  ApiV1ArticlesIdDuplicateRoute: ApiV1ArticlesIdDuplicateRoute,
+  ApiV1ArticlesIdWordpressRoute: ApiV1ArticlesIdWordpressRoute,
+}
+
+const ApiV1ArticlesIdRouteWithChildren = ApiV1ArticlesIdRoute._addFileChildren(
+  ApiV1ArticlesIdRouteChildren,
+)
+
+interface ApiV1PagesTypeRouteChildren {
+  ApiV1PagesTypeWordpressRoute: typeof ApiV1PagesTypeWordpressRoute
+}
+
+const ApiV1PagesTypeRouteChildren: ApiV1PagesTypeRouteChildren = {
+  ApiV1PagesTypeWordpressRoute: ApiV1PagesTypeWordpressRoute,
+}
+
+const ApiV1PagesTypeRouteWithChildren = ApiV1PagesTypeRoute._addFileChildren(
+  ApiV1PagesTypeRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
@@ -1578,22 +1743,26 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicWebhooksStripeRoute: ApiPublicWebhooksStripeRoute,
   ApiPublicWebhooksSyncpayRoute: ApiPublicWebhooksSyncpayRoute,
   ApiV1ApiKeysIdRoute: ApiV1ApiKeysIdRoute,
-  ApiV1ArticlesIdRoute: ApiV1ArticlesIdRoute,
+  ApiV1ArticlesIdRoute: ApiV1ArticlesIdRouteWithChildren,
   ApiV1AuthLoginRoute: ApiV1AuthLoginRoute,
   ApiV1AuthMeRoute: ApiV1AuthMeRoute,
   ApiV1AuthRefreshRoute: ApiV1AuthRefreshRoute,
   ApiV1BloggerStatusRoute: ApiV1BloggerStatusRoute,
   ApiV1ClustersIdRoute: ApiV1ClustersIdRoute,
   ApiV1CreditsTransactionsRoute: ApiV1CreditsTransactionsRoute,
+  ApiV1PagesTypeRoute: ApiV1PagesTypeRouteWithChildren,
   ApiV1PaymentsCheckoutRoute: ApiV1PaymentsCheckoutRoute,
   ApiV1SchedulingIdRoute: ApiV1SchedulingIdRoute,
+  ApiV1SeoPerformanceRoute: ApiV1SeoPerformanceRoute,
   ApiV1SeoStatusRoute: ApiV1SeoStatusRoute,
   ApiV1SubscriptionsCurrentRoute: ApiV1SubscriptionsCurrentRoute,
   ApiV1ApiKeysIndexRoute: ApiV1ApiKeysIndexRoute,
   ApiV1ArticlesIndexRoute: ApiV1ArticlesIndexRoute,
   ApiV1ClustersIndexRoute: ApiV1ClustersIndexRoute,
   ApiV1CreditsIndexRoute: ApiV1CreditsIndexRoute,
+  ApiV1DashboardIndexRoute: ApiV1DashboardIndexRoute,
   ApiV1FeedbackIndexRoute: ApiV1FeedbackIndexRoute,
+  ApiV1PagesIndexRoute: ApiV1PagesIndexRoute,
   ApiV1PlansIndexRoute: ApiV1PlansIndexRoute,
   ApiV1ProfileIndexRoute: ApiV1ProfileIndexRoute,
   ApiV1SchedulingIndexRoute: ApiV1SchedulingIndexRoute,

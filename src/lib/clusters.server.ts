@@ -66,10 +66,11 @@ export async function saveClusterFor(
   return { id: data.id };
 }
 
-export async function listClustersFor(supabase: SB): Promise<StoredCluster[]> {
+export async function listClustersFor(supabase: SB, userId: string): Promise<StoredCluster[]> {
   const { data, error } = await supabase
     .from("content_clusters")
     .select("*")
+    .eq("user_id", userId)
     .order("created_at", { ascending: false });
   if (error) throw new Error("Não foi possível carregar os clusters.");
   return (data ?? []).map((r) => ({
@@ -85,7 +86,13 @@ export async function listClustersFor(supabase: SB): Promise<StoredCluster[]> {
   }));
 }
 
-export async function deleteClusterFor(supabase: SB, id: string): Promise<void> {
-  const { error } = await supabase.from("content_clusters").delete().eq("id", id);
+export async function deleteClusterFor(supabase: SB, userId: string, id: string): Promise<boolean> {
+  const { data, error } = await supabase
+    .from("content_clusters")
+    .delete()
+    .eq("id", id)
+    .eq("user_id", userId)
+    .select("id");
   if (error) throw new Error("Não foi possível excluir o cluster.");
+  return (data ?? []).length > 0;
 }

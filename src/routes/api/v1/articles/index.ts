@@ -31,7 +31,8 @@ export const Route = createFileRoute("/api/v1/articles/")({
       GET: withAuth(async ({ ctx, url, requestId }) => {
         const params = parseListParams(url);
         try {
-          const { items, total } = await listArticlesFor(ctx.supabase, {
+          const { items, total } = await listArticlesFor(ctx.supabase, ctx.userId, {
+            status: url.searchParams.get("status") ?? undefined,
             limit: params.per_page,
             offset: (params.page - 1) * params.per_page,
             search: params.search,
@@ -43,7 +44,7 @@ export const Route = createFileRoute("/api/v1/articles/")({
         } catch (err) {
           throw new ApiError("internal_error", (err as Error).message, 500);
         }
-      }),
+      }, { scope: "articles:read" }),
       POST: withAuth(async ({ ctx, request, requestId }) => {
         let body: Record<string, unknown>;
         try {
@@ -84,7 +85,7 @@ export const Route = createFileRoute("/api/v1/articles/")({
         } catch (err) {
           throw mapGenerateError(err);
         }
-      }),
+      }, { scope: "articles:write" }),
     },
   },
 });

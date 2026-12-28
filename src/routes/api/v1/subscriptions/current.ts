@@ -12,7 +12,7 @@ export const Route = createFileRoute("/api/v1/subscriptions/current")({
       GET: withAuth(async ({ ctx, requestId }) => {
         const sub = await getCurrentSubscriptionFor(ctx.supabase, ctx.userId);
         return jsonOk(sub, { requestId });
-      }),
+      }, { jwtOnly: true }),
     },
   },
 });

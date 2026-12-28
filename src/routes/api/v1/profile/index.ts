@@ -24,7 +24,7 @@ export const Route = createFileRoute("/api/v1/profile/")({
         if (error) throw new ApiError("internal_error", error.message, 500);
         if (!data) throw new ApiError("not_found", "Perfil não encontrado.", 404);
         return jsonOk(data, { requestId });
-      }),
+      }, { scope: "profile:read" }),
       PATCH: withAuth(async ({ ctx, request, requestId }) => {
         let raw: unknown;
         try {
@@ -57,7 +57,7 @@ export const Route = createFileRoute("/api/v1/profile/")({
         if (error) throw new ApiError("internal_error", error.message, 500);
         if (!data) throw new ApiError("not_found", "Perfil não encontrado.", 404);
         return jsonOk(data, { requestId });
-      }),
+      }, { jwtOnly: true }),
     },
   },
 });

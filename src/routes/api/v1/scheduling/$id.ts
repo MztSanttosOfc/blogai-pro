@@ -11,9 +11,13 @@ export const Route = createFileRoute("/api/v1/scheduling/$id")({
       OPTIONS: () => corsPreflight(),
       DELETE: withAuth(async ({ ctx, request, requestId }) => {
         const id = new URL(request.url).pathname.split("/").pop() ?? "";
-        await deleteScheduledPostFor(ctx.supabase, id);
+        const deleted = await deleteScheduledPostFor(ctx.supabase, ctx.userId, id);
+        if (!deleted) {
+          const { ApiError } = await import("@/lib/api/v1/errors");
+          throw new ApiError("not_found", "Agendamento não encontrado.", 404);
+        }
         return jsonOk({ deleted: true, id }, { requestId });
-      }),
+      }, { scope: "scheduling:write" }),
     },
   },
 });

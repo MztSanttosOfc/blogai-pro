@@ -605,3 +605,177 @@ export async function clearSeoCacheForUser(userId: string): Promise<void> {
       () => undefined,
     );
 }
+
+/* ------------------- Desempenho por site_url (plugin WP) -------------------
+ * Desacoplado do Blogger: o plugin informa a URL do site WordPress e nós
+ * casamos com uma propriedade do Search Console acessível pela conta Google
+ * já conectada (mesmo OAuth, escopo webmasters.readonly). Sem conexão, sem
+ * propriedade ou sem dados, o retorno diz isso explicitamente — nunca
+ * inventa números. */
+
+export interface SeoSitePerformance {
+  available: boolean;
+  reason?:
+    | "not-connected"
+    | "scope-missing"
+    | "property-not-found"
+    | "unverified"
+    | "no-data"
+    | "error";
+  message?: string;
+  site_url: string;
+  property?: string;
+  range?: { startDate: string; endDate: string; days: number };
+  totals?: { clicks: number; impressions: number; ctr: number; position: number };
+  series?: { date: string; clicks: number; impressions: number; ctr: number; position: number }[];
+  pages?: { key: string; clicks: number; impressions: number; ctr: number; position: number }[];
+  queries?: { key: string; clicks: number; impressions: number; ctr: number; position: number }[];
+  fetched_at?: string;
+}
+
+export async function getSeoPerformanceForSite(
+  userId: string,
+  siteUrl: string,
+  days = 28,
+): Promise<SeoSitePerformance> {
+  const span = Math.min(365, Math.max(1, Math.floor(days) || 28));
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data: conn } = await supabaseAdmin
+    .from("blogger_connections")
+    .select("id")
+    .eq("user_id", userId)
+    .maybeSingle();
+  if (!conn) {
+    return {
+      available: false,
+      reason: "not-connected",
+      message:
+        "Conecte sua conta do Google no BlogAI Pro (Conexões) para liberar os dados do Search Console deste site.",
+      site_url: siteUrl,
+    };
+  }
+
+  try {
+    const { getBloggerTokenDiagnostics } = await import("./blogger.server");
+    const tokenInfo = await getBloggerTokenDiagnostics(userId);
+    if (!tokenInfo.hasSearchConsoleScope) {
+      return {
+        available: false,
+        reason: "scope-missing",
+        message:
+          "Sua conexão com o Google não inclui leitura do Search Console. Reconecte a conta uma vez em Conexões.",
+        site_url: siteUrl,
+      };
+    }
+
+    const sites = await fetchSearchConsoleSites(tokenInfo.token);
+    const match = matchSiteDetailed(sites, siteUrl);
+    if (!match) {
+      return {
+        available: false,
+        reason: "property-not-found",
+        message:
+          "Nenhuma propriedade do Search Console acessível por esta conta corresponde a este site. Adicione e verifique o site no Search Console com a mesma conta do Google.",
+        site_url: siteUrl,
+      };
+    }
+    if (!isVerifiedPermission(match.permissionLevel)) {
+      return {
+        available: false,
+        reason: "unverified",
+        message:
+          "A conta do Google conectada ainda não é proprietária verificada desta propriedade no Search Console.",
+        site_url: siteUrl,
+        property: match.siteUrl,
+      };
+    }
+
+    const end = new Date();
+    end.setDate(end.getDate() - 2); // GSC tem ~2 dias de atraso
+    const endDate = end.toISOString().slice(0, 10);
+    const start = new Date(endDate);
+    start.setDate(start.getDate() - (span - 1));
+    const startDate = start.toISOString().slice(0, 10);
+    const range = { startDate, endDate, days: span };
+
+    const [totalsRows, seriesRows, pageRows, queryRows] = await Promise.all([
+      querySearchAnalytics(tokenInfo.token, match.siteUrl, { startDate, endDate, rowLimit: 1 }),
+      querySearchAnalytics(tokenInfo.token, match.siteUrl, {
+        startDate,
+        endDate,
+        dimensions: ["date"],
+        rowLimit: 400,
+      }),
+      querySearchAnalytics(tokenInfo.token, match.siteUrl, {
+        startDate,
+        endDate,
+        dimensions: ["page"],
+        rowLimit: 25,
+      }),
+      querySearchAnalytics(tokenInfo.token, match.siteUrl, {
+        startDate,
+        endDate,
+        dimensions: ["query"],
+        rowLimit: 25,
+      }),
+    ]);
+
+    const t = totalsRows[0];
+    const totals = t
+      ? { clicks: t.clicks, impressions: t.impressions, ctr: t.ctr, position: t.position }
+      : { clicks: 0, impressions: 0, ctr: 0, position: 0 };
+    const hasData = totals.impressions > 0 || seriesRows.length > 0;
+
+    return {
+      available: true,
+      ...(hasData
+        ? {}
+        : {
+            reason: "no-data" as const,
+            message:
+              "Propriedade encontrada, mas o Search Console ainda não tem dados para este período.",
+          }),
+      site_url: siteUrl,
+      property: match.siteUrl,
+      range,
+      totals,
+      series: seriesRows.map((r) => ({
+        date: r.keys?.[0] ?? "",
+        clicks: r.clicks,
+        impressions: r.impressions,
+        ctr: r.ctr,
+        position: r.position,
+      })),
+      pages: pageRows.map((r) => ({
+        key: r.keys?.[0] ?? "",
+        clicks: r.clicks,
+        impressions: r.impressions,
+        ctr: r.ctr,
+        position: r.position,
+      })),
+      queries: queryRows.map((r) => ({
+        key: r.keys?.[0] ?? "",
+        clicks: r.clicks,
+        impressions: r.impressions,
+        ctr: r.ctr,
+        position: r.position,
+      })),
+      fetched_at: new Date().toISOString(),
+    };
+  } catch (err) {
+    if (err instanceof GscError) {
+      return {
+        available: false,
+        reason: err.code === "scope-missing" ? "scope-missing" : err.code === "unverified" ? "unverified" : "error",
+        message: err.message,
+        site_url: siteUrl,
+      };
+    }
+    return {
+      available: false,
+      reason: "error",
+      message: err instanceof Error ? err.message : "Falha ao consultar o Search Console.",
+      site_url: siteUrl,
+    };
+  }
+}

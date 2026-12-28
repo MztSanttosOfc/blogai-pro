@@ -19,7 +19,7 @@ export const Route = createFileRoute("/api/v1/seo/status")({
           },
           { requestId },
         );
-      }),
+      }, { scope: "seo:read" }),
     },
   },
 });

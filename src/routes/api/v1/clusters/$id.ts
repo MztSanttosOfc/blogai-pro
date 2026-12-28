@@ -11,9 +11,13 @@ export const Route = createFileRoute("/api/v1/clusters/$id")({
       OPTIONS: () => corsPreflight(),
       DELETE: withAuth(async ({ ctx, request, requestId }) => {
         const id = new URL(request.url).pathname.split("/").pop() ?? "";
-        await deleteClusterFor(ctx.supabase, id);
+        const deleted = await deleteClusterFor(ctx.supabase, ctx.userId, id);
+        if (!deleted) {
+          const { ApiError } = await import("@/lib/api/v1/errors");
+          throw new ApiError("not_found", "Cluster não encontrado.", 404);
+        }
         return jsonOk({ deleted: true, id }, { requestId });
-      }),
+      }, { scope: "clusters:write" }),
     },
   },
 });

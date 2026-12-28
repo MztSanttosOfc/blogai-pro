@@ -18,9 +18,9 @@ export const Route = createFileRoute("/api/v1/scheduling/")({
     handlers: {
       OPTIONS: () => corsPreflight(),
       GET: withAuth(async ({ ctx, requestId }) => {
-        const items = await listScheduledPostsFor(ctx.supabase);
+        const items = await listScheduledPostsFor(ctx.supabase, ctx.userId);
         return jsonOk(items, { requestId });
-      }),
+      }, { scope: "scheduling:read" }),
       POST: withAuth(async ({ ctx, request, requestId }) => {
         let raw: unknown;
         try {
@@ -45,7 +45,7 @@ export const Route = createFileRoute("/api/v1/scheduling/")({
           scheduledAt: parsed.data.scheduled_at,
         });
         return jsonOk(created, { requestId, status: 201 });
-      }),
+      }, { scope: "scheduling:write" }),
     },
   },
 });
