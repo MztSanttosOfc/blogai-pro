@@ -151,11 +151,31 @@ export function ProfessionalLandingPage() {
         <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
       </div>
 
+      {/* Hero com personagem animado (prévia aprovada) */}
+      <style>{`
+        @keyframes mz-breathe{0%,100%{transform:scale(1.06) translate3d(0,0,0)}50%{transform:scale(1.11) translate3d(-1.2%,-1%,0)}}
+        @keyframes mz-scan{from{transform:translateY(-55%)}to{transform:translateY(55%)}}
+        @keyframes mz-particles{to{background-position:130px -260px,-130px -380px}}
+        @keyframes mz-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+        @keyframes mz-shine{to{background-position:200% 0}}
+        .mz-character{animation:mz-breathe 9s ease-in-out infinite;will-change:transform}
+        .mz-scan{animation:mz-scan 7s linear infinite}
+        .mz-particles{animation:mz-particles 16s linear infinite}
+        .mz-holo{animation:mz-float 5.5s ease-in-out infinite}
+        .mz-grad{background:linear-gradient(90deg,#c4b5fd,#818cf8,#38bdf8);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:mz-shine 4s linear infinite}
+        @media(prefers-reduced-motion:reduce){.mz-character,.mz-scan,.mz-particles,.mz-holo,.mz-grad{animation:none!important}.mz-character{transform:none}}
+      `}</style>
+      <section className="relative overflow-hidden bg-[#05051a] text-white">
+        <img src="/personagem-hero.webp" alt="" aria-hidden="true" fetchPriority="high" className="mz-character pointer-events-none absolute inset-0 h-full w-full object-cover object-[68%_center] opacity-80 sm:object-right sm:opacity-100" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(3,3,24,.88)_0%,rgba(3,3,24,.62)_42%,rgba(3,3,24,.94)_100%)] sm:bg-[linear-gradient(90deg,rgba(3,3,24,.96)_0%,rgba(5,5,32,.88)_38%,rgba(5,5,32,.28)_68%,rgba(5,5,32,.08)_100%),linear-gradient(0deg,rgba(3,3,24,.92),transparent_38%)]" />
+        <div aria-hidden="true" className="mz-particles pointer-events-none absolute inset-0 opacity-35 [background-image:radial-gradient(circle,#93c5fd_1px,transparent_1.6px),radial-gradient(circle,#c4b5fd_1px,transparent_1.5px)] [background-size:130px_130px,190px_190px] [background-position:0_0,60px_80px]" />
+        <div aria-hidden="true" className="mz-scan pointer-events-none absolute inset-x-0 -inset-y-[20%] bg-[linear-gradient(180deg,transparent_46%,rgba(56,189,248,.13)_50%,transparent_54%)]" />
+
       {/* Navbar Minimalista */}
-      <header className="container mx-auto flex flex-nowrap items-center justify-between gap-2 px-3 py-6 animate-in fade-in slide-in-from-top-4 duration-700 sm:gap-3 sm:px-6 sm:py-8">
-        <BrandLogo className="min-w-0 shrink [&>div:first-child]:h-8 [&>div:first-child]:w-8 sm:[&>div:first-child]:h-9 sm:[&>div:first-child]:w-9 [&_span]:whitespace-nowrap [&_span]:text-base sm:[&_span]:text-lg" />
+      <header className="container relative z-10 mx-auto flex flex-nowrap items-center justify-between gap-2 px-3 py-6 animate-in fade-in slide-in-from-top-4 duration-700 sm:gap-3 sm:px-6 sm:py-8">
+        <BrandLogo invert className="min-w-0 shrink [&_span]:!text-white [&>div:first-child]:h-8 [&>div:first-child]:w-8 sm:[&>div:first-child]:h-9 sm:[&>div:first-child]:w-9 [&_span]:whitespace-nowrap [&_span]:text-base sm:[&_span]:text-lg" />
         <div className="flex shrink-0 items-center gap-2 sm:gap-4">
-          <Button variant="ghost" asChild className="hidden sm:inline-flex hover:bg-emerald-500/5 transition-colors">
+          <Button variant="ghost" asChild className="hidden text-white hover:bg-white/10 hover:text-white sm:inline-flex transition-colors">
             <Link to="/login">{t("auth.login", "Entrar")}</Link>
           </Button>
           <Button asChild className="whitespace-nowrap bg-emerald-600 px-3 text-xs text-white shadow-lg shadow-emerald-500/20 transition-all hover:bg-emerald-700 hover:scale-105 active:scale-95 sm:px-4 sm:text-sm">
@@ -168,14 +188,14 @@ export function ProfessionalLandingPage() {
       </header>
 
       {/* Hero Section */}
-      <main className="container mx-auto px-6 pt-16 pb-24 text-center">
-        <div className="max-w-4xl mx-auto space-y-8">
+      <main className="container relative z-10 mx-auto px-6 pt-14 pb-20 text-left sm:pt-16 sm:pb-24">
+        <div className="max-w-[650px] space-y-8">
           {/* Badge */}
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 text-xs font-semibold"
+            className="inline-flex items-center gap-2 rounded-full border border-violet-300/45 bg-violet-600/25 px-3.5 py-2 text-xs font-extrabold text-white backdrop-blur-md"
           >
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Blogger e WordPress em um só painel</span>
@@ -185,16 +205,16 @@ export function ProfessionalLandingPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-4xl md:text-6xl lg:text-7xl font-display font-extrabold tracking-tight leading-[1.1] text-foreground"
+            className="font-display text-[46px] font-extrabold leading-[0.98] tracking-[-0.045em] text-white [text-shadow:0_8px_40px_rgba(0,0,0,.55)] md:text-6xl lg:text-7xl"
           >
-            Crie artigos com IA para <span className="text-emerald-600">Blogger e WordPress</span>
+            Crie artigos com IA para <span className="mz-grad">Blogger e WordPress</span>
           </motion.h1>
 
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed"
+            className="max-w-[590px] text-lg leading-relaxed text-indigo-100 md:text-xl"
           >
             Gere, revise, agende e publique. Teste com 10 artigos grátis, sem cartão.
           </motion.p>
@@ -203,21 +223,32 @@ export function ProfessionalLandingPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center pt-4"
+            className="flex flex-col gap-4 pt-4 sm:flex-row sm:flex-wrap"
           >
-            <Button asChild size="xl" className="h-14 px-10 text-lg bg-emerald-600 hover:bg-emerald-700 text-white shadow-xl shadow-emerald-500/20 transition-all hover:scale-105 active:scale-95">
+            <Button asChild size="xl" className="h-14 w-full rounded-full bg-gradient-to-r from-violet-600 to-blue-600 px-10 text-lg font-extrabold text-white shadow-[0_18px_45px_rgba(124,58,237,.5)] transition-all hover:scale-105 active:scale-95 sm:w-auto">
               <Link to="/signup">
                 Criar meu primeiro artigo grátis <ArrowRight className="ml-2 w-5 h-5" />
               </Link>
             </Button>
-            <Button asChild variant="outline" size="xl" className="h-14 px-10 text-lg border-2 hover:bg-emerald-500/5 transition-all active:scale-95">
+            <Button asChild variant="outline" size="xl" className="h-14 w-full rounded-full border border-white/40 bg-[#050520]/40 px-10 text-lg font-extrabold text-white backdrop-blur-md transition-all hover:bg-white/10 hover:text-white active:scale-95 sm:w-auto">
               <Link to="/login">Entrar na Plataforma</Link>
             </Button>
           </motion.div>
+          <div className="flex flex-wrap gap-2.5 pt-1 text-sm font-extrabold text-blue-100">
+            {["10 artigos grátis", "Sem cartão", "Pix", "Cancele quando quiser"].map((item) => (
+              <span key={item} className="rounded-full border border-white/20 bg-[#050520]/50 px-3 py-2 backdrop-blur-md">{item}</span>
+            ))}
+          </div>
         </div>
+        <div aria-hidden="true" className="mz-holo absolute bottom-[13%] right-[5%] hidden rounded-[18px] border border-sky-300/55 bg-[#080a2d]/70 px-4 py-3.5 font-extrabold shadow-[0_0_35px_rgba(56,189,248,.28)] backdrop-blur-md lg:block">
+          Artigo gerado ✓<small className="mt-0.5 block font-bold text-sky-200">SEO • FAQ • Tags</small>
+        </div>
+      </main>
+      </section>
 
+      <main className="container mx-auto px-6 pb-24">
         {/* Features Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-32 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-16 max-w-6xl mx-auto">
           {FEATURES.map((feature, idx) => (
             <motion.div
               key={idx}
