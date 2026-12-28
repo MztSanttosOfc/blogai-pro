@@ -24,9 +24,9 @@ export const Route = createFileRoute("/blogai-pro")({
       { title: "BlogAI Pro — IA Premium para Blogueiros Profissionais" },
       {
         name: "description",
-        content: "A maneira mais inteligente de criar conteúdo para Blogger com Inteligência Artificial e SEO automático.",
+        content: "A maneira mais inteligente de criar conteúdo para Blogger e WordPress com Inteligência Artificial e SEO automático.",
       },
-      { property: "og:title", content: "BlogAI Pro — Inteligência Artificial para Blogger" },
+      { property: "og:title", content: "BlogAI Pro — Inteligência Artificial para Blogger e WordPress" },
       { property: "og:description", content: "Gere artigos otimizados para SEO e publique em segundos no seu blog." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${SITE_URL}/blogai-pro` },
@@ -41,8 +41,8 @@ export const Route = createFileRoute("/blogai-pro")({
 const FEATURES = [
   {
     icon: Sparkles,
-    title: "IA especializada em Blogger",
-    desc: "Algoritmos treinados para o formato do Blogger.",
+    title: "IA para Blogger e WordPress",
+    desc: "Artigos no formato do seu blog: publique no Blogger ou pelo plugin oficial no WordPress.",
   },
   {
     icon: Search,
@@ -96,7 +96,7 @@ const PUBLIC_PLANS = [
       "150 artigos por mês",
       "SEO avançado + FAQ + Tags",
       "Múltiplos idiomas e tons",
-      "Publicação no Blogger",
+      "Publicação no Blogger e WordPress",
       "Suporte prioritário",
     ],
     cta: "Assinar o Pro",
@@ -187,7 +187,7 @@ export function ProfessionalLandingPage() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-4xl md:text-6xl lg:text-7xl font-display font-extrabold tracking-tight leading-[1.1] text-foreground"
           >
-            A maneira mais inteligente de criar conteúdo para <span className="text-emerald-600">Blogger</span> com IA.
+            A maneira mais inteligente de criar conteúdo para <span className="text-emerald-600">Blogger e WordPress</span> com IA.
           </motion.h1>
 
           <motion.p 
@@ -287,7 +287,7 @@ export function ProfessionalLandingPage() {
               Veja um exemplo real
             </h2>
             <p className="text-muted-foreground">
-              Você informa o tema. O BlogAI Pro monta o artigo para você revisar e publicar no Blogger.
+              Você informa o tema. O BlogAI Pro monta o artigo para você revisar e publicar no Blogger ou no WordPress.
             </p>
           </div>
 
@@ -465,6 +465,10 @@ export function ProfessionalLandingPage() {
               {
                 q: "Preciso conectar meu Blogger para começar?",
                 a: "Não. Você gera e revisa o artigo primeiro. Conectar o Blogger é opcional, depois, quando quiser publicar pela ferramenta — você autoriza com sua própria conta Google.",
+              },
+              {
+                q: "Funciona no WordPress?",
+                a: "Sim. Depois de criar a conta, você baixa o plugin oficial do BlogAI Pro na página Conectar WordPress, instala no seu site (Plugins → Adicionar novo → Enviar plugin) e cola a chave de acesso gerada na sua conta. O plugin usa os mesmos créditos do seu plano, e a revisão do artigo continua sendo sua antes de publicar.",
               },
               {
                 q: "Como funciona o pagamento?",
