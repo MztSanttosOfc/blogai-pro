@@ -117,7 +117,7 @@ function LibraryPage() {
   const dateLocale = i18n.language === "en-US" ? "en-US" : "pt-BR";
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6">
+    <div className="mx-auto w-full min-w-0 max-w-5xl space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
           <h1 className="flex items-center gap-2 text-2xl font-bold md:text-3xl">
@@ -151,16 +151,16 @@ function LibraryPage() {
           </Button>
         </Card>
       ) : (
-        <div className="grid gap-3">
+        <div className="grid min-w-0 gap-3">
           {filtered.map((a) => (
             <Card
               key={a.id}
-              className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between"
+              className="flex min-w-0 flex-col gap-3 overflow-hidden p-4 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2">
-                  <h3 className="truncate font-semibold">{a.title || a.keyword}</h3>
-                  <Badge variant={a.status === "published" ? "default" : "secondary"}>
+                <div className="flex min-w-0 items-center gap-2">
+                  <h3 className="min-w-0 flex-1 truncate font-semibold">{a.title || a.keyword}</h3>
+                  <Badge className="shrink-0" variant={a.status === "published" ? "default" : "secondary"}>
                     {a.status === "published" ? t("status.published") : t("status.draft")}
                   </Badge>
                 </div>
@@ -172,7 +172,7 @@ function LibraryPage() {
                   {new Date(a.created_at).toLocaleDateString(dateLocale)}
                 </p>
               </div>
-              <div className="flex flex-wrap items-center gap-1">
+              <div className="flex max-w-full flex-wrap items-center gap-1">
                 <Button asChild variant="outline" size="sm">
                   <Link to="/library/$id" params={{ id: a.id }} search={{ edit: false }}>
                     <Eye className="h-4 w-4" /> {t("actions.view")}
