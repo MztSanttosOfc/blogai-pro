@@ -389,39 +389,53 @@ export async function generateArticleForUser(
     // Scale token budget with requested length so large articles are not cut.
     const maxTokens = Math.min(24000, Math.max(4000, Math.round(data.wordCount * 6) + 2000));
 
-    let response: Response;
-    try {
-      response = await fetch(GEMINI_CHAT_COMPLETIONS_URL, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          model: geminiTextModel(),
-          messages: [
-            { role: "system", content: systemPrompt },
-            { role: "user", content: userPrompt },
-          ],
-          max_tokens: maxTokens,
-          temperature: 0.7,
-        }),
-      });
-    } catch (err) {
-      console.error("[article-ai:network-error]", err);
-      throw new Error("Falha de conexão com o serviço de IA. Tente novamente.");
-    }
-
-    if (response.status === 429) {
-      throw new Error("Limite de requisições atingido. Tente novamente em alguns instantes.");
-    }
-    if (response.status === 402) {
-      throw new Error("Limite ou créditos da API do Gemini esgotados. Verifique a conta do Google AI Studio.");
-    }
-    if (!response.ok) {
+    // Até 3 tentativas em erro transitório da IA (rede, 429, 5xx).
+    let response: Response | null = null;
+    let lastStatus = 0;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      if (attempt > 0) await new Promise((r) => setTimeout(r, 2000 * attempt));
+      try {
+        response = await fetch(GEMINI_CHAT_COMPLETIONS_URL, {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${apiKey}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            model: geminiTextModel(),
+            messages: [
+              { role: "system", content: systemPrompt },
+              { role: "user", content: userPrompt },
+            ],
+            max_tokens: maxTokens,
+            temperature: 0.7,
+          }),
+          signal: AbortSignal.timeout(120000),
+        });
+      } catch (err) {
+        console.error("[article-ai:network-error]", { attempt, err });
+        response = null;
+        continue;
+      }
+      if (response.ok) break;
+      lastStatus = response.status;
       const errText = await response.text().catch(() => "");
-      console.error("[article-ai:gemini-error]", { status: response.status, errText });
-      throw new Error("Falha ao gerar o artigo. Tente novamente.");
+      console.error("[article-ai:gemini-error]", { status: response.status, errText, attempt });
+      if (response.status === 402) {
+        throw new Error("Limite ou créditos da API do Gemini esgotados. Verifique a conta do Google AI Studio.");
+      }
+      if (response.status !== 429 && response.status < 500) break;
+      response = null;
+    }
+    if (!response || !response.ok) {
+      if (lastStatus === 429) {
+        throw new Error("Limite de requisições atingido. Tente novamente em alguns instantes.");
+      }
+      throw new Error(
+        lastStatus
+          ? `Falha ao gerar o artigo (IA respondeu ${lastStatus}). Tente novamente.`
+          : "Falha de conexão com o serviço de IA. Tente novamente.",
+      );
     }
 
     const completion = await response.json();
