@@ -18,13 +18,17 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 
 function DashboardPage() {
   const { t, i18n } = useTranslation("dashboard");
-  const { user, profile } = useAuth();
+  const { user, profile, refreshProfile } = useAuth();
   const navigate = useNavigate();
   const [firstTopic, setFirstTopic] = useState("");
   const [onboardingSkipped, setOnboardingSkipped] = useState(false);
 
   useEffect(() => {
     if (!user?.id) return;
+    void import("@/lib/payments.functions")
+      .then(({ enforcePlanExpiration }) => enforcePlanExpiration())
+      .then((r) => { if (r.expired) void refreshProfile(); })
+      .catch(() => undefined);
     try {
       setOnboardingSkipped(
         window.localStorage.getItem(`blogai-onboarding-skip:${user.id}`) === "1",

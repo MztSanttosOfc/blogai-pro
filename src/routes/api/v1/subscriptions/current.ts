@@ -10,7 +10,7 @@ export const Route = createFileRoute("/api/v1/subscriptions/current")({
     handlers: {
       OPTIONS: () => corsPreflight(),
       GET: withAuth(async ({ ctx, requestId }) => {
-        const sub = await getCurrentSubscriptionFor(ctx.supabase);
+        const sub = await getCurrentSubscriptionFor(ctx.supabase, ctx.userId);
         return jsonOk(sub, { requestId });
       }),
     },

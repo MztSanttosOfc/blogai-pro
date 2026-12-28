@@ -19,6 +19,9 @@ export interface CreditTransactionRow {
 }
 
 export async function getCreditsBalanceFor(supabase: SB, userId: string): Promise<CreditsBalance> {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { enforceExpiredSubscription } = await import("./subscriptions.server");
+  await enforceExpiredSubscription(supabaseAdmin, userId);
   const { data, error } = await supabase
     .from("profiles")
     .select("credits, plan")
