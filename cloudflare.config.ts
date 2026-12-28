@@ -23,8 +23,17 @@ export default defineConfig({
       },
       TEMPLATE_PRO_PRICE_CENTS: { type: "text", value: "2500" },
       TEMPLATE_PRO_PRICE_USD_CENTS: { type: "text", value: "490" },
+      ACTIVATION_REMINDER_ENABLED: { type: "text", value: "true" },
+      ACTIVATION_REMINDER_DRY_RUN: { type: "text", value: "false" },
+      ACTIVATION_REMINDER_DAILY_LIMIT: { type: "text", value: "90" },
+      ACTIVATION_REMINDER_TEST_EMAIL: {
+        type: "text",
+        value: "junnior.monzart.santtos1997@gmail.com",
+      },
       // Secret values live only in the Cloudflare dashboard.
       GEMINI_API_KEY: { type: "secret" },
+      RESEND_API_KEY: { type: "secret" },
+      ACTIVATION_REMINDER_CRON_SECRET: { type: "secret" },
     },
   },
 });
