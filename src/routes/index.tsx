@@ -12,12 +12,12 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "A maneira mais inteligente de criar conteúdo para Blogger com Inteligência Artificial e SEO automático.",
+          "Crie artigos com IA para Blogger e WordPress. Gere, revise, agende e publique. Teste com 10 artigos grátis, sem cartão.",
       },
-      { property: "og:title", content: "BlogAI Pro — Inteligência Artificial para Blogger" },
+      { property: "og:title", content: "BlogAI Pro — Artigos com IA para Blogger e WordPress" },
       {
         property: "og:description",
-        content: "Gere artigos otimizados para SEO e publique em segundos no seu blog.",
+        content: "Gere, revise, agende e publique. Teste com 10 artigos grátis, sem cartão.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${SITE_URL}/` },
