@@ -78,8 +78,11 @@ async function verifyBearer(request: Request): Promise<AuthContext> {
       throw new ApiError("api_key_expired", "API Key expirada.", 401);
     }
 
-    // Atualiza last_used_at em background (não bloqueia).
-    void admin.from("api_keys").update({ last_used_at: new Date().toISOString() }).eq("id", row.id);
+    // Awaited: promise solta após a resposta pode ser cancelada no Worker.
+    await admin
+      .from("api_keys")
+      .update({ last_used_at: new Date().toISOString() })
+      .eq("id", row.id);
 
     // ATENÇÃO (P0): o client abaixo é service-role e IGNORA RLS. O
     // isolamento entre usuários depende de TODA consulta filtrar por
@@ -195,7 +198,7 @@ export function withAuth(handler: AuthedHandler, options: WithAuthOptions = {}) 
               ...rateLimitHeaders(info),
             },
           });
-          logRequest(
+          await logRequest(
             admin,
             buildLog(ctx, request, url, response.status, null, requestId, Date.now() - started),
           );
@@ -225,7 +228,7 @@ export function withAuth(handler: AuthedHandler, options: WithAuthOptions = {}) 
         }
       }
 
-      logRequest(
+      await logRequest(
         admin,
         buildLog(ctx, request, url, response.status, null, requestId, Date.now() - started),
       );
@@ -235,7 +238,7 @@ export function withAuth(handler: AuthedHandler, options: WithAuthOptions = {}) 
       if (ctx) {
         const admin = await adminClient();
         const code = err instanceof ApiError ? err.code : "internal_error";
-        logRequest(
+        await logRequest(
           admin,
           buildLog(ctx, request, url, response.status, code, requestId, Date.now() - started),
         );

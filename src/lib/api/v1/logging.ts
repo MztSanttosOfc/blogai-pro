@@ -19,9 +19,14 @@ export interface RequestLogEntry {
   userAgent?: string | null;
 }
 
-export function logRequest(admin: SupabaseClient<Database>, entry: RequestLogEntry): void {
-  // Não aguardamos: qualquer falha no log não deve quebrar a resposta.
-  void admin
+export async function logRequest(
+  admin: SupabaseClient<Database>,
+  entry: RequestLogEntry,
+): Promise<void> {
+  // Aguardado de propósito: no Cloudflare Workers, promise solta após a
+  // resposta pode ser cancelada e o log se perde. Falha de log não quebra
+  // a resposta (só console.error).
+  await admin
     .from("api_request_logs")
     .insert({
       request_id: entry.requestId,
