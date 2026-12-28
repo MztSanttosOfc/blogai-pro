@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SuporteRouteImport } from './routes/suporte'
 import { Route as SignupRouteImport } from './routes/signup'
+import { Route as PersonagemHeroDotwebpRouteImport } from './routes/personagem-hero[.]webp'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as LegalRouteImport } from './routes/legal'
 import { Route as ComprarTemplateRouteImport } from './routes/comprar-template'
@@ -97,6 +98,11 @@ const SuporteRoute = SuporteRouteImport.update({
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
   path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PersonagemHeroDotwebpRoute = PersonagemHeroDotwebpRouteImport.update({
+  id: '/personagem-hero.webp',
+  path: '/personagem-hero.webp',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -510,6 +516,7 @@ export interface FileRoutesByFullPath {
   '/comprar-template': typeof ComprarTemplateRoute
   '/legal': typeof LegalRouteWithChildren
   '/login': typeof LoginRoute
+  '/personagem-hero.webp': typeof PersonagemHeroDotwebpRoute
   '/signup': typeof SignupRoute
   '/suporte': typeof SuporteRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
@@ -590,6 +597,7 @@ export interface FileRoutesByTo {
   '/comprar-template': typeof ComprarTemplateRoute
   '/legal': typeof LegalRouteWithChildren
   '/login': typeof LoginRoute
+  '/personagem-hero.webp': typeof PersonagemHeroDotwebpRoute
   '/signup': typeof SignupRoute
   '/suporte': typeof SuporteRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
@@ -672,6 +680,7 @@ export interface FileRoutesById {
   '/comprar-template': typeof ComprarTemplateRoute
   '/legal': typeof LegalRouteWithChildren
   '/login': typeof LoginRoute
+  '/personagem-hero.webp': typeof PersonagemHeroDotwebpRoute
   '/signup': typeof SignupRoute
   '/suporte': typeof SuporteRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
@@ -754,6 +763,7 @@ export interface FileRouteTypes {
     | '/comprar-template'
     | '/legal'
     | '/login'
+    | '/personagem-hero.webp'
     | '/signup'
     | '/suporte'
     | '/admin'
@@ -834,6 +844,7 @@ export interface FileRouteTypes {
     | '/comprar-template'
     | '/legal'
     | '/login'
+    | '/personagem-hero.webp'
     | '/signup'
     | '/suporte'
     | '/admin'
@@ -915,6 +926,7 @@ export interface FileRouteTypes {
     | '/comprar-template'
     | '/legal'
     | '/login'
+    | '/personagem-hero.webp'
     | '/signup'
     | '/suporte'
     | '/_authenticated/admin'
@@ -997,6 +1009,7 @@ export interface RootRouteChildren {
   ComprarTemplateRoute: typeof ComprarTemplateRoute
   LegalRoute: typeof LegalRouteWithChildren
   LoginRoute: typeof LoginRoute
+  PersonagemHeroDotwebpRoute: typeof PersonagemHeroDotwebpRoute
   SignupRoute: typeof SignupRoute
   SuporteRoute: typeof SuporteRoute
   DownloadsBlogaiProDotzipRoute: typeof DownloadsBlogaiProDotzipRoute
@@ -1051,6 +1064,13 @@ declare module '@tanstack/react-router' {
       path: '/signup'
       fullPath: '/signup'
       preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/personagem-hero.webp': {
+      id: '/personagem-hero.webp'
+      path: '/personagem-hero.webp'
+      fullPath: '/personagem-hero.webp'
+      preLoaderRoute: typeof PersonagemHeroDotwebpRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -1728,6 +1748,7 @@ const rootRouteChildren: RootRouteChildren = {
   ComprarTemplateRoute: ComprarTemplateRoute,
   LegalRoute: LegalRouteWithChildren,
   LoginRoute: LoginRoute,
+  PersonagemHeroDotwebpRoute: PersonagemHeroDotwebpRoute,
   SignupRoute: SignupRoute,
   SuporteRoute: SuporteRoute,
   DownloadsBlogaiProDotzipRoute: DownloadsBlogaiProDotzipRoute,
