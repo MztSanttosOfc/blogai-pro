@@ -193,6 +193,51 @@ export type Database = {
           },
         ]
       }
+      activation_reminders: {
+        Row: {
+          created_at: string
+          eligible_at: string
+          id: string
+          kind: string
+          last_error: string | null
+          opt_out_token_hash: string | null
+          opted_out_at: string | null
+          provider_message_id: string | null
+          sent_at: string | null
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          eligible_at?: string
+          id?: string
+          kind?: string
+          last_error?: string | null
+          opt_out_token_hash?: string | null
+          opted_out_at?: string | null
+          provider_message_id?: string | null
+          sent_at?: string | null
+          status?: "queued" | "sent" | "opted_out" | "skipped"
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          eligible_at?: string
+          id?: string
+          kind?: string
+          last_error?: string | null
+          opt_out_token_hash?: string | null
+          opted_out_at?: string | null
+          provider_message_id?: string | null
+          sent_at?: string | null
+          status?: "queued" | "sent" | "opted_out" | "skipped"
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       articles: {
         Row: {
           blogger_post_id: string | null

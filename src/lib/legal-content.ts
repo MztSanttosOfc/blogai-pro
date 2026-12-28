@@ -246,6 +246,7 @@ const PT: Record<Exclude<LegalDocId, "licencas" | "sobre">, LegalDoc> = {
           "Exibir métricas de desempenho do seu blog.",
           "Prevenir fraude, abuso e uso indevido da plataforma.",
           "Prestar suporte e comunicar mudanças relevantes do serviço.",
+          "Enviar, no máximo uma vez, um lembrete para criar o primeiro artigo a quem criou conta e ainda não gerou nenhum artigo, sempre com link de descadastro.",
         ],
       },
       {
@@ -266,7 +267,6 @@ const PT: Record<Exclude<LegalDocId, "licencas" | "sobre">, LegalDoc> = {
           "Google Login (OAuth): usamos seu nome, e-mail e foto pública apenas para autenticação. Nunca temos acesso à sua senha do Google.",
           "Blogger API: com sua autorização, acessamos a lista dos seus blogs e publicamos os artigos que você solicitar. Você pode revogar o acesso a qualquer momento.",
           "Google Search Console: leitura de métricas de desempenho (cliques, impressões, CTR e posição) das propriedades que você autorizar. Somente leitura.",
-          "Stripe: processamento de pagamentos internacionais (USD). Os dados do cartão são tratados diretamente pela Stripe.",
           "SyncPay: processamento de pagamentos em BRL (Pix). Os dados financeiros são tratados diretamente pelo provedor.",
           "Provedores de Inteligência Artificial: recebem o tema e as instruções necessárias para gerar textos e imagens.",
           "Google AdSense: pode exibir anúncios em áreas gratuitas da plataforma, conforme as políticas do Google.",
@@ -410,7 +410,7 @@ const PT: Record<Exclude<LegalDocId, "licencas" | "sobre">, LegalDoc> = {
         id: "pagamentos",
         title: "6. Pagamentos",
         paragraphs: [
-          "Pagamentos em BRL são processados via SyncPay (Pix) e pagamentos em USD via Stripe. A cobrança ocorre conforme o plano escolhido.",
+          "Os planos pagos são vendidos em reais, via Pix processado pela SyncPay, em pagamento único pelo período contratado, sem renovação automática. Esse é o meio oferecido no checkout; qualquer outro meio só vale se aparecer no checkout no momento da compra.",
           "A confirmação do pagamento libera automaticamente o plano e os créditos correspondentes. Falhas de pagamento podem suspender o acesso aos recursos pagos.",
         ],
       },
@@ -420,7 +420,7 @@ const PT: Record<Exclude<LegalDocId, "licencas" | "sobre">, LegalDoc> = {
         bullets: [
           "Você pode cancelar a assinatura a qualquer momento; o acesso permanece até o fim do período já pago.",
           "Não há reembolso proporcional de períodos parcialmente utilizados, salvo exigência legal.",
-          "Consumidores no Brasil podem exercer o direito de arrependimento em até 7 dias da contratação, conforme o Código de Defesa do Consumidor, desde que não haja consumo relevante de créditos.",
+          "Consumidores no Brasil podem exercer o direito de arrependimento em até 7 dias corridos da contratação, conforme o Código de Defesa do Consumidor, falando com o suporte. Para esse fim, consumo relevante é usar mais de 3 créditos do plano contratado nesse período (1 crédito gera 1 artigo simples; no Pro, 1 artigo com imagens custa 3 créditos). Com até 3 créditos usados, o reembolso é integral; acima disso, o pedido é analisado caso a caso e pode haver desconto proporcional ao consumo, sem garantia de reembolso integral.",
         ],
       },
       {
@@ -586,6 +586,7 @@ const EN: Record<Exclude<LegalDocId, "licencas" | "sobre">, LegalDoc> = {
           "Display performance metrics for your blog.",
           "Prevent fraud, abuse and misuse of the platform.",
           "Provide support and announce relevant service changes.",
+          "Send, at most once, a reminder to create the first article to users who created an account and have not generated any article yet, always with an unsubscribe link.",
         ],
       },
       {
@@ -604,7 +605,6 @@ const EN: Record<Exclude<LegalDocId, "licencas" | "sobre">, LegalDoc> = {
           "Google Sign-In (OAuth): we use your name, email and public picture for authentication only. We never see your Google password.",
           "Blogger API: with your authorization we list your blogs and publish the articles you request. You can revoke access anytime.",
           "Google Search Console: read-only access to performance metrics (clicks, impressions, CTR and position) for properties you authorize.",
-          "Stripe: international payment processing (USD). Card data is handled directly by Stripe.",
           "SyncPay: BRL payment processing (Pix). Financial data is handled directly by the provider.",
           "AI providers: receive only the topic and instructions required to generate text and images.",
           "Google AdSense: may display ads in free areas of the platform, per Google policies.",
@@ -748,7 +748,7 @@ const EN: Record<Exclude<LegalDocId, "licencas" | "sobre">, LegalDoc> = {
         id: "pagamentos",
         title: "6. Payments",
         paragraphs: [
-          "BRL payments are processed via SyncPay (Pix) and USD payments via Stripe, according to the selected plan.",
+          "Paid plans are sold in Brazilian reais via Pix, processed by SyncPay, as a one-off payment for the purchased period with no automatic renewal. That is the payment method offered at checkout; any other method only applies if it appears at checkout at the time of purchase.",
           "Confirmed payments automatically unlock the plan and matching credits. Payment failures may suspend access to paid features.",
         ],
       },
@@ -758,7 +758,7 @@ const EN: Record<Exclude<LegalDocId, "licencas" | "sobre">, LegalDoc> = {
         bullets: [
           "You may cancel anytime; access remains until the end of the paid period.",
           "No pro-rated refunds for partially used periods, unless required by law.",
-          "Brazilian consumers may withdraw within 7 days of purchase under the Consumer Protection Code, provided credits were not materially consumed.",
+          "Brazilian consumers may exercise the right of withdrawal within 7 calendar days of purchase under the Consumer Protection Code by contacting support. For this purpose, material consumption means using more than 3 credits from the purchased plan in that period (1 credit generates 1 simple article; on Pro, 1 article with images costs 3 credits). With up to 3 credits used, the refund is full; above that, requests are reviewed case by case and a proportional deduction for consumption may apply, with no guarantee of a full refund.",
         ],
       },
       {

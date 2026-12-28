@@ -7,6 +7,9 @@ export const APP_INFO = {
   developerFull: "Júnnior Monzart",
   copyrightYear: 2026,
   website: "https://monzart.com.br",
+  // Único lugar do e-mail de suporte exibido aos usuários (Legal, FAQ da
+  // landing e lembrete de ativação leem daqui). Trocar só quando o novo
+  // endereço estiver provado recebendo.
   supportEmail: "junnior.monzart.santtos1997@gmail.com",
   androidPackage: "br.com.monzart.blogai",
 } as const;

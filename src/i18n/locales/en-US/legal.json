@@ -86,7 +86,7 @@
       },
       {
         "q": "Which payment methods are accepted?",
-        "a": "Pix in Brazilian reais (SyncPay) and international cards in US dollars (Stripe)."
+        "a": "Pix in Brazilian reais, processed by SyncPay, as a one-off payment for the plan period with no automatic renewal. That is the payment method currently offered at checkout."
       },
       {
         "q": "How do I cancel my subscription?",
