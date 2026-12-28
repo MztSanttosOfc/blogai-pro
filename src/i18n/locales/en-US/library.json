@@ -32,7 +32,10 @@
     "published": "Published to Blogger!",
     "publishError": "Failed to publish.",
     "deleted": "Article deleted.",
-    "copied": "Content copied."
+    "copied": "Content copied.",
+    "duplicated": "Article duplicated.",
+    "deleteError": "Failed to delete.",
+    "duplicateError": "Failed to duplicate."
   },
   "detail": {
     "notFound": "Article not found.",

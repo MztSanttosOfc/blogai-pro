@@ -109,6 +109,7 @@ function MyProfilePage() {
     status: string;
     current_period_end: string | null;
     billing_method?: string | null;
+    syncpay_subscription_id?: string | null;
   } | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -131,12 +132,12 @@ function MyProfilePage() {
         supabase.from("blogger_connections").select("id").maybeSingle(),
         supabase
           .from("subscriptions")
-          .select("status, current_period_end, billing_method")
+          .select("status, current_period_end, billing_method, syncpay_subscription_id")
           .maybeSingle(),
       ]);
       if (cancelled) return;
       setBloggerConnected(!!bc);
-      setSubscription((sub as { status: string; current_period_end: string | null; billing_method?: string | null } | null) ?? null);
+      setSubscription((sub as { status: string; current_period_end: string | null; billing_method?: string | null; syncpay_subscription_id?: string | null } | null) ?? null);
     })();
     return () => {
       cancelled = true;
@@ -504,7 +505,9 @@ function MyProfilePage() {
                   {subscription?.current_period_end && (
                     <span className="inline-flex items-center gap-1 text-sm text-muted-foreground">
                       <Clock className="h-3 w-3" />
-                      {subscription.billing_method === "pix_automatico" && subscription.status === "active"
+                      {subscription.billing_method === "pix_automatico" &&
+                      subscription.status === "active" &&
+                      !!subscription.syncpay_subscription_id
                         ? t("account.renewsOn", { date: dateFmt(subscription.current_period_end) })
                         : t("account.validUntil", { date: dateFmt(subscription.current_period_end) })}
                     </span>

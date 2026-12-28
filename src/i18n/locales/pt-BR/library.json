@@ -32,7 +32,10 @@
     "published": "Publicado no Blogger!",
     "publishError": "Erro ao publicar.",
     "deleted": "Artigo excluído.",
-    "copied": "Conteúdo copiado."
+    "copied": "Conteúdo copiado.",
+    "duplicated": "Artigo duplicado.",
+    "deleteError": "Erro ao excluir.",
+    "duplicateError": "Erro ao duplicar."
   },
   "detail": {
     "notFound": "Artigo não encontrado.",

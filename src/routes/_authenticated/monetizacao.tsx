@@ -92,14 +92,14 @@ function MonetizationPage() {
   const overall = totalLessons ? Math.round((doneCount / totalLessons) * 100) : 0;
 
   return (
-    <div className="mx-auto max-w-4xl space-y-8">
+    <div className="mx-auto w-full min-w-0 max-w-4xl space-y-8">
       <div className="flex items-center gap-3">
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
           <Crown className="h-6 w-6" />
         </div>
-        <div>
-          <h1 className="text-2xl font-bold md:text-3xl">Central de Monetização</h1>
-          <p className="text-muted-foreground">
+        <div className="min-w-0">
+          <h1 className="break-words text-2xl font-bold md:text-3xl">Central de Monetização</h1>
+          <p className="break-words text-muted-foreground">
             Um guia prático para deixar seu blog profissional e pronto para monetizar.
           </p>
         </div>
@@ -132,13 +132,13 @@ function MonetizationPage() {
               value={mod.id}
               className="overflow-hidden rounded-xl border bg-card"
             >
-              <AccordionTrigger className="px-5 hover:no-underline">
-                <div className="flex flex-1 items-center gap-3 text-left">
+              <AccordionTrigger className="min-w-0 px-4 hover:no-underline sm:px-5">
+                <div className="flex min-w-0 flex-1 items-center gap-3 text-left">
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-sm font-bold text-primary">
                     {mod.number}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="font-semibold">{mod.title}</p>
+                    <p className="break-words font-semibold">{mod.title}</p>
                     <p className="truncate text-xs text-muted-foreground">{mod.summary}</p>
                   </div>
                   <span className="shrink-0 text-xs text-muted-foreground">
@@ -146,7 +146,7 @@ function MonetizationPage() {
                   </span>
                 </div>
               </AccordionTrigger>
-              <AccordionContent className="space-y-4 px-5 pb-5">
+              <AccordionContent className="min-w-0 space-y-4 px-4 pb-5 sm:px-5">
                 {mod.topics.length > 0 && (
                   <div className="flex flex-wrap gap-2">
                     {mod.topics.map((t) => (
@@ -172,7 +172,7 @@ function MonetizationPage() {
                           toggleLesson.mutate({ key: lesson.key, value: v === true })
                         }
                       />
-                      <span className="text-sm">{lesson.text}</span>
+                      <span className="min-w-0 break-words text-sm">{lesson.text}</span>
                     </label>
                   ))}
                 </div>
@@ -222,7 +222,7 @@ function PageGenerator() {
         <h3 className="font-semibold">Gerador de páginas obrigatórias</h3>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid min-w-0 gap-3 sm:grid-cols-2 [&>*]:min-w-0">
         <div className="space-y-1.5">
           <Label>Tipo de página</Label>
           <div className="flex flex-wrap gap-2">
