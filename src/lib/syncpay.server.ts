@@ -152,3 +152,151 @@ export async function getTransaction(identifier: string): Promise<TransactionSta
     amount: typeof data.amount === "number" ? data.amount : null,
   };
 }
+
+// ===== Assinaturas / Pix Automático =====
+// Docs: https://docs.syncpayments.com.br/assinaturas/webhooks
+//  - Plano:    POST /api/partner/v1/subscription-plans
+//  - Adesão:   POST /api/partner/v1/subscription-plans/{token}/enroll
+//  - Cancelar: PATCH /api/partner/v1/subscriptions/{token}/cancel
+//  - Webhook:  POST /api/partner/v1/webhooks (um por evento, segredo único)
+
+async function syncpayRequest(
+  path: string,
+  init: { method: string; body?: unknown; idempotencyKey?: string },
+): Promise<Record<string, unknown>> {
+  const token = await getAuthToken();
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+    Accept: "application/json",
+    Authorization: `Bearer ${token}`,
+  };
+  if (init.idempotencyKey) headers["Idempotency-Key"] = init.idempotencyKey;
+  const res = await fetch(`${baseUrl()}/api/partner/v1${path}`, {
+    method: init.method,
+    headers,
+    body: init.body === undefined ? undefined : JSON.stringify(init.body),
+    signal: AbortSignal.timeout(20000),
+  });
+  const json = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+  if (!res.ok) {
+    const errors = json.errors as Record<string, string[]> | undefined;
+    const detail =
+      (json.message as string) ||
+      (errors ? Object.values(errors).flat().join(" ") : "") ||
+      `HTTP ${res.status}`;
+    throw new Error(`SyncPay: ${detail}`);
+  }
+  return (json.data as Record<string, unknown>) ?? json;
+}
+
+export interface SyncPayPlanResult {
+  token: string;
+}
+
+/** Creates a 30-day Pix Automático subscription plan (Pro/Premium). */
+export async function createSubscriptionPlan(params: {
+  name: string;
+  amountCents: number;
+}): Promise<SyncPayPlanResult> {
+  const data = await syncpayRequest("/subscription-plans", {
+    method: "POST",
+    body: {
+      name: params.name,
+      amount: (params.amountCents / 100).toFixed(2),
+      periodicity_days: 30,
+      billing_methods: ["pix_automatico"],
+      default_billing_method: "pix_automatico",
+      billing_method: "pix_automatico",
+    },
+  });
+  const token = (data.token as string) || (data.id as string);
+  if (!token) throw new Error("SyncPay não retornou o token do plano.");
+  return { token };
+}
+
+export interface EnrollResult {
+  subscriptionToken: string;
+  mandateId: string | null;
+  qrCode: string | null;
+  status: string;
+}
+
+/**
+ * Enrolls a subscriber in Pix Automático. Returns the authorization QR code
+ * the customer scans in their bank app. 201 does NOT mean paid — access is
+ * only granted on the cobranca_paga webhook.
+ */
+export async function enrollPixAutomatico(params: {
+  planToken: string;
+  name: string;
+  email: string;
+  document: string;
+  phone: string;
+  idempotencyKey: string;
+}): Promise<EnrollResult> {
+  const data = await syncpayRequest(
+    `/subscription-plans/${encodeURIComponent(params.planToken)}/enroll`,
+    {
+      method: "POST",
+      idempotencyKey: params.idempotencyKey,
+      body: {
+        name: params.name,
+        email: params.email,
+        document: params.document,
+        phone: params.phone,
+        billing_method: "pix_automatico",
+      },
+    },
+  );
+  const payment = (data.payment as Record<string, unknown>) ?? {};
+  const subscriptionToken =
+    (data.subscription_token as string) || (data.token as string) || "";
+  if (!subscriptionToken) throw new Error("SyncPay não retornou a assinatura.");
+  return {
+    subscriptionToken,
+    mandateId: (payment.mandate_id as string) ?? null,
+    qrCode: (payment.qr_code as string) ?? null,
+    status: (data.status as string) ?? "pending_first_payment",
+  };
+}
+
+/** Cancels future automatic charges; bank authorization is terminated too. */
+export async function cancelSyncPaySubscription(
+  subscriptionToken: string,
+): Promise<void> {
+  try {
+    await syncpayRequest(
+      `/subscriptions/${encodeURIComponent(subscriptionToken)}/cancel`,
+      { method: "PATCH", body: {} },
+    );
+  } catch (err) {
+    // Already ended on SyncPay side: treat as canceled.
+    if (err instanceof Error && /subscription_status_not_allowed|já.*encerrad|already/i.test(err.message)) {
+      return;
+    }
+    throw err;
+  }
+}
+
+export interface WebhookResult {
+  id: string | null;
+  secret: string;
+}
+
+/** Registers one subscription webhook; the signing secret is shown once. */
+export async function createSubscriptionWebhook(params: {
+  event: string;
+  url: string;
+}): Promise<WebhookResult> {
+  const data = await syncpayRequest("/webhooks", {
+    method: "POST",
+    body: {
+      title: `BlogAI Pro — ${params.event}`,
+      url: params.url,
+      event: params.event,
+    },
+  });
+  const secret = (data.token as string) || (data.secret as string);
+  if (!secret) throw new Error("SyncPay não retornou o segredo do webhook.");
+  return { id: data.id != null ? String(data.id) : null, secret };
+}

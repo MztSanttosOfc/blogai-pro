@@ -31,6 +31,7 @@ interface PixData {
   pixCode: string;
   amountCents: number;
   planName: string;
+  billingChoice?: "automatic" | "one_time";
 }
 
 const onlyDigits = (v: string) => v.replace(/\D/g, "");
@@ -51,6 +52,7 @@ export function PixCheckoutDialog({
   const [loading, setLoading] = useState(false);
   const [pix, setPix] = useState<PixData | null>(null);
   const [paid, setPaid] = useState(false);
+  const [billingChoice, setBillingChoice] = useState<"automatic" | "one_time">("one_time");
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
@@ -59,6 +61,7 @@ export function PixCheckoutDialog({
       setPhone("");
       setPix(null);
       setPaid(false);
+      setBillingChoice("one_time");
       setLoading(false);
       if (pollRef.current) clearInterval(pollRef.current);
     }
@@ -103,7 +106,7 @@ export function PixCheckoutDialog({
     setLoading(true);
     try {
       const res = await createPix({
-        data: { planId, cpf: onlyDigits(cpf), phone: onlyDigits(phone) },
+        data: { planId, billingChoice, cpf: onlyDigits(cpf), phone: onlyDigits(phone) },
       });
       setPix(res);
       startPolling(res.paymentId);
@@ -144,7 +147,9 @@ export function PixCheckoutDialog({
           <DialogDescription>
             {paid
               ? "Seu pagamento foi confirmado e os créditos já estão disponíveis."
-              : `Pagamento único via Pix — ${priceLabel}`}
+              : billingChoice === "automatic"
+                ? `Renovação automática via Pix Automático — ${priceLabel} a cada 30 dias`
+                : `Pagamento único via Pix — ${priceLabel}`}
           </DialogDescription>
         </DialogHeader>
 
@@ -160,6 +165,37 @@ export function PixCheckoutDialog({
           </div>
         ) : !pix ? (
           <div className="space-y-4">
+            {planId !== "teste" && (
+              <div className="space-y-2" role="radiogroup" aria-label="Forma de cobrança">
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={billingChoice === "automatic"}
+                  onClick={() => setBillingChoice("automatic")}
+                  className={`w-full rounded-xl border p-3 text-left text-sm ${billingChoice === "automatic" ? "border-primary bg-primary/5" : "border-border"}`}
+                >
+                  <span className="font-semibold">Renovação automática (Pix Automático)</span>
+                  <span className="block text-xs text-muted-foreground">
+                    Você autoriza uma vez no app do banco e o plano renova a cada 30 dias
+                    por {priceLabel}, sem precisar pagar de novo. Cancele quando quiser em
+                    Financeiro; o acesso segue até o fim do período pago.
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={billingChoice === "one_time"}
+                  onClick={() => setBillingChoice("one_time")}
+                  className={`w-full rounded-xl border p-3 text-left text-sm ${billingChoice === "one_time" ? "border-primary bg-primary/5" : "border-border"}`}
+                >
+                  <span className="font-semibold">Pagamento único</span>
+                  <span className="block text-xs text-muted-foreground">
+                    Paga só este período de 30 dias. Sem cobrança automática: para continuar,
+                    você paga de novo quando vencer.
+                  </span>
+                </button>
+              </div>
+            )}
             <div className="space-y-2">
               <Label htmlFor="cpf">CPF</Label>
               <Input
@@ -188,7 +224,7 @@ export function PixCheckoutDialog({
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Gerando Pix...
                 </>
               ) : (
-                "Gerar código Pix"
+                billingChoice === "automatic" ? "Gerar QR de autorização" : "Gerar código Pix"
               )}
             </Button>
             <p className="flex items-center justify-center gap-1 text-xs text-muted-foreground">
@@ -201,7 +237,11 @@ export function PixCheckoutDialog({
               <QRCodeSVG value={pix.pixCode} size={200} level="M" />
             </div>
             <div className="space-y-2">
-              <Label>Pix copia e cola</Label>
+              <Label>
+                {pix.billingChoice === "automatic"
+                  ? "Pix Automático — escaneie no app do banco para autorizar"
+                  : "Pix copia e cola"}
+              </Label>
               <div className="flex gap-2">
                 <Input readOnly value={pix.pixCode} className="font-mono text-xs" />
                 <Button size="icon" variant="outline" onClick={handleCopy} aria-label="Copiar">
@@ -211,7 +251,9 @@ export function PixCheckoutDialog({
             </div>
             <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
               <Loader2 className="h-4 w-4 animate-spin" />
-              Aguardando confirmação do pagamento...
+              {pix.billingChoice === "automatic"
+                ? "Aguardando autorização no banco e confirmação do primeiro pagamento..."
+                : "Aguardando confirmação do pagamento..."}
             </div>
             <Button variant="outline" className="w-full" onClick={handleManualCheck}>
               Já paguei, verificar agora

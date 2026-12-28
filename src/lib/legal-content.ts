@@ -410,7 +410,7 @@ const PT: Record<Exclude<LegalDocId, "licencas" | "sobre">, LegalDoc> = {
         id: "pagamentos",
         title: "6. Pagamentos",
         paragraphs: [
-          "Os planos pagos são vendidos em reais, via Pix processado pela SyncPay, em pagamento único pelo período contratado, sem renovação automática. Esse é o meio oferecido no checkout; qualquer outro meio só vale se aparecer no checkout no momento da compra.",
+          "Os planos pagos são vendidos em reais, via Pix processado pela SyncPay. No checkout você escolhe: pagamento único pelo período de 30 dias, sem renovação automática; ou renovação automática via Pix Automático, autorizada por você uma única vez no aplicativo do seu banco, com cobrança do valor do plano a cada 30 dias até você cancelar. Nenhuma renovação automática é ativada sem essa escolha e autorização expressa; assinaturas existentes não são migradas automaticamente.",
           "A confirmação do pagamento libera automaticamente o plano e os créditos correspondentes. Falhas de pagamento podem suspender o acesso aos recursos pagos.",
         ],
       },
@@ -418,7 +418,8 @@ const PT: Record<Exclude<LegalDocId, "licencas" | "sobre">, LegalDoc> = {
         id: "cancelamento",
         title: "7. Cancelamento e reembolso",
         bullets: [
-          "Você pode cancelar a assinatura a qualquer momento; o acesso permanece até o fim do período já pago.",
+          "Você pode cancelar a assinatura a qualquer momento em Financeiro; no Pix Automático, o cancelamento encerra a autorização no banco e as próximas cobranças. O acesso permanece até o fim do período já pago. Você também pode cancelar a autorização direto no aplicativo do seu banco.",
+          "Se uma cobrança automática falhar, há um prazo de tolerância para regularizar; sem pagamento ao fim da tolerância, o acesso ao plano pago é retirado e a conta volta ao plano gratuito, sem apagar seus dados.",
           "Não há reembolso proporcional de períodos parcialmente utilizados, salvo exigência legal.",
           "Consumidores no Brasil podem exercer o direito de arrependimento em até 7 dias corridos da contratação, conforme o Código de Defesa do Consumidor, falando com o suporte. Para esse fim, consumo relevante é usar mais de 3 créditos do plano contratado nesse período (1 crédito gera 1 artigo simples; no Pro, 1 artigo com imagens custa 3 créditos). Com até 3 créditos usados, o reembolso é integral; acima disso, o pedido é analisado caso a caso e pode haver desconto proporcional ao consumo, sem garantia de reembolso integral.",
         ],

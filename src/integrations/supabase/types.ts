@@ -1112,6 +1112,9 @@ export type Database = {
           status: Database["public"]["Enums"]["subscription_status"]
           stripe_subscription_id: string | null
           syncpay_subscription_id: string | null
+          billing_method: string
+          provider_status: string | null
+          cancel_at_period_end: boolean
           updated_at: string
           user_id: string
         }
@@ -1124,6 +1127,9 @@ export type Database = {
           status?: Database["public"]["Enums"]["subscription_status"]
           stripe_subscription_id?: string | null
           syncpay_subscription_id?: string | null
+          billing_method?: string
+          provider_status?: string | null
+          cancel_at_period_end?: boolean
           updated_at?: string
           user_id: string
         }
@@ -1136,6 +1142,9 @@ export type Database = {
           status?: Database["public"]["Enums"]["subscription_status"]
           stripe_subscription_id?: string | null
           syncpay_subscription_id?: string | null
+          billing_method?: string
+          provider_status?: string | null
+          cancel_at_period_end?: boolean
           updated_at?: string
           user_id?: string
         }

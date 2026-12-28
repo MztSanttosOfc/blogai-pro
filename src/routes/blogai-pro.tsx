@@ -468,11 +468,11 @@ export function ProfessionalLandingPage() {
               },
               {
                 q: "Como funciona o pagamento?",
-                a: "No Brasil é Pix, processado pela SyncPay. Você escolhe o plano, paga o QR Code e o acesso é liberado após a confirmação do pagamento. O Pix é pagamento único pelo período do plano, sem cobrança automática de renovação.",
+                a: "No Brasil é Pix, processado pela SyncPay. No checkout você escolhe: pagamento único pelo período de 30 dias ou renovação automática via Pix Automático, autorizada uma vez no app do seu banco, com cobrança a cada 30 dias até cancelar. O acesso é liberado após a confirmação do pagamento.",
               },
               {
                 q: "Posso cancelar?",
-                a: "Sim, a qualquer momento em Financeiro. Como o Pix não renova automaticamente, cancelar registra que você não quer renovar: o acesso continua até o fim do período já pago e depois a conta volta ao plano gratuito, sem reembolso proporcional, salvo exigência legal. No Brasil, o direito de arrependimento em até 7 dias corridos vale conforme o Código de Defesa do Consumidor: com até 3 créditos do plano usados (1 artigo simples = 1 crédito; no Pro, 1 artigo com imagens = 3 créditos), o reembolso é integral; acima de 3 créditos, o pedido é analisado caso a caso e pode haver desconto proporcional, sem garantia de reembolso integral.",
+                a: "Sim, a qualquer momento em Financeiro. No Pix Automático, cancelar encerra a autorização no banco e as próximas cobranças; no pagamento único, registra que você não quer renovar. O acesso continua até o fim do período já pago e depois a conta volta ao plano gratuito, sem reembolso proporcional, salvo exigência legal. No Brasil, o direito de arrependimento em até 7 dias corridos vale conforme o Código de Defesa do Consumidor: com até 3 créditos do plano usados (1 artigo simples = 1 crédito; no Pro, 1 artigo com imagens = 3 créditos), o reembolso é integral; acima de 3 créditos, o pedido é analisado caso a caso e pode haver desconto proporcional, sem garantia de reembolso integral.",
               },
               {
                 q: "O artigo já sai pronto para publicar?",
