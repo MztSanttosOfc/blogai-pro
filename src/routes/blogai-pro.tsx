@@ -24,7 +24,7 @@ export const Route = createFileRoute("/blogai-pro")({
       { title: "BlogAI Pro — IA Premium para Blogueiros Profissionais" },
       {
         name: "description",
-        content: "A maneira mais inteligente de criar conteúdo para Blogger e WordPress com Inteligência Artificial e SEO automático.",
+        content: "Crie artigos com IA para Blogger e WordPress. Gere, revise, agende e publique. Teste com 10 artigos grátis, sem cartão.",
       },
       { property: "og:title", content: "BlogAI Pro — Inteligência Artificial para Blogger e WordPress" },
       { property: "og:description", content: "Gere artigos otimizados para SEO e publique em segundos no seu blog." },
@@ -74,7 +74,7 @@ const PUBLIC_PLANS = [
     description: "Para conhecer a plataforma",
     price: "R$ 0",
     features: [
-      "10 artigos gerados por mês",
+      "10 artigos grátis para testar (créditos de boas-vindas, sem renovação mensal)",
       "Gerador de SEO básico",
       "Biblioteca de artigos",
       "Exportar texto",
@@ -113,7 +113,7 @@ const PUBLIC_PLANS = [
     description: "Para profissionais e agências",
     price: "R$ 129",
     features: [
-      "Artigos ilimitados",
+      "Artigos ilimitados (uso justo: até 100 artigos com imagens por mês)",
       "Tudo do plano Pro",
       "Agendamento automático",
       "Otimização de monetização",
@@ -178,7 +178,7 @@ export function ProfessionalLandingPage() {
             className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 text-xs font-semibold"
           >
             <ShieldCheck className="w-3.5 h-3.5" />
-            <span>Versão 1.2.0 Enterprise Ready</span>
+            <span>Blogger e WordPress em um só painel</span>
           </motion.div>
 
           <motion.h1 
@@ -187,7 +187,7 @@ export function ProfessionalLandingPage() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-4xl md:text-6xl lg:text-7xl font-display font-extrabold tracking-tight leading-[1.1] text-foreground"
           >
-            A maneira mais inteligente de criar conteúdo para <span className="text-emerald-600">Blogger e WordPress</span> com IA.
+            Crie artigos com IA para <span className="text-emerald-600">Blogger e WordPress</span>
           </motion.h1>
 
           <motion.p 
@@ -196,7 +196,7 @@ export function ProfessionalLandingPage() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed"
           >
-            Transforme suas ideias em artigos profissionais otimizados para SEO e publicados automaticamente. Economize horas de trabalho manual com tecnologia de elite.
+            Gere, revise, agende e publique. Teste com 10 artigos grátis, sem cartão.
           </motion.p>
 
           <motion.div 
@@ -207,7 +207,7 @@ export function ProfessionalLandingPage() {
           >
             <Button asChild size="xl" className="h-14 px-10 text-lg bg-emerald-600 hover:bg-emerald-700 text-white shadow-xl shadow-emerald-500/20 transition-all hover:scale-105 active:scale-95">
               <Link to="/signup">
-                Começar Gratuitamente <ArrowRight className="ml-2 w-5 h-5" />
+                Criar meu primeiro artigo grátis <ArrowRight className="ml-2 w-5 h-5" />
               </Link>
             </Button>
             <Button asChild variant="outline" size="xl" className="h-14 px-10 text-lg border-2 hover:bg-emerald-500/5 transition-all active:scale-95">
@@ -379,8 +379,11 @@ export function ProfessionalLandingPage() {
             </h2>
             <p className="text-muted-foreground">Cancele quando quiser. Sem taxas escondidas.</p>
             <p className="text-sm text-muted-foreground">
-              Créditos são o saldo usado para gerar artigos: 10 créditos = 10 artigos e 150 créditos =
-              150 artigos; no Premium, ilimitados.
+              Créditos são o saldo usado para gerar artigos: 1 crédito = 1 artigo em qualquer modo
+              (Inteligente, Automático ou Avançado). Os 10 créditos grátis são de boas-vindas, uma
+              única vez no cadastro, sem renovação mensal. O Pro recebe 150 créditos por período de
+              30 dias. No Premium os artigos são ilimitados, com uso justo de até 100 artigos com
+              imagens por mês. Gerar páginas (Sobre, Contato, Privacidade etc.) não consome créditos.
             </p>
           </div>
 
@@ -456,11 +459,11 @@ export function ProfessionalLandingPage() {
             {[
               {
                 q: "Preciso de cartão para usar o plano grátis?",
-                a: "Não. Você cria a conta, ganha 10 créditos e testa sem informar dados de pagamento.",
+                a: "Não. Você cria a conta, ganha 10 créditos de boas-vindas — uma única vez, sem renovação mensal — e testa sem informar dados de pagamento.",
               },
               {
                 q: "1 crédito vale quanto?",
-                a: "1 crédito gera 1 artigo. No grátis são 10 artigos. Artigo com imagens no Pro custa 3 créditos; no Premium está incluído.",
+                a: "1 crédito gera 1 artigo, em qualquer modo: Inteligente, Automático ou Avançado custam o mesmo. No grátis são 10 artigos de boas-vindas, sem renovação mensal. Artigo com imagens no Pro custa 3 créditos; no Premium as imagens estão incluídas com uso justo de até 100 artigos com imagens por mês. Gerar páginas (Sobre, Contato, Privacidade etc.) não consome créditos.",
               },
               {
                 q: "Preciso conectar meu Blogger para começar?",

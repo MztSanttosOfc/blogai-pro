@@ -400,10 +400,11 @@ const PT: Record<Exclude<LegalDocId, "licencas" | "sobre">, LegalDoc> = {
         id: "creditos",
         title: "5. Créditos",
         bullets: [
-          "Créditos são consumidos por operação (geração de artigo, imagem, página ou otimização).",
+          "1 crédito gera 1 artigo, em qualquer modo de geração (Inteligente, Automático ou Avançado). No plano Pro, artigo com imagens custa 3 créditos. Gerar páginas (Sobre, Contato, Privacidade, Termos etc.) não consome créditos.",
+          "Os 10 créditos do plano gratuito são de boas-vindas, concedidos uma única vez no cadastro, sem renovação mensal. O plano Pro recebe 150 créditos por período de 30 dias pago. No Premium os artigos são ilimitados, com uso justo de até 100 artigos com imagens por mês; acima disso, você pode continuar gerando sem imagens ou aguardar o próximo mês.",
           "Créditos não são conversíveis em dinheiro e não são transferíveis entre contas.",
           "Créditos obtidos por promoções, recompensas ou indicações podem ter prazo de validade informado no momento da concessão.",
-          "O consumo é registrado e pode ser consultado em Financeiro e Minha Atividade.",
+          "O saldo de créditos pode ser consultado na sua conta; concessões, compras e recompensas ficam registradas em Financeiro.",
         ],
       },
       {
@@ -739,17 +740,18 @@ const EN: Record<Exclude<LegalDocId, "licencas" | "sobre">, LegalDoc> = {
         id: "creditos",
         title: "5. Credits",
         bullets: [
-          "Credits are consumed per operation (article, image, page or optimization).",
+          "1 credit generates 1 article in any generation mode (Smart, Automatic or Advanced). On Pro, an article with images costs 3 credits. Generating pages (About, Contact, Privacy, Terms etc.) does not consume credits.",
+          "The 10 free-plan credits are a one-time welcome grant at signup, with no monthly renewal. Pro receives 150 credits per paid 30-day period. Premium articles are unlimited, with fair use of up to 100 articles with images per month; beyond that, you can keep generating without images or wait for the next month.",
           "Credits have no cash value and are not transferable between accounts.",
           "Promotional, reward or referral credits may have an expiration date stated when granted.",
-          "Consumption is logged and visible under Billing and My Activity.",
+          "Your credit balance is visible in your account; grants, purchases and rewards are logged under Billing.",
         ],
       },
       {
         id: "pagamentos",
         title: "6. Payments",
         paragraphs: [
-          "Paid plans are sold in Brazilian reais via Pix, processed by SyncPay, as a one-off payment for the purchased period with no automatic renewal. That is the payment method offered at checkout; any other method only applies if it appears at checkout at the time of purchase.",
+          "Paid plans are sold in Brazilian reais via Pix, processed by SyncPay. At checkout you choose: a one-off payment for the 30-day period with no automatic renewal, or automatic renewal via Pix Automático, authorized by you once in your bank app, charged every 30 days until you cancel. No automatic renewal is enabled without that express choice and authorization; existing subscriptions are not migrated automatically.",
           "Confirmed payments automatically unlock the plan and matching credits. Payment failures may suspend access to paid features.",
         ],
       },

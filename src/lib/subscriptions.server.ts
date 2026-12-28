@@ -50,7 +50,9 @@ export function shouldExpireSubscription(
 
 /**
  * Lazy enforcement: downgrades an expired paid plan to free, preserving
- * articles, blogs and remaining credits. Idempotent — the conditional
+ * articles and blogs. Pro keeps its remaining credits; Premium's cosmetic
+ * 999999 balance is reset to the 10 welcome credits so an expired Premium
+ * does not keep unlimited usable credits on the free plan. Idempotent — the conditional
  * update only fires while the row still holds the expired paid plan, so
  * concurrent calls log at most once. Returns true when it downgraded.
  */
@@ -77,7 +79,11 @@ export async function enforceExpiredSubscription(
 
   await supabaseAdmin
     .from("profiles")
-    .update({ plan: "free", updated_at: now.toISOString() })
+    .update({
+      plan: "free",
+      ...(sub!.plan_id === "premium" ? { credits: 10 } : {}),
+      updated_at: now.toISOString(),
+    })
     .eq("id", userId);
   await supabaseAdmin.from("financial_logs").insert({
     event: "subscription.expired",
