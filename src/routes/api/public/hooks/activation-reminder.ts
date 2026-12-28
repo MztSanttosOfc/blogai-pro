@@ -16,7 +16,7 @@ export const Route = createFileRoute("/api/public/hooks/activation-reminder")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        const { cronSecretMatches, runActivationReminderScan } =
+        const { cronSecretMatches, runActivationReminderScan, sendActivationReminderTest } =
           await import("@/lib/activation-reminder.server");
         const expected = process.env.ACTIVATION_REMINDER_CRON_SECRET || null;
         if (!expected) {
@@ -29,14 +29,18 @@ export const Route = createFileRoute("/api/public/hooks/activation-reminder")({
           return Response.json({ ok: false, error: "Não autorizado." }, { status: 401 });
         }
         let forceDryRun = false;
+        let testEmail: string | null = null;
         try {
-          const body = (await request.json()) as { dryRun?: unknown } | null;
+          const body = (await request.json()) as { dryRun?: unknown; testEmail?: unknown } | null;
           forceDryRun = body?.dryRun === true;
+          testEmail = typeof body?.testEmail === "string" ? body.testEmail : null;
         } catch {
           // Corpo vazio ou inválido: segue com as flags do servidor.
         }
         try {
-          const result = await runActivationReminderScan({ forceDryRun });
+          const result = testEmail
+            ? await sendActivationReminderTest(testEmail)
+            : await runActivationReminderScan({ forceDryRun });
           return Response.json({ ok: true, ...result });
         } catch (err) {
           const message = err instanceof Error ? err.message : "unknown error";

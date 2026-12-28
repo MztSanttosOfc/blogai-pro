@@ -218,7 +218,7 @@ export type Database = {
           opted_out_at?: string | null
           provider_message_id?: string | null
           sent_at?: string | null
-          status?: "queued" | "sent" | "opted_out" | "skipped"
+          status?: "queued" | "sending" | "sent" | "opted_out" | "skipped"
           updated_at?: string
           user_id: string
         }
@@ -232,7 +232,7 @@ export type Database = {
           opted_out_at?: string | null
           provider_message_id?: string | null
           sent_at?: string | null
-          status?: "queued" | "sent" | "opted_out" | "skipped"
+          status?: "queued" | "sending" | "sent" | "opted_out" | "skipped"
           updated_at?: string
           user_id?: string
         }

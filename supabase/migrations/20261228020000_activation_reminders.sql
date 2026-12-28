@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS public.activation_reminders (
   kind text NOT NULL DEFAULT 'first_article'
     CHECK (kind IN ('first_article')),
   status text NOT NULL DEFAULT 'queued'
-    CHECK (status IN ('queued', 'sent', 'opted_out', 'skipped')),
+    CHECK (status IN ('queued', 'sending', 'sent', 'opted_out', 'skipped')),
   eligible_at timestamptz NOT NULL DEFAULT now(),
   sent_at timestamptz,
   opted_out_at timestamptz,
