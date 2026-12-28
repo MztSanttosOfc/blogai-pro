@@ -5,7 +5,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { corsPreflight, jsonOk } from "@/lib/api/v1/envelope";
 import { ApiError } from "@/lib/api/v1/errors";
 import { withAuth } from "@/lib/api/v1/_middleware";
-import { getCreditsBalanceFor } from "@/lib/credits.server";
 import { listArticlesFor } from "@/lib/articles.server";
 
 export const Route = createFileRoute("/api/v1/dashboard/")({
@@ -16,61 +15,49 @@ export const Route = createFileRoute("/api/v1/dashboard/")({
         async ({ ctx, requestId }) => {
           const sb = ctx.supabase;
           const uid = ctx.userId;
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          const count = async (table: string, extra?: (q: any) => any) => {
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            const base = () =>
-              (sb.from(table as never) as any)
+          const [profileRes, articlesRes, pagesRes, schedulingRes, clustersRes, recent] =
+            await Promise.all([
+              sb
+                .from("profiles")
+                .select("id, email, full_name, plan, credits")
+                .eq("id", uid)
+                .maybeSingle(),
+              sb.from("articles").select("status, wordpress_post_id").eq("user_id", uid),
+              sb.from("site_pages").select("status").eq("user_id", uid),
+              sb
+                .from("scheduled_posts")
                 .select("id", { count: "exact", head: true })
-                .eq("user_id", uid);
-            const { count: total, error } = await (extra ? extra(base()) : base());
-            if (error) throw new ApiError("internal_error", error.message, 500);
-            return total ?? 0;
-          };
-
-          const [
-            balance,
-            profileRes,
-            articlesTotal,
-            articlesDraft,
-            articlesPublished,
-            articlesWordPress,
-            pagesTotal,
-            pagesPublished,
-            schedulingPending,
-            clustersTotal,
-            recent,
-          ] = await Promise.all([
-            getCreditsBalanceFor(sb, uid),
-            sb.from("profiles").select("id, email, full_name, plan, credits").eq("id", uid).maybeSingle(),
-            count("articles"),
-            count("articles", (q) => q.eq("status", "draft")),
-            count("articles", (q) => q.eq("status", "published")),
-            count("articles", (q) => q.not("wordpress_post_id", "is", null)),
-            count("site_pages"),
-            count("site_pages", (q) => q.eq("status", "published")),
-            count("scheduled_posts", (q) => q.eq("status", "pending")),
-            count("content_clusters"),
-            listArticlesFor(sb, uid, { limit: 5 }),
-          ]);
-
-          if (profileRes.error) throw new ApiError("internal_error", profileRes.error.message, 500);
+                .eq("user_id", uid)
+                .eq("status", "pending"),
+              sb
+                .from("content_clusters")
+                .select("id", { count: "exact", head: true })
+                .eq("user_id", uid),
+              listArticlesFor(sb, uid, { limit: 5 }),
+            ]);
+          const firstError =
+            profileRes.error ?? articlesRes.error ?? pagesRes.error ?? schedulingRes.error ?? clustersRes.error;
+          if (firstError) throw new ApiError("internal_error", firstError.message, 500);
           if (!profileRes.data) throw new ApiError("not_found", "Perfil não encontrado.", 404);
-
+          const articles = articlesRes.data ?? [];
+          const pages = pagesRes.data ?? [];
           return jsonOk(
             {
               profile: profileRes.data,
-              plan: balance.plan,
-              credits: balance.credits,
+              plan: String(profileRes.data.plan),
+              credits: profileRes.data.credits,
               articles: {
-                total: articlesTotal,
-                draft: articlesDraft,
-                published: articlesPublished,
-                wordpress: articlesWordPress,
+                total: articles.length,
+                draft: articles.filter((a) => a.status === "draft").length,
+                published: articles.filter((a) => a.status === "published").length,
+                wordpress: articles.filter((a) => a.wordpress_post_id != null).length,
               },
-              pages: { total: pagesTotal, published: pagesPublished },
-              scheduling: { pending: schedulingPending },
-              clusters: { total: clustersTotal },
+              pages: {
+                total: pages.length,
+                published: pages.filter((p) => p.status === "published").length,
+              },
+              scheduling: { pending: schedulingRes.count ?? 0 },
+              clusters: { total: clustersRes.count ?? 0 },
               recent_articles: recent.items,
             },
             { requestId },
