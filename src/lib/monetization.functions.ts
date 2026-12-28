@@ -30,6 +30,9 @@ export const generateRequiredPage = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => PageInput.parse(input))
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { enforceExpiredSubscription } = await import("./subscriptions.server");
+    await enforceExpiredSubscription(supabaseAdmin, userId);
 
     const { data: profile } = await supabase
       .from("profiles")

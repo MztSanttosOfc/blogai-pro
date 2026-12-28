@@ -133,7 +133,10 @@ export const checkPaymentStatus = createServerFn({ method: "POST" })
 export const getFinancialOverview = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    const { supabase } = context;
+    const { supabase, userId } = context;
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { enforceExpiredSubscription } = await import("./subscriptions.server");
+    await enforceExpiredSubscription(supabaseAdmin, userId);
 
     const [{ data: subscription }, { data: payments }, { data: credits }] = await Promise.all([
       supabase
@@ -231,4 +234,14 @@ export const cancelSubscription = createServerFn({ method: "POST" })
       currentPeriodEnd: subscription.current_period_end,
       alreadyCanceled: false,
     };
+  });
+
+/** Lazy plan-expiration check, called when the dashboard loads. */
+export const enforcePlanExpiration = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { enforceExpiredSubscription } = await import("./subscriptions.server");
+    const expired = await enforceExpiredSubscription(supabaseAdmin, context.userId);
+    return { expired };
   });

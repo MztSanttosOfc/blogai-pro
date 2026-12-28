@@ -401,6 +401,9 @@ export const generateArticle = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => GenerateInput.parse(input))
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { enforceExpiredSubscription } = await import("./subscriptions.server");
+    await enforceExpiredSubscription(supabaseAdmin, userId);
 
     // Check credits
     const { data: profile, error: profileError } = await supabase
