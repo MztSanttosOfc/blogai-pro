@@ -18,6 +18,7 @@ export type ApiErrorCode =
   | "conflict"
   | "already_exists"
   | "idempotency_conflict"
+  | "idempotency_in_progress"
   | "rate_limited"
   | "insufficient_credits"
   | "plan_required"
@@ -71,6 +72,7 @@ export const DEFAULT_STATUS_BY_CODE: Record<ApiErrorCode, number> = {
   conflict: 409,
   already_exists: 409,
   idempotency_conflict: 409,
+  idempotency_in_progress: 409,
   rate_limited: 429,
   insufficient_credits: 402,
   plan_required: 403,
