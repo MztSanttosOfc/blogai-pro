@@ -82,7 +82,7 @@ export async function runActivationReminderScan(options?: {
   const base: ActivationScanResult = {
     enabled: config.enabled,
     dryRun,
-    providerConfigured: false,
+    providerConfigured: config.providerConfigured,
     migrationPending: false,
     scanned: 0,
     eligible: 0,
@@ -181,10 +181,65 @@ export async function runActivationReminderScan(options?: {
     base.queued = inserted?.length ?? 0;
   }
 
-  base.note =
-    "Lembretes enfileirados, mas nenhum enviado: ainda não há provedor de " +
-    "e-mail transacional configurado. Ver docs/ativacao-recuperacao.md.";
+  base.sent = await sendQueuedReminders(now);
+  base.note = config.providerConfigured
+    ? `Lembretes processados via Resend, limite de ${config.dailyLimit}/dia.`
+    : "Lembretes enfileirados, mas nenhum enviado: RESEND_API_KEY ausente.";
   return base;
+}
+
+
+async function sendWithResend(params:{to:string;subject:string;text:string;html:string;idempotencyKey:string}):Promise<string>{
+  const apiKey=process.env.RESEND_API_KEY;
+  if(!apiKey) throw new Error("Resend não configurado.");
+  const config=readActivationReminderConfig(process.env);
+  const response=await fetch("https://api.resend.com/emails",{method:"POST",headers:{Authorization:`Bearer ${apiKey}`,"Content-Type":"application/json","Idempotency-Key":params.idempotencyKey},body:JSON.stringify({from:config.fromEmail,to:[params.to],reply_to:APP_INFO.supportEmail,subject:params.subject,text:params.text,html:params.html})});
+  const data=(await response.json().catch(()=>null)) as {id?:string}|null;
+  if(!response.ok||!data?.id) throw new Error(`Resend recusou o envio (HTTP ${response.status}).`);
+  return data.id;
+}
+
+export async function sendActivationReminderTest(to:string):Promise<{sent:number;providerMessageId:string}>{
+  const config=readActivationReminderConfig(process.env);
+  const normalized=to.trim().toLowerCase();
+  if(!config.testEmail||normalized!==config.testEmail) throw new Error("E-mail de teste não autorizado.");
+  if(!config.providerConfigured) throw new Error("Resend não configurado.");
+  const email=buildActivationReminderEmail({fullName:"Junnior",optOutUrl:"https://app.monzart.com.br/api/public/activation-reminder/opt-out?token=teste-controlado-sem-descadastro",supportEmail:APP_INFO.supportEmail});
+  const providerMessageId=await sendWithResend({to:normalized,subject:`[Teste] ${email.subject}`,text:email.text,html:email.html,idempotencyKey:`activation-reminder-test/${new Date().toISOString().slice(0,16)}`});
+  return {sent:1,providerMessageId};
+}
+
+async function sendQueuedReminders(now:Date):Promise<number>{
+  const config=readActivationReminderConfig(process.env);
+  if(!config.providerConfigured) return 0;
+  const {supabaseAdmin}=await import("@/integrations/supabase/client.server");
+  const fortaleza=new Date(now.getTime()-3*60*60*1000);
+  const dayStart=new Date(Date.UTC(fortaleza.getUTCFullYear(),fortaleza.getUTCMonth(),fortaleza.getUTCDate(),3,0,0)).toISOString();
+  const {count,error:countError}=await supabaseAdmin.from("activation_reminders").select("id",{count:"exact",head:true}).eq("status","sent").gte("sent_at",dayStart);
+  if(countError) throw new Error("Falha ao conferir limite diário.");
+  const remaining=Math.max(0,config.dailyLimit-(count??0));
+  if(remaining===0) return 0;
+  const {data:queued,error}=await supabaseAdmin.from("activation_reminders").select("id,user_id").eq("status","queued").order("created_at",{ascending:true}).limit(remaining);
+  if(error) throw new Error("Falha ao ler fila de lembretes.");
+  let sent=0;
+  for(const reminder of queued??[]){
+    const {data:claimed}=await supabaseAdmin.from("activation_reminders").update({status:"sending",updated_at:now.toISOString()}).eq("id",reminder.id).eq("status","queued").select("id").maybeSingle();
+    if(!claimed) continue;
+    const {data:profile}=await supabaseAdmin.from("profiles").select("email,full_name").eq("id",reminder.user_id).maybeSingle();
+    if(!profile?.email){await supabaseAdmin.from("activation_reminders").update({status:"skipped",last_error:"Perfil sem e-mail."}).eq("id",reminder.id);continue;}
+    try{
+      // prepare exige status queued; volta temporariamente apenas para gerar token.
+      await supabaseAdmin.from("activation_reminders").update({status:"queued"}).eq("id",reminder.id).eq("status","sending");
+      const email=await prepareActivationReminderEmail({reminderId:reminder.id,fullName:profile.full_name});
+      const providerMessageId=await sendWithResend({to:profile.email,...email,idempotencyKey:`activation-reminder/${reminder.id}`});
+      await supabaseAdmin.from("activation_reminders").update({status:"sent",sent_at:new Date().toISOString(),provider_message_id:providerMessageId,last_error:null,updated_at:new Date().toISOString()}).eq("id",reminder.id);
+      sent++;
+    }catch(err){
+      const message=err instanceof Error?err.message:"Erro desconhecido no provedor.";
+      await supabaseAdmin.from("activation_reminders").update({status:"skipped",last_error:message.slice(0,300),updated_at:new Date().toISOString()}).eq("id",reminder.id);
+    }
+  }
+  return sent;
 }
 
 /**

@@ -38,12 +38,13 @@ export function isEligibleForActivationReminder(
 }
 
 export interface ActivationReminderConfig {
-  /** Interruptor geral. Padrão: desligado. */
   enabled: boolean;
-  /** Simulação: só lista elegíveis, sem gravar fila e sem enviar. Padrão: ligado. */
   dryRun: boolean;
-  /** Segredo do cron (header x-cron-secret). Sem ele o endpoint fica inerte. */
   cronSecret: string | null;
+  providerConfigured: boolean;
+  fromEmail: string;
+  dailyLimit: number;
+  testEmail: string | null;
 }
 
 /**
@@ -55,10 +56,15 @@ export interface ActivationReminderConfig {
 export function readActivationReminderConfig(
   env: Record<string, string | undefined>,
 ): ActivationReminderConfig {
+  const parsedLimit = Number.parseInt(env.ACTIVATION_REMINDER_DAILY_LIMIT ?? "90", 10);
   return {
     enabled: env.ACTIVATION_REMINDER_ENABLED === "true",
     dryRun: env.ACTIVATION_REMINDER_DRY_RUN !== "false",
     cronSecret: env.ACTIVATION_REMINDER_CRON_SECRET || null,
+    providerConfigured: Boolean(env.RESEND_API_KEY),
+    fromEmail: env.RESEND_FROM_EMAIL || "BlogAI Pro <avisos@monzart.com.br>",
+    dailyLimit: Number.isFinite(parsedLimit) ? Math.min(99, Math.max(1, parsedLimit)) : 90,
+    testEmail: env.ACTIVATION_REMINDER_TEST_EMAIL?.trim().toLowerCase() || null,
   };
 }
 

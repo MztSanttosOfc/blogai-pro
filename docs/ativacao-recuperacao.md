@@ -5,16 +5,15 @@ Conta criada há **3 dias ou mais**, com e-mail e **zero artigos**, pode receber
 gratuitos, com link para `https://app.monzart.com.br/generate` e link de
 descadastro (opt-out) no rodapé.
 
-## Estado atual: desligado / simulação (nenhum e-mail é enviado)
+## Estado atual: adaptador Resend pronto, envio controlado por flags
 
-Não há provedor de e-mail transacional configurado no projeto: não existe
-Resend/SendGrid/Mailgun/SMTP no código nem chave correspondente nas variáveis
-do Worker `blogai-pro` no Cloudflare. O Cloudflare Email Routing (ex.:
-`suporte@monzart.com.br` → caixa atual) só **recebe** e-mail; ele não envia.
-O Supabase Auth só envia e-mails de autenticação (confirmação/recuperação de
-senha), não lembretes de produto.
+O domínio `monzart.com.br` está verificado no Resend para envio. O adaptador
+usa `RESEND_API_KEY` como segredo do Worker, remetente
+`BlogAI Pro <avisos@monzart.com.br>`, `Idempotency-Key` por lembrete e limite
+diário padrão de 90, travado no código em no máximo 99/dia. O Cloudflare
+Email Routing continua só recebendo `suporte@monzart.com.br`.
 
-Por isso o que está pronto é a fila + o endpoint de cron, seguros por padrão:
+O fluxo continua seguro por padrão:
 
 | Peça | Onde |
 | --- | --- |
@@ -53,15 +52,15 @@ Todas opcionais; sem elas, nada acontece:
    `monzart.com.br` (SPF/DKIM) e guardar a chave como segredo do Worker.
    Remetente sugerido: endereço do próprio domínio — não usar o Gmail pessoal
    como remetente de envio em massa.
-3. Implementar o adaptador de envio chamando `prepareActivationReminderEmail`
-   (já gera o token de descadastro e o texto) para cada linha `queued`,
-   marcando `status='sent'`, `sent_at` e `provider_message_id` após o aceite
-   do provedor; em erro, preencher `last_error` sem reenviar em loop.
+3. Guardar `RESEND_API_KEY` (somente envio/restrita ao domínio, se disponível)
+   e `ACTIVATION_REMINDER_CRON_SECRET` como segredos do Worker. Nunca colar
+   esses valores em chat, código ou logs.
 4. Definir `ACTIVATION_REMINDER_CRON_SECRET` e agendar o cron (ex.: 1x/dia)
    chamando o endpoint com o header `x-cron-secret`.
-5. Rodar primeiro em simulação e conferir `eligible`/`sample`; depois
-   `ACTIVATION_REMINDER_ENABLED=true` mantendo o dry-run, conferir a fila, e
-   só então `ACTIVATION_REMINDER_DRY_RUN=false`.
+5. Definir `ACTIVATION_REMINDER_TEST_EMAIL` com o e-mail do dono e chamar o
+   endpoint com `{"testEmail":"..."}` para um teste controlado. Depois rodar
+   simulação, conferir `eligible`/`sample`, e só então
+   `ACTIVATION_REMINDER_ENABLED=true` + `ACTIVATION_REMINDER_DRY_RUN=false`.
 
 ## E-mail de suporte
 

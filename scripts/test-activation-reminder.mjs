@@ -46,6 +46,10 @@ assert.deepEqual(readActivationReminderConfig({}), {
   enabled: false,
   dryRun: true,
   cronSecret: null,
+  providerConfigured: false,
+  fromEmail: "BlogAI Pro <avisos@monzart.com.br>",
+  dailyLimit: 90,
+  testEmail: null,
 });
 assert.equal(readActivationReminderConfig({ ACTIVATION_REMINDER_ENABLED: "sim" }).enabled, false);
 assert.equal(readActivationReminderConfig({ ACTIVATION_REMINDER_DRY_RUN: "0" }).dryRun, true);
@@ -55,7 +59,15 @@ assert.deepEqual(
     ACTIVATION_REMINDER_DRY_RUN: "false",
     ACTIVATION_REMINDER_CRON_SECRET: "segredo-de-teste",
   }),
-  { enabled: true, dryRun: false, cronSecret: "segredo-de-teste" },
+  {
+    enabled: true,
+    dryRun: false,
+    cronSecret: "segredo-de-teste",
+    providerConfigured: false,
+    fromEmail: "BlogAI Pro <avisos@monzart.com.br>",
+    dailyLimit: 90,
+    testEmail: null,
+  },
 );
 
 // E-mail: link do app, descadastro obrigatório e suporte atual.
@@ -74,3 +86,5 @@ assert.match(email.text, /junnior\.monzart\.santtos1997@gmail\.com/);
 assert.equal(maskEmail("pessoa@exemplo.com"), "p***@exemplo.com");
 
 console.log("OK: recuperação de cadastro sem artigo — todos os testes simulados passaram.");
+
+assert.equal(readActivationReminderConfig({ ACTIVATION_REMINDER_DAILY_LIMIT: "500" }).dailyLimit, 99);
