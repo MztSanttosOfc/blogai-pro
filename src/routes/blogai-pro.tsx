@@ -11,9 +11,12 @@ import {
   ArrowRight,
   ShieldCheck,
   CheckCircle2,
-  Check
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Play
 } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { APP_INFO } from "@/lib/app-info";
 
 const SITE_URL = "https://app.monzart.com.br";
@@ -124,6 +127,173 @@ const PUBLIC_PLANS = [
     buttonVariant: "default" as const,
   },
 ];
+
+const PROVA_REAL_SLIDES = [
+  {
+    src: "/prova-real-painel.webp",
+    titulo: "Painel",
+    legenda: "Seus artigos, créditos e plano num lugar só.",
+    alt: "Print real do painel do BlogAI Pro com artigos gerados, créditos disponíveis e plano atual",
+  },
+  {
+    src: "/prova-real-gerador.webp",
+    titulo: "Gerador",
+    legenda: "Você escolhe o tema e o modo: Inteligente, Automático ou Avançado.",
+    alt: "Print real do gerador de artigos do BlogAI Pro com os modos Inteligente, Automático e Avançado",
+  },
+  {
+    src: "/prova-real-artigo-gerado.webp",
+    titulo: "Artigo gerado",
+    legenda: "Artigo real gerado na ferramenta, com estrutura, FAQ e tags para revisar.",
+    alt: "Print real de artigo gerado no BlogAI Pro, com título, texto e abas de estrutura, FAQ e tags",
+  },
+  {
+    src: "/prova-real-biblioteca.webp",
+    titulo: "Biblioteca",
+    legenda: "Tudo salvo para revisar, editar e publicar quando aprovar.",
+    alt: "Print real da biblioteca do BlogAI Pro com os artigos salvos e opções de ver, editar e publicar",
+  },
+];
+
+function ProvaRealContainer() {
+  const [slide, setSlide] = useState(0);
+  const [videoAberto, setVideoAberto] = useState(false);
+  const toqueX = useRef<number | null>(null);
+  const total = PROVA_REAL_SLIDES.length;
+  const irPara = (i: number) => setSlide(((i % total) + total) % total);
+  const atual = PROVA_REAL_SLIDES[slide];
+
+  return (
+    <div className="mt-10 flex flex-col gap-6">
+      {/* Slides dos prints reais, em cima e em toda a largura da seção */}
+      <div className="w-full overflow-hidden rounded-3xl border border-violet-500/30 bg-slate-950/80 shadow-xl shadow-violet-950/30">
+        <div
+          className="relative touch-pan-y select-none"
+          onTouchStart={(e) => { toqueX.current = e.touches[0].clientX; }}
+          onTouchEnd={(e) => {
+            if (toqueX.current === null) return;
+            const dx = e.changedTouches[0].clientX - toqueX.current;
+            if (Math.abs(dx) > 40) irPara(slide + (dx < 0 ? 1 : -1));
+            toqueX.current = null;
+          }}
+        >
+          <div
+            className="flex transition-transform duration-500 ease-out"
+            style={{ transform: `translateX(-${slide * 100}%)` }}
+          >
+            {PROVA_REAL_SLIDES.map((s) => (
+              <div
+                key={s.src}
+                className="flex w-full shrink-0 justify-center bg-gradient-to-br from-violet-950/60 via-slate-950 to-blue-950/60 px-4 pt-4 sm:px-6 sm:pt-6"
+              >
+                <img
+                  src={s.src}
+                  alt={s.alt}
+                  width={640}
+                  height={906}
+                  loading="lazy"
+                  decoding="async"
+                  draggable={false}
+                  className="aspect-[640/906] w-full max-w-xl rounded-t-2xl object-cover object-top shadow-2xl shadow-black/40"
+                />
+              </div>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => irPara(slide - 1)}
+            aria-label="Print anterior"
+            className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-slate-950/70 text-white backdrop-blur transition hover:bg-violet-600"
+          >
+            <ChevronLeft className="h-6 w-6" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => irPara(slide + 1)}
+            aria-label="Próximo print"
+            className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-slate-950/70 text-white backdrop-blur transition hover:bg-violet-600"
+          >
+            <ChevronRight className="h-6 w-6" aria-hidden="true" />
+          </button>
+          <span className="absolute right-3 top-3 rounded-full bg-slate-950/70 px-2.5 py-1 text-xs font-bold text-white backdrop-blur">
+            {slide + 1}/{total}
+          </span>
+        </div>
+        <div className="space-y-3 p-5 text-left">
+          <p className="font-display text-lg font-extrabold text-white">{atual.titulo}</p>
+          <p className="text-sm leading-relaxed text-white/75">{atual.legenda}</p>
+          <div className="flex items-center gap-2" role="tablist" aria-label="Prints da ferramenta">
+            {PROVA_REAL_SLIDES.map((s, i) => (
+              <button
+                key={s.src}
+                type="button"
+                role="tab"
+                aria-selected={i === slide}
+                aria-label={`Ver print: ${s.titulo}`}
+                onClick={() => irPara(i)}
+                className={`h-2.5 rounded-full transition-all ${i === slide ? "w-8 bg-gradient-to-r from-violet-500 to-blue-500" : "w-2.5 bg-white/30 hover:bg-white/60"}`}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Contêiner exclusivo do vídeo, separado abaixo dos slides */}
+      <div className="w-full overflow-hidden rounded-3xl border border-violet-500/30 bg-slate-950/80 shadow-xl shadow-violet-950/30">
+        <div className="relative aspect-video w-full">
+          {videoAberto ? (
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/moepADDrUz8?autoplay=1&rel=0"
+              title="Como criar artigo com IA no Blogger | Conheça o BlogAI Pro (10 grátis)"
+              className="absolute inset-0 h-full w-full"
+              allow="accelerometer; autoplay; encrypted-media; picture-in-picture"
+              allowFullScreen
+            />
+          ) : (
+            <button
+              type="button"
+              onClick={() => setVideoAberto(true)}
+              aria-label="Assistir ao vídeo: Como criar artigo com IA no Blogger, conheça o BlogAI Pro"
+              className="group absolute inset-0 block h-full w-full text-left"
+            >
+              <img
+                src="/prova-real-video-capa.webp"
+                alt="Capa do vídeo do BlogAI Pro no YouTube, com print real do artigo gerado na ferramenta"
+                width={960}
+                height={540}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover"
+              />
+              <span className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" aria-hidden="true" />
+              <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 to-blue-600 text-white shadow-xl shadow-violet-950/50 transition group-hover:scale-110">
+                <Play className="ml-1 h-7 w-7 fill-current" aria-hidden="true" />
+              </span>
+              <span className="absolute bottom-4 left-5 right-5 font-display text-lg font-extrabold leading-tight text-white">
+                Veja a ferramenta por dentro em 1 minuto
+              </span>
+            </button>
+          )}
+        </div>
+        <div className="space-y-2 p-5 text-left">
+          <p className="font-display text-lg font-extrabold text-white">Vídeo de demonstração</p>
+          <p className="text-sm leading-relaxed text-white/75">
+            Passeio real pelo painel, gerador, artigo gerado e biblioteca. O vídeo só carrega
+            quando você toca no play, para a página continuar leve.
+          </p>
+          <a
+            href="https://youtu.be/moepADDrUz8"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-violet-300 hover:text-violet-200"
+          >
+            Abrir no YouTube <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function ProfessionalLandingPage() {
   const { t } = useTranslation();
@@ -299,9 +469,11 @@ export function ProfessionalLandingPage() {
               Veja um exemplo real
             </h2>
             <p className="text-muted-foreground">
-              Você informa o tema. O BlogAI Pro monta o artigo para você revisar e publicar no Blogger ou no WordPress. Abaixo está um exemplo gerado na ferramenta, com tema, estrutura e trecho reais.
+              Você informa o tema. O BlogAI Pro monta o artigo para você revisar e publicar no Blogger ou no WordPress. Abaixo estão prints reais da ferramenta por dentro, o vídeo de demonstração e um exemplo gerado nela, com tema, estrutura e trecho reais.
             </p>
           </div>
+
+          <ProvaRealContainer />
 
           <div className="mt-10 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[0.85fr_1.15fr]">
             <article className="flex h-full flex-col rounded-3xl border border-border bg-card p-6 shadow-sm">

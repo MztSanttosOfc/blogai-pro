@@ -11,6 +11,11 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SuporteRouteImport } from './routes/suporte'
 import { Route as SignupRouteImport } from './routes/signup'
+import { Route as ProvaRealVideoCapaDotwebpRouteImport } from './routes/prova-real-video-capa[.]webp'
+import { Route as ProvaRealPainelDotwebpRouteImport } from './routes/prova-real-painel[.]webp'
+import { Route as ProvaRealGeradorDotwebpRouteImport } from './routes/prova-real-gerador[.]webp'
+import { Route as ProvaRealBibliotecaDotwebpRouteImport } from './routes/prova-real-biblioteca[.]webp'
+import { Route as ProvaRealArtigoGeradoDotwebpRouteImport } from './routes/prova-real-artigo-gerado[.]webp'
 import { Route as PersonagemLoopDotmp4RouteImport } from './routes/personagem-loop[.]mp4'
 import { Route as PersonagemHeroDotwebpRouteImport } from './routes/personagem-hero[.]webp'
 import { Route as LoginRouteImport } from './routes/login'
@@ -101,6 +106,34 @@ const SignupRoute = SignupRouteImport.update({
   path: '/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProvaRealVideoCapaDotwebpRoute =
+  ProvaRealVideoCapaDotwebpRouteImport.update({
+    id: '/prova-real-video-capa.webp',
+    path: '/prova-real-video-capa.webp',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProvaRealPainelDotwebpRoute = ProvaRealPainelDotwebpRouteImport.update({
+  id: '/prova-real-painel.webp',
+  path: '/prova-real-painel.webp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProvaRealGeradorDotwebpRoute = ProvaRealGeradorDotwebpRouteImport.update({
+  id: '/prova-real-gerador.webp',
+  path: '/prova-real-gerador.webp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProvaRealBibliotecaDotwebpRoute =
+  ProvaRealBibliotecaDotwebpRouteImport.update({
+    id: '/prova-real-biblioteca.webp',
+    path: '/prova-real-biblioteca.webp',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProvaRealArtigoGeradoDotwebpRoute =
+  ProvaRealArtigoGeradoDotwebpRouteImport.update({
+    id: '/prova-real-artigo-gerado.webp',
+    path: '/prova-real-artigo-gerado.webp',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const PersonagemLoopDotmp4Route = PersonagemLoopDotmp4RouteImport.update({
   id: '/personagem-loop.mp4',
   path: '/personagem-loop.mp4',
@@ -524,6 +557,11 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/personagem-hero.webp': typeof PersonagemHeroDotwebpRoute
   '/personagem-loop.mp4': typeof PersonagemLoopDotmp4Route
+  '/prova-real-artigo-gerado.webp': typeof ProvaRealArtigoGeradoDotwebpRoute
+  '/prova-real-biblioteca.webp': typeof ProvaRealBibliotecaDotwebpRoute
+  '/prova-real-gerador.webp': typeof ProvaRealGeradorDotwebpRoute
+  '/prova-real-painel.webp': typeof ProvaRealPainelDotwebpRoute
+  '/prova-real-video-capa.webp': typeof ProvaRealVideoCapaDotwebpRoute
   '/signup': typeof SignupRoute
   '/suporte': typeof SuporteRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
@@ -606,6 +644,11 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/personagem-hero.webp': typeof PersonagemHeroDotwebpRoute
   '/personagem-loop.mp4': typeof PersonagemLoopDotmp4Route
+  '/prova-real-artigo-gerado.webp': typeof ProvaRealArtigoGeradoDotwebpRoute
+  '/prova-real-biblioteca.webp': typeof ProvaRealBibliotecaDotwebpRoute
+  '/prova-real-gerador.webp': typeof ProvaRealGeradorDotwebpRoute
+  '/prova-real-painel.webp': typeof ProvaRealPainelDotwebpRoute
+  '/prova-real-video-capa.webp': typeof ProvaRealVideoCapaDotwebpRoute
   '/signup': typeof SignupRoute
   '/suporte': typeof SuporteRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
@@ -690,6 +733,11 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/personagem-hero.webp': typeof PersonagemHeroDotwebpRoute
   '/personagem-loop.mp4': typeof PersonagemLoopDotmp4Route
+  '/prova-real-artigo-gerado.webp': typeof ProvaRealArtigoGeradoDotwebpRoute
+  '/prova-real-biblioteca.webp': typeof ProvaRealBibliotecaDotwebpRoute
+  '/prova-real-gerador.webp': typeof ProvaRealGeradorDotwebpRoute
+  '/prova-real-painel.webp': typeof ProvaRealPainelDotwebpRoute
+  '/prova-real-video-capa.webp': typeof ProvaRealVideoCapaDotwebpRoute
   '/signup': typeof SignupRoute
   '/suporte': typeof SuporteRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
@@ -774,6 +822,11 @@ export interface FileRouteTypes {
     | '/login'
     | '/personagem-hero.webp'
     | '/personagem-loop.mp4'
+    | '/prova-real-artigo-gerado.webp'
+    | '/prova-real-biblioteca.webp'
+    | '/prova-real-gerador.webp'
+    | '/prova-real-painel.webp'
+    | '/prova-real-video-capa.webp'
     | '/signup'
     | '/suporte'
     | '/admin'
@@ -856,6 +909,11 @@ export interface FileRouteTypes {
     | '/login'
     | '/personagem-hero.webp'
     | '/personagem-loop.mp4'
+    | '/prova-real-artigo-gerado.webp'
+    | '/prova-real-biblioteca.webp'
+    | '/prova-real-gerador.webp'
+    | '/prova-real-painel.webp'
+    | '/prova-real-video-capa.webp'
     | '/signup'
     | '/suporte'
     | '/admin'
@@ -939,6 +997,11 @@ export interface FileRouteTypes {
     | '/login'
     | '/personagem-hero.webp'
     | '/personagem-loop.mp4'
+    | '/prova-real-artigo-gerado.webp'
+    | '/prova-real-biblioteca.webp'
+    | '/prova-real-gerador.webp'
+    | '/prova-real-painel.webp'
+    | '/prova-real-video-capa.webp'
     | '/signup'
     | '/suporte'
     | '/_authenticated/admin'
@@ -1023,6 +1086,11 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   PersonagemHeroDotwebpRoute: typeof PersonagemHeroDotwebpRoute
   PersonagemLoopDotmp4Route: typeof PersonagemLoopDotmp4Route
+  ProvaRealArtigoGeradoDotwebpRoute: typeof ProvaRealArtigoGeradoDotwebpRoute
+  ProvaRealBibliotecaDotwebpRoute: typeof ProvaRealBibliotecaDotwebpRoute
+  ProvaRealGeradorDotwebpRoute: typeof ProvaRealGeradorDotwebpRoute
+  ProvaRealPainelDotwebpRoute: typeof ProvaRealPainelDotwebpRoute
+  ProvaRealVideoCapaDotwebpRoute: typeof ProvaRealVideoCapaDotwebpRoute
   SignupRoute: typeof SignupRoute
   SuporteRoute: typeof SuporteRoute
   DownloadsBlogaiProDotzipRoute: typeof DownloadsBlogaiProDotzipRoute
@@ -1077,6 +1145,41 @@ declare module '@tanstack/react-router' {
       path: '/signup'
       fullPath: '/signup'
       preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prova-real-video-capa.webp': {
+      id: '/prova-real-video-capa.webp'
+      path: '/prova-real-video-capa.webp'
+      fullPath: '/prova-real-video-capa.webp'
+      preLoaderRoute: typeof ProvaRealVideoCapaDotwebpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prova-real-painel.webp': {
+      id: '/prova-real-painel.webp'
+      path: '/prova-real-painel.webp'
+      fullPath: '/prova-real-painel.webp'
+      preLoaderRoute: typeof ProvaRealPainelDotwebpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prova-real-gerador.webp': {
+      id: '/prova-real-gerador.webp'
+      path: '/prova-real-gerador.webp'
+      fullPath: '/prova-real-gerador.webp'
+      preLoaderRoute: typeof ProvaRealGeradorDotwebpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prova-real-biblioteca.webp': {
+      id: '/prova-real-biblioteca.webp'
+      path: '/prova-real-biblioteca.webp'
+      fullPath: '/prova-real-biblioteca.webp'
+      preLoaderRoute: typeof ProvaRealBibliotecaDotwebpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prova-real-artigo-gerado.webp': {
+      id: '/prova-real-artigo-gerado.webp'
+      path: '/prova-real-artigo-gerado.webp'
+      fullPath: '/prova-real-artigo-gerado.webp'
+      preLoaderRoute: typeof ProvaRealArtigoGeradoDotwebpRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/personagem-loop.mp4': {
@@ -1770,6 +1873,11 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   PersonagemHeroDotwebpRoute: PersonagemHeroDotwebpRoute,
   PersonagemLoopDotmp4Route: PersonagemLoopDotmp4Route,
+  ProvaRealArtigoGeradoDotwebpRoute: ProvaRealArtigoGeradoDotwebpRoute,
+  ProvaRealBibliotecaDotwebpRoute: ProvaRealBibliotecaDotwebpRoute,
+  ProvaRealGeradorDotwebpRoute: ProvaRealGeradorDotwebpRoute,
+  ProvaRealPainelDotwebpRoute: ProvaRealPainelDotwebpRoute,
+  ProvaRealVideoCapaDotwebpRoute: ProvaRealVideoCapaDotwebpRoute,
   SignupRoute: SignupRoute,
   SuporteRoute: SuporteRoute,
   DownloadsBlogaiProDotzipRoute: DownloadsBlogaiProDotzipRoute,
