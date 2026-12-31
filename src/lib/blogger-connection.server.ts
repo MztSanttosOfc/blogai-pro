@@ -29,6 +29,7 @@ import {
 } from "./blogger-oauth-state";
 import { findOwnedBlog } from "./content-api.shared";
 import { PAGE_TITLES, type SitePageType } from "./pages.shared";
+import { createNotification } from "./pro-1-3.server";
 
 export class BloggerFlowError extends Error {
   readonly code:
@@ -457,6 +458,7 @@ export async function publishArticleToBloggerForUser(
       502,
     );
   }
+  await createNotification(userId,{type:"article_published",title:"Artigo publicado",body:title,deepLink:`blogaipro://article/${articleId}`,dedupeKey:`publish:${articleId}:${post.id}`});
   return {
     url: post.url,
     blogger_post_id: post.id,

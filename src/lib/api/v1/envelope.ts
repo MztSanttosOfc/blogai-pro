@@ -2,6 +2,7 @@
 // Padroniza todos os retornos JSON conforme docs/api/ARCHITECTURE.md §6.
 
 import { ApiError, DEFAULT_STATUS_BY_CODE, type ApiErrorCode, type ApiErrorDetail } from "./errors";
+import { localeFromHeaders, localizedApiMessage } from "../../pro-1-3.shared";
 
 export const API_VERSION = "v1" as const;
 
@@ -24,7 +25,7 @@ const CORS_HEADERS: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, PATCH, PUT, DELETE, OPTIONS",
   "Access-Control-Allow-Headers":
-    "Content-Type, Authorization, X-Requested-With, Accept, Origin, Idempotency-Key",
+    "Content-Type, Authorization, X-Requested-With, Accept, Origin, Idempotency-Key, X-Locale, Accept-Language",
   "Access-Control-Max-Age": "86400",
 };
 
@@ -91,9 +92,10 @@ export function corsPreflight(): Response {
  * - ApiError → shape completo com code/status/details.
  * - Error genérico → internal_error 500 (mensagem sanitizada).
  */
-export function toErrorResponse(err: unknown, requestId?: string): Response {
+export function toErrorResponse(err: unknown, requestId?: string, headers?: Headers): Response {
+  const locale = headers ? localeFromHeaders(headers) : "pt-BR";
   if (err instanceof ApiError) {
-    return jsonError(err.code, err.message, {
+    return jsonError(err.code, localizedApiMessage(err.code, err.message, locale), {
       status: err.status,
       details: err.details,
       requestId,
@@ -102,10 +104,10 @@ export function toErrorResponse(err: unknown, requestId?: string): Response {
   const message = err instanceof Error ? err.message : "Erro interno inesperado.";
   // Nunca vaza stack trace ao cliente. O log no servidor mantém o detalhe.
   console.error("[api:v1] unhandled", err);
-  return jsonError("internal_error", "Erro interno. Tente novamente em instantes.", {
+  return jsonError("internal_error", localizedApiMessage("internal_error", "Erro interno. Tente novamente em instantes.", locale), {
     status: 500,
     requestId,
-    details: message ? [{ message }] : undefined,
+    details: undefined,
   });
 }
 

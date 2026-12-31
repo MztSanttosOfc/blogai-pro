@@ -56,8 +56,10 @@ import { Route as AuthenticatedAjudaRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedAgendamentosRouteImport } from './routes/_authenticated/agendamentos'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as ApiV1OpenapiDotjsonRouteImport } from './routes/api/v1/openapi[.]json'
+import { Route as ApiV1OnboardingRouteImport } from './routes/api/v1/onboarding'
 import { Route as ApiV1LogsRouteImport } from './routes/api/v1/logs'
 import { Route as ApiV1HealthRouteImport } from './routes/api/v1/health'
+import { Route as ApiV1AppErrorsRouteImport } from './routes/api/v1/app-errors'
 import { Route as ApiV1AccountRouteImport } from './routes/api/v1/account'
 import { Route as ApiPublicLikesRouteImport } from './routes/api/public/likes'
 import { Route as ApiPublicAnalyticsRouteImport } from './routes/api/public/analytics'
@@ -68,6 +70,7 @@ import { Route as ApiV1SchedulingIndexRouteImport } from './routes/api/v1/schedu
 import { Route as ApiV1ProfileIndexRouteImport } from './routes/api/v1/profile/index'
 import { Route as ApiV1PlansIndexRouteImport } from './routes/api/v1/plans/index'
 import { Route as ApiV1PagesIndexRouteImport } from './routes/api/v1/pages/index'
+import { Route as ApiV1NotificationsIndexRouteImport } from './routes/api/v1/notifications/index'
 import { Route as ApiV1FeedbackIndexRouteImport } from './routes/api/v1/feedback/index'
 import { Route as ApiV1DashboardIndexRouteImport } from './routes/api/v1/dashboard/index'
 import { Route as ApiV1CreditsIndexRouteImport } from './routes/api/v1/credits/index'
@@ -85,6 +88,7 @@ import { Route as ApiV1SchedulingIdRouteImport } from './routes/api/v1/schedulin
 import { Route as ApiV1ProfileAvatarRouteImport } from './routes/api/v1/profile/avatar'
 import { Route as ApiV1PaymentsCheckoutRouteImport } from './routes/api/v1/payments/checkout'
 import { Route as ApiV1PagesTypeRouteImport } from './routes/api/v1/pages/$type'
+import { Route as ApiV1NotificationsDevicesRouteImport } from './routes/api/v1/notifications/devices'
 import { Route as ApiV1LegalSlugRouteImport } from './routes/api/v1/legal/$slug'
 import { Route as ApiV1CreditsTransactionsRouteImport } from './routes/api/v1/credits/transactions'
 import { Route as ApiV1ClustersGenerateRouteImport } from './routes/api/v1/clusters/generate'
@@ -102,11 +106,13 @@ import { Route as ApiV1AuthLoginRouteImport } from './routes/api/v1/auth/login'
 import { Route as ApiV1ArticlesAnalyzeRouteImport } from './routes/api/v1/articles/analyze'
 import { Route as ApiV1ArticlesIdRouteImport } from './routes/api/v1/articles/$id'
 import { Route as ApiV1ApiKeysIdRouteImport } from './routes/api/v1/api-keys/$id'
+import { Route as ApiV1AdminAppErrorsRouteImport } from './routes/api/v1/admin/app-errors'
 import { Route as ApiPublicWebhooksSyncpayRouteImport } from './routes/api/public/webhooks/syncpay'
 import { Route as ApiPublicWebhooksStripeRouteImport } from './routes/api/public/webhooks/stripe'
 import { Route as ApiPublicHooksPublishScheduledRouteImport } from './routes/api/public/hooks/publish-scheduled'
 import { Route as ApiPublicHooksActivationReminderRouteImport } from './routes/api/public/hooks/activation-reminder'
 import { Route as ApiPublicActivationReminderOptOutRouteImport } from './routes/api/public/activation-reminder/opt-out'
+import { Route as ApiV1SupportTicketsIndexRouteImport } from './routes/api/v1/support/tickets/index'
 import { Route as ApiV1AdminFeedbackIndexRouteImport } from './routes/api/v1/admin/feedback/index'
 import { Route as ApiV1TemplatesSlugDownloadRouteImport } from './routes/api/v1/templates/$slug.download'
 import { Route as ApiV1PaymentsIdStatusRouteImport } from './routes/api/v1/payments/$id.status'
@@ -115,6 +121,7 @@ import { Route as ApiV1PagesTypeBloggerRouteImport } from './routes/api/v1/pages
 import { Route as ApiV1ArticlesIdWordpressRouteImport } from './routes/api/v1/articles/$id.wordpress'
 import { Route as ApiV1ArticlesIdDuplicateRouteImport } from './routes/api/v1/articles/$id.duplicate'
 import { Route as ApiV1ArticlesIdBloggerRouteImport } from './routes/api/v1/articles/$id.blogger'
+import { Route as ApiV1AdminSupportTicketsRouteImport } from './routes/api/v1/admin/support/tickets'
 import { Route as ApiV1AdminFeedbackIdRouteImport } from './routes/api/v1/admin/feedback/$id'
 import { Route as ApiV1RewardsMissionsIdSubmitRouteImport } from './routes/api/v1/rewards/missions/$id.submit'
 import { Route as ApiV1RewardsMissionsIdReaderRouteImport } from './routes/api/v1/rewards/missions/$id.reader'
@@ -367,6 +374,11 @@ const ApiV1OpenapiDotjsonRoute = ApiV1OpenapiDotjsonRouteImport.update({
   path: '/api/v1/openapi.json',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiV1OnboardingRoute = ApiV1OnboardingRouteImport.update({
+  id: '/api/v1/onboarding',
+  path: '/api/v1/onboarding',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiV1LogsRoute = ApiV1LogsRouteImport.update({
   id: '/api/v1/logs',
   path: '/api/v1/logs',
@@ -375,6 +387,11 @@ const ApiV1LogsRoute = ApiV1LogsRouteImport.update({
 const ApiV1HealthRoute = ApiV1HealthRouteImport.update({
   id: '/api/v1/health',
   path: '/api/v1/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1AppErrorsRoute = ApiV1AppErrorsRouteImport.update({
+  id: '/api/v1/app-errors',
+  path: '/api/v1/app-errors',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiV1AccountRoute = ApiV1AccountRouteImport.update({
@@ -426,6 +443,11 @@ const ApiV1PlansIndexRoute = ApiV1PlansIndexRouteImport.update({
 const ApiV1PagesIndexRoute = ApiV1PagesIndexRouteImport.update({
   id: '/api/v1/pages/',
   path: '/api/v1/pages/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1NotificationsIndexRoute = ApiV1NotificationsIndexRouteImport.update({
+  id: '/api/v1/notifications/',
+  path: '/api/v1/notifications/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiV1FeedbackIndexRoute = ApiV1FeedbackIndexRouteImport.update({
@@ -516,6 +538,12 @@ const ApiV1PagesTypeRoute = ApiV1PagesTypeRouteImport.update({
   path: '/api/v1/pages/$type',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiV1NotificationsDevicesRoute =
+  ApiV1NotificationsDevicesRouteImport.update({
+    id: '/api/v1/notifications/devices',
+    path: '/api/v1/notifications/devices',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiV1LegalSlugRoute = ApiV1LegalSlugRouteImport.update({
   id: '/api/v1/legal/$slug',
   path: '/api/v1/legal/$slug',
@@ -603,6 +631,11 @@ const ApiV1ApiKeysIdRoute = ApiV1ApiKeysIdRouteImport.update({
   path: '/api/v1/api-keys/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiV1AdminAppErrorsRoute = ApiV1AdminAppErrorsRouteImport.update({
+  id: '/api/v1/admin/app-errors',
+  path: '/api/v1/admin/app-errors',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicWebhooksSyncpayRoute =
   ApiPublicWebhooksSyncpayRouteImport.update({
     id: '/api/public/webhooks/syncpay',
@@ -630,6 +663,12 @@ const ApiPublicActivationReminderOptOutRoute =
   ApiPublicActivationReminderOptOutRouteImport.update({
     id: '/api/public/activation-reminder/opt-out',
     path: '/api/public/activation-reminder/opt-out',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiV1SupportTicketsIndexRoute =
+  ApiV1SupportTicketsIndexRouteImport.update({
+    id: '/api/v1/support/tickets/',
+    path: '/api/v1/support/tickets/',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ApiV1AdminFeedbackIndexRoute = ApiV1AdminFeedbackIndexRouteImport.update({
@@ -675,6 +714,12 @@ const ApiV1ArticlesIdBloggerRoute = ApiV1ArticlesIdBloggerRouteImport.update({
   path: '/blogger',
   getParentRoute: () => ApiV1ArticlesIdRoute,
 } as any)
+const ApiV1AdminSupportTicketsRoute =
+  ApiV1AdminSupportTicketsRouteImport.update({
+    id: '/api/v1/admin/support/tickets',
+    path: '/api/v1/admin/support/tickets',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiV1AdminFeedbackIdRoute = ApiV1AdminFeedbackIdRouteImport.update({
   id: '/api/v1/admin/feedback/$id',
   path: '/api/v1/admin/feedback/$id',
@@ -750,14 +795,17 @@ export interface FileRoutesByFullPath {
   '/api/public/analytics': typeof ApiPublicAnalyticsRoute
   '/api/public/likes': typeof ApiPublicLikesRoute
   '/api/v1/account': typeof ApiV1AccountRoute
+  '/api/v1/app-errors': typeof ApiV1AppErrorsRoute
   '/api/v1/health': typeof ApiV1HealthRoute
   '/api/v1/logs': typeof ApiV1LogsRoute
+  '/api/v1/onboarding': typeof ApiV1OnboardingRoute
   '/api/v1/openapi.json': typeof ApiV1OpenapiDotjsonRoute
   '/api/public/activation-reminder/opt-out': typeof ApiPublicActivationReminderOptOutRoute
   '/api/public/hooks/activation-reminder': typeof ApiPublicHooksActivationReminderRoute
   '/api/public/hooks/publish-scheduled': typeof ApiPublicHooksPublishScheduledRoute
   '/api/public/webhooks/stripe': typeof ApiPublicWebhooksStripeRoute
   '/api/public/webhooks/syncpay': typeof ApiPublicWebhooksSyncpayRoute
+  '/api/v1/admin/app-errors': typeof ApiV1AdminAppErrorsRoute
   '/api/v1/api-keys/$id': typeof ApiV1ApiKeysIdRoute
   '/api/v1/articles/$id': typeof ApiV1ArticlesIdRouteWithChildren
   '/api/v1/articles/analyze': typeof ApiV1ArticlesAnalyzeRoute
@@ -775,6 +823,7 @@ export interface FileRoutesByFullPath {
   '/api/v1/clusters/generate': typeof ApiV1ClustersGenerateRoute
   '/api/v1/credits/transactions': typeof ApiV1CreditsTransactionsRoute
   '/api/v1/legal/$slug': typeof ApiV1LegalSlugRoute
+  '/api/v1/notifications/devices': typeof ApiV1NotificationsDevicesRoute
   '/api/v1/pages/$type': typeof ApiV1PagesTypeRouteWithChildren
   '/api/v1/payments/checkout': typeof ApiV1PaymentsCheckoutRoute
   '/api/v1/profile/avatar': typeof ApiV1ProfileAvatarRoute
@@ -792,12 +841,14 @@ export interface FileRoutesByFullPath {
   '/api/v1/credits/': typeof ApiV1CreditsIndexRoute
   '/api/v1/dashboard/': typeof ApiV1DashboardIndexRoute
   '/api/v1/feedback/': typeof ApiV1FeedbackIndexRoute
+  '/api/v1/notifications/': typeof ApiV1NotificationsIndexRoute
   '/api/v1/pages/': typeof ApiV1PagesIndexRoute
   '/api/v1/plans/': typeof ApiV1PlansIndexRoute
   '/api/v1/profile/': typeof ApiV1ProfileIndexRoute
   '/api/v1/scheduling/': typeof ApiV1SchedulingIndexRoute
   '/api/v1/smart-profile/': typeof ApiV1SmartProfileIndexRoute
   '/api/v1/admin/feedback/$id': typeof ApiV1AdminFeedbackIdRoute
+  '/api/v1/admin/support/tickets': typeof ApiV1AdminSupportTicketsRoute
   '/api/v1/articles/$id/blogger': typeof ApiV1ArticlesIdBloggerRoute
   '/api/v1/articles/$id/duplicate': typeof ApiV1ArticlesIdDuplicateRoute
   '/api/v1/articles/$id/wordpress': typeof ApiV1ArticlesIdWordpressRoute
@@ -806,6 +857,7 @@ export interface FileRoutesByFullPath {
   '/api/v1/payments/$id/status': typeof ApiV1PaymentsIdStatusRoute
   '/api/v1/templates/$slug/download': typeof ApiV1TemplatesSlugDownloadRoute
   '/api/v1/admin/feedback/': typeof ApiV1AdminFeedbackIndexRoute
+  '/api/v1/support/tickets/': typeof ApiV1SupportTicketsIndexRoute
   '/api/v1/rewards/missions/$id/open': typeof ApiV1RewardsMissionsIdOpenRoute
   '/api/v1/rewards/missions/$id/reader': typeof ApiV1RewardsMissionsIdReaderRoute
   '/api/v1/rewards/missions/$id/submit': typeof ApiV1RewardsMissionsIdSubmitRoute
@@ -861,14 +913,17 @@ export interface FileRoutesByTo {
   '/api/public/analytics': typeof ApiPublicAnalyticsRoute
   '/api/public/likes': typeof ApiPublicLikesRoute
   '/api/v1/account': typeof ApiV1AccountRoute
+  '/api/v1/app-errors': typeof ApiV1AppErrorsRoute
   '/api/v1/health': typeof ApiV1HealthRoute
   '/api/v1/logs': typeof ApiV1LogsRoute
+  '/api/v1/onboarding': typeof ApiV1OnboardingRoute
   '/api/v1/openapi.json': typeof ApiV1OpenapiDotjsonRoute
   '/api/public/activation-reminder/opt-out': typeof ApiPublicActivationReminderOptOutRoute
   '/api/public/hooks/activation-reminder': typeof ApiPublicHooksActivationReminderRoute
   '/api/public/hooks/publish-scheduled': typeof ApiPublicHooksPublishScheduledRoute
   '/api/public/webhooks/stripe': typeof ApiPublicWebhooksStripeRoute
   '/api/public/webhooks/syncpay': typeof ApiPublicWebhooksSyncpayRoute
+  '/api/v1/admin/app-errors': typeof ApiV1AdminAppErrorsRoute
   '/api/v1/api-keys/$id': typeof ApiV1ApiKeysIdRoute
   '/api/v1/articles/$id': typeof ApiV1ArticlesIdRouteWithChildren
   '/api/v1/articles/analyze': typeof ApiV1ArticlesAnalyzeRoute
@@ -886,6 +941,7 @@ export interface FileRoutesByTo {
   '/api/v1/clusters/generate': typeof ApiV1ClustersGenerateRoute
   '/api/v1/credits/transactions': typeof ApiV1CreditsTransactionsRoute
   '/api/v1/legal/$slug': typeof ApiV1LegalSlugRoute
+  '/api/v1/notifications/devices': typeof ApiV1NotificationsDevicesRoute
   '/api/v1/pages/$type': typeof ApiV1PagesTypeRouteWithChildren
   '/api/v1/payments/checkout': typeof ApiV1PaymentsCheckoutRoute
   '/api/v1/profile/avatar': typeof ApiV1ProfileAvatarRoute
@@ -903,12 +959,14 @@ export interface FileRoutesByTo {
   '/api/v1/credits': typeof ApiV1CreditsIndexRoute
   '/api/v1/dashboard': typeof ApiV1DashboardIndexRoute
   '/api/v1/feedback': typeof ApiV1FeedbackIndexRoute
+  '/api/v1/notifications': typeof ApiV1NotificationsIndexRoute
   '/api/v1/pages': typeof ApiV1PagesIndexRoute
   '/api/v1/plans': typeof ApiV1PlansIndexRoute
   '/api/v1/profile': typeof ApiV1ProfileIndexRoute
   '/api/v1/scheduling': typeof ApiV1SchedulingIndexRoute
   '/api/v1/smart-profile': typeof ApiV1SmartProfileIndexRoute
   '/api/v1/admin/feedback/$id': typeof ApiV1AdminFeedbackIdRoute
+  '/api/v1/admin/support/tickets': typeof ApiV1AdminSupportTicketsRoute
   '/api/v1/articles/$id/blogger': typeof ApiV1ArticlesIdBloggerRoute
   '/api/v1/articles/$id/duplicate': typeof ApiV1ArticlesIdDuplicateRoute
   '/api/v1/articles/$id/wordpress': typeof ApiV1ArticlesIdWordpressRoute
@@ -917,6 +975,7 @@ export interface FileRoutesByTo {
   '/api/v1/payments/$id/status': typeof ApiV1PaymentsIdStatusRoute
   '/api/v1/templates/$slug/download': typeof ApiV1TemplatesSlugDownloadRoute
   '/api/v1/admin/feedback': typeof ApiV1AdminFeedbackIndexRoute
+  '/api/v1/support/tickets': typeof ApiV1SupportTicketsIndexRoute
   '/api/v1/rewards/missions/$id/open': typeof ApiV1RewardsMissionsIdOpenRoute
   '/api/v1/rewards/missions/$id/reader': typeof ApiV1RewardsMissionsIdReaderRoute
   '/api/v1/rewards/missions/$id/submit': typeof ApiV1RewardsMissionsIdSubmitRoute
@@ -974,14 +1033,17 @@ export interface FileRoutesById {
   '/api/public/analytics': typeof ApiPublicAnalyticsRoute
   '/api/public/likes': typeof ApiPublicLikesRoute
   '/api/v1/account': typeof ApiV1AccountRoute
+  '/api/v1/app-errors': typeof ApiV1AppErrorsRoute
   '/api/v1/health': typeof ApiV1HealthRoute
   '/api/v1/logs': typeof ApiV1LogsRoute
+  '/api/v1/onboarding': typeof ApiV1OnboardingRoute
   '/api/v1/openapi.json': typeof ApiV1OpenapiDotjsonRoute
   '/api/public/activation-reminder/opt-out': typeof ApiPublicActivationReminderOptOutRoute
   '/api/public/hooks/activation-reminder': typeof ApiPublicHooksActivationReminderRoute
   '/api/public/hooks/publish-scheduled': typeof ApiPublicHooksPublishScheduledRoute
   '/api/public/webhooks/stripe': typeof ApiPublicWebhooksStripeRoute
   '/api/public/webhooks/syncpay': typeof ApiPublicWebhooksSyncpayRoute
+  '/api/v1/admin/app-errors': typeof ApiV1AdminAppErrorsRoute
   '/api/v1/api-keys/$id': typeof ApiV1ApiKeysIdRoute
   '/api/v1/articles/$id': typeof ApiV1ArticlesIdRouteWithChildren
   '/api/v1/articles/analyze': typeof ApiV1ArticlesAnalyzeRoute
@@ -999,6 +1061,7 @@ export interface FileRoutesById {
   '/api/v1/clusters/generate': typeof ApiV1ClustersGenerateRoute
   '/api/v1/credits/transactions': typeof ApiV1CreditsTransactionsRoute
   '/api/v1/legal/$slug': typeof ApiV1LegalSlugRoute
+  '/api/v1/notifications/devices': typeof ApiV1NotificationsDevicesRoute
   '/api/v1/pages/$type': typeof ApiV1PagesTypeRouteWithChildren
   '/api/v1/payments/checkout': typeof ApiV1PaymentsCheckoutRoute
   '/api/v1/profile/avatar': typeof ApiV1ProfileAvatarRoute
@@ -1016,12 +1079,14 @@ export interface FileRoutesById {
   '/api/v1/credits/': typeof ApiV1CreditsIndexRoute
   '/api/v1/dashboard/': typeof ApiV1DashboardIndexRoute
   '/api/v1/feedback/': typeof ApiV1FeedbackIndexRoute
+  '/api/v1/notifications/': typeof ApiV1NotificationsIndexRoute
   '/api/v1/pages/': typeof ApiV1PagesIndexRoute
   '/api/v1/plans/': typeof ApiV1PlansIndexRoute
   '/api/v1/profile/': typeof ApiV1ProfileIndexRoute
   '/api/v1/scheduling/': typeof ApiV1SchedulingIndexRoute
   '/api/v1/smart-profile/': typeof ApiV1SmartProfileIndexRoute
   '/api/v1/admin/feedback/$id': typeof ApiV1AdminFeedbackIdRoute
+  '/api/v1/admin/support/tickets': typeof ApiV1AdminSupportTicketsRoute
   '/api/v1/articles/$id/blogger': typeof ApiV1ArticlesIdBloggerRoute
   '/api/v1/articles/$id/duplicate': typeof ApiV1ArticlesIdDuplicateRoute
   '/api/v1/articles/$id/wordpress': typeof ApiV1ArticlesIdWordpressRoute
@@ -1030,6 +1095,7 @@ export interface FileRoutesById {
   '/api/v1/payments/$id/status': typeof ApiV1PaymentsIdStatusRoute
   '/api/v1/templates/$slug/download': typeof ApiV1TemplatesSlugDownloadRoute
   '/api/v1/admin/feedback/': typeof ApiV1AdminFeedbackIndexRoute
+  '/api/v1/support/tickets/': typeof ApiV1SupportTicketsIndexRoute
   '/api/v1/rewards/missions/$id/open': typeof ApiV1RewardsMissionsIdOpenRoute
   '/api/v1/rewards/missions/$id/reader': typeof ApiV1RewardsMissionsIdReaderRoute
   '/api/v1/rewards/missions/$id/submit': typeof ApiV1RewardsMissionsIdSubmitRoute
@@ -1087,14 +1153,17 @@ export interface FileRouteTypes {
     | '/api/public/analytics'
     | '/api/public/likes'
     | '/api/v1/account'
+    | '/api/v1/app-errors'
     | '/api/v1/health'
     | '/api/v1/logs'
+    | '/api/v1/onboarding'
     | '/api/v1/openapi.json'
     | '/api/public/activation-reminder/opt-out'
     | '/api/public/hooks/activation-reminder'
     | '/api/public/hooks/publish-scheduled'
     | '/api/public/webhooks/stripe'
     | '/api/public/webhooks/syncpay'
+    | '/api/v1/admin/app-errors'
     | '/api/v1/api-keys/$id'
     | '/api/v1/articles/$id'
     | '/api/v1/articles/analyze'
@@ -1112,6 +1181,7 @@ export interface FileRouteTypes {
     | '/api/v1/clusters/generate'
     | '/api/v1/credits/transactions'
     | '/api/v1/legal/$slug'
+    | '/api/v1/notifications/devices'
     | '/api/v1/pages/$type'
     | '/api/v1/payments/checkout'
     | '/api/v1/profile/avatar'
@@ -1129,12 +1199,14 @@ export interface FileRouteTypes {
     | '/api/v1/credits/'
     | '/api/v1/dashboard/'
     | '/api/v1/feedback/'
+    | '/api/v1/notifications/'
     | '/api/v1/pages/'
     | '/api/v1/plans/'
     | '/api/v1/profile/'
     | '/api/v1/scheduling/'
     | '/api/v1/smart-profile/'
     | '/api/v1/admin/feedback/$id'
+    | '/api/v1/admin/support/tickets'
     | '/api/v1/articles/$id/blogger'
     | '/api/v1/articles/$id/duplicate'
     | '/api/v1/articles/$id/wordpress'
@@ -1143,6 +1215,7 @@ export interface FileRouteTypes {
     | '/api/v1/payments/$id/status'
     | '/api/v1/templates/$slug/download'
     | '/api/v1/admin/feedback/'
+    | '/api/v1/support/tickets/'
     | '/api/v1/rewards/missions/$id/open'
     | '/api/v1/rewards/missions/$id/reader'
     | '/api/v1/rewards/missions/$id/submit'
@@ -1198,14 +1271,17 @@ export interface FileRouteTypes {
     | '/api/public/analytics'
     | '/api/public/likes'
     | '/api/v1/account'
+    | '/api/v1/app-errors'
     | '/api/v1/health'
     | '/api/v1/logs'
+    | '/api/v1/onboarding'
     | '/api/v1/openapi.json'
     | '/api/public/activation-reminder/opt-out'
     | '/api/public/hooks/activation-reminder'
     | '/api/public/hooks/publish-scheduled'
     | '/api/public/webhooks/stripe'
     | '/api/public/webhooks/syncpay'
+    | '/api/v1/admin/app-errors'
     | '/api/v1/api-keys/$id'
     | '/api/v1/articles/$id'
     | '/api/v1/articles/analyze'
@@ -1223,6 +1299,7 @@ export interface FileRouteTypes {
     | '/api/v1/clusters/generate'
     | '/api/v1/credits/transactions'
     | '/api/v1/legal/$slug'
+    | '/api/v1/notifications/devices'
     | '/api/v1/pages/$type'
     | '/api/v1/payments/checkout'
     | '/api/v1/profile/avatar'
@@ -1240,12 +1317,14 @@ export interface FileRouteTypes {
     | '/api/v1/credits'
     | '/api/v1/dashboard'
     | '/api/v1/feedback'
+    | '/api/v1/notifications'
     | '/api/v1/pages'
     | '/api/v1/plans'
     | '/api/v1/profile'
     | '/api/v1/scheduling'
     | '/api/v1/smart-profile'
     | '/api/v1/admin/feedback/$id'
+    | '/api/v1/admin/support/tickets'
     | '/api/v1/articles/$id/blogger'
     | '/api/v1/articles/$id/duplicate'
     | '/api/v1/articles/$id/wordpress'
@@ -1254,6 +1333,7 @@ export interface FileRouteTypes {
     | '/api/v1/payments/$id/status'
     | '/api/v1/templates/$slug/download'
     | '/api/v1/admin/feedback'
+    | '/api/v1/support/tickets'
     | '/api/v1/rewards/missions/$id/open'
     | '/api/v1/rewards/missions/$id/reader'
     | '/api/v1/rewards/missions/$id/submit'
@@ -1310,14 +1390,17 @@ export interface FileRouteTypes {
     | '/api/public/analytics'
     | '/api/public/likes'
     | '/api/v1/account'
+    | '/api/v1/app-errors'
     | '/api/v1/health'
     | '/api/v1/logs'
+    | '/api/v1/onboarding'
     | '/api/v1/openapi.json'
     | '/api/public/activation-reminder/opt-out'
     | '/api/public/hooks/activation-reminder'
     | '/api/public/hooks/publish-scheduled'
     | '/api/public/webhooks/stripe'
     | '/api/public/webhooks/syncpay'
+    | '/api/v1/admin/app-errors'
     | '/api/v1/api-keys/$id'
     | '/api/v1/articles/$id'
     | '/api/v1/articles/analyze'
@@ -1335,6 +1418,7 @@ export interface FileRouteTypes {
     | '/api/v1/clusters/generate'
     | '/api/v1/credits/transactions'
     | '/api/v1/legal/$slug'
+    | '/api/v1/notifications/devices'
     | '/api/v1/pages/$type'
     | '/api/v1/payments/checkout'
     | '/api/v1/profile/avatar'
@@ -1352,12 +1436,14 @@ export interface FileRouteTypes {
     | '/api/v1/credits/'
     | '/api/v1/dashboard/'
     | '/api/v1/feedback/'
+    | '/api/v1/notifications/'
     | '/api/v1/pages/'
     | '/api/v1/plans/'
     | '/api/v1/profile/'
     | '/api/v1/scheduling/'
     | '/api/v1/smart-profile/'
     | '/api/v1/admin/feedback/$id'
+    | '/api/v1/admin/support/tickets'
     | '/api/v1/articles/$id/blogger'
     | '/api/v1/articles/$id/duplicate'
     | '/api/v1/articles/$id/wordpress'
@@ -1366,6 +1452,7 @@ export interface FileRouteTypes {
     | '/api/v1/payments/$id/status'
     | '/api/v1/templates/$slug/download'
     | '/api/v1/admin/feedback/'
+    | '/api/v1/support/tickets/'
     | '/api/v1/rewards/missions/$id/open'
     | '/api/v1/rewards/missions/$id/reader'
     | '/api/v1/rewards/missions/$id/submit'
@@ -1392,14 +1479,17 @@ export interface RootRouteChildren {
   ApiPublicAnalyticsRoute: typeof ApiPublicAnalyticsRoute
   ApiPublicLikesRoute: typeof ApiPublicLikesRoute
   ApiV1AccountRoute: typeof ApiV1AccountRoute
+  ApiV1AppErrorsRoute: typeof ApiV1AppErrorsRoute
   ApiV1HealthRoute: typeof ApiV1HealthRoute
   ApiV1LogsRoute: typeof ApiV1LogsRoute
+  ApiV1OnboardingRoute: typeof ApiV1OnboardingRoute
   ApiV1OpenapiDotjsonRoute: typeof ApiV1OpenapiDotjsonRoute
   ApiPublicActivationReminderOptOutRoute: typeof ApiPublicActivationReminderOptOutRoute
   ApiPublicHooksActivationReminderRoute: typeof ApiPublicHooksActivationReminderRoute
   ApiPublicHooksPublishScheduledRoute: typeof ApiPublicHooksPublishScheduledRoute
   ApiPublicWebhooksStripeRoute: typeof ApiPublicWebhooksStripeRoute
   ApiPublicWebhooksSyncpayRoute: typeof ApiPublicWebhooksSyncpayRoute
+  ApiV1AdminAppErrorsRoute: typeof ApiV1AdminAppErrorsRoute
   ApiV1ApiKeysIdRoute: typeof ApiV1ApiKeysIdRoute
   ApiV1ArticlesIdRoute: typeof ApiV1ArticlesIdRouteWithChildren
   ApiV1ArticlesAnalyzeRoute: typeof ApiV1ArticlesAnalyzeRoute
@@ -1417,6 +1507,7 @@ export interface RootRouteChildren {
   ApiV1ClustersGenerateRoute: typeof ApiV1ClustersGenerateRoute
   ApiV1CreditsTransactionsRoute: typeof ApiV1CreditsTransactionsRoute
   ApiV1LegalSlugRoute: typeof ApiV1LegalSlugRoute
+  ApiV1NotificationsDevicesRoute: typeof ApiV1NotificationsDevicesRoute
   ApiV1PagesTypeRoute: typeof ApiV1PagesTypeRouteWithChildren
   ApiV1PaymentsCheckoutRoute: typeof ApiV1PaymentsCheckoutRoute
   ApiV1ProfileAvatarRoute: typeof ApiV1ProfileAvatarRoute
@@ -1434,15 +1525,18 @@ export interface RootRouteChildren {
   ApiV1CreditsIndexRoute: typeof ApiV1CreditsIndexRoute
   ApiV1DashboardIndexRoute: typeof ApiV1DashboardIndexRoute
   ApiV1FeedbackIndexRoute: typeof ApiV1FeedbackIndexRoute
+  ApiV1NotificationsIndexRoute: typeof ApiV1NotificationsIndexRoute
   ApiV1PagesIndexRoute: typeof ApiV1PagesIndexRoute
   ApiV1PlansIndexRoute: typeof ApiV1PlansIndexRoute
   ApiV1ProfileIndexRoute: typeof ApiV1ProfileIndexRoute
   ApiV1SchedulingIndexRoute: typeof ApiV1SchedulingIndexRoute
   ApiV1SmartProfileIndexRoute: typeof ApiV1SmartProfileIndexRoute
   ApiV1AdminFeedbackIdRoute: typeof ApiV1AdminFeedbackIdRoute
+  ApiV1AdminSupportTicketsRoute: typeof ApiV1AdminSupportTicketsRoute
   ApiV1PaymentsIdStatusRoute: typeof ApiV1PaymentsIdStatusRoute
   ApiV1TemplatesSlugDownloadRoute: typeof ApiV1TemplatesSlugDownloadRoute
   ApiV1AdminFeedbackIndexRoute: typeof ApiV1AdminFeedbackIndexRoute
+  ApiV1SupportTicketsIndexRoute: typeof ApiV1SupportTicketsIndexRoute
   ApiV1RewardsMissionsIdOpenRoute: typeof ApiV1RewardsMissionsIdOpenRoute
   ApiV1RewardsMissionsIdReaderRoute: typeof ApiV1RewardsMissionsIdReaderRoute
   ApiV1RewardsMissionsIdSubmitRoute: typeof ApiV1RewardsMissionsIdSubmitRoute
@@ -1779,6 +1873,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiV1OpenapiDotjsonRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v1/onboarding': {
+      id: '/api/v1/onboarding'
+      path: '/api/v1/onboarding'
+      fullPath: '/api/v1/onboarding'
+      preLoaderRoute: typeof ApiV1OnboardingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/v1/logs': {
       id: '/api/v1/logs'
       path: '/api/v1/logs'
@@ -1791,6 +1892,13 @@ declare module '@tanstack/react-router' {
       path: '/api/v1/health'
       fullPath: '/api/v1/health'
       preLoaderRoute: typeof ApiV1HealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/app-errors': {
+      id: '/api/v1/app-errors'
+      path: '/api/v1/app-errors'
+      fullPath: '/api/v1/app-errors'
+      preLoaderRoute: typeof ApiV1AppErrorsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/v1/account': {
@@ -1861,6 +1969,13 @@ declare module '@tanstack/react-router' {
       path: '/api/v1/pages'
       fullPath: '/api/v1/pages/'
       preLoaderRoute: typeof ApiV1PagesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/notifications/': {
+      id: '/api/v1/notifications/'
+      path: '/api/v1/notifications'
+      fullPath: '/api/v1/notifications/'
+      preLoaderRoute: typeof ApiV1NotificationsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/v1/feedback/': {
@@ -1982,6 +2097,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiV1PagesTypeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v1/notifications/devices': {
+      id: '/api/v1/notifications/devices'
+      path: '/api/v1/notifications/devices'
+      fullPath: '/api/v1/notifications/devices'
+      preLoaderRoute: typeof ApiV1NotificationsDevicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/v1/legal/$slug': {
       id: '/api/v1/legal/$slug'
       path: '/api/v1/legal/$slug'
@@ -2101,6 +2223,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiV1ApiKeysIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v1/admin/app-errors': {
+      id: '/api/v1/admin/app-errors'
+      path: '/api/v1/admin/app-errors'
+      fullPath: '/api/v1/admin/app-errors'
+      preLoaderRoute: typeof ApiV1AdminAppErrorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/webhooks/syncpay': {
       id: '/api/public/webhooks/syncpay'
       path: '/api/public/webhooks/syncpay'
@@ -2134,6 +2263,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/activation-reminder/opt-out'
       fullPath: '/api/public/activation-reminder/opt-out'
       preLoaderRoute: typeof ApiPublicActivationReminderOptOutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/support/tickets/': {
+      id: '/api/v1/support/tickets/'
+      path: '/api/v1/support/tickets'
+      fullPath: '/api/v1/support/tickets/'
+      preLoaderRoute: typeof ApiV1SupportTicketsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/v1/admin/feedback/': {
@@ -2191,6 +2327,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/v1/articles/$id/blogger'
       preLoaderRoute: typeof ApiV1ArticlesIdBloggerRouteImport
       parentRoute: typeof ApiV1ArticlesIdRoute
+    }
+    '/api/v1/admin/support/tickets': {
+      id: '/api/v1/admin/support/tickets'
+      path: '/api/v1/admin/support/tickets'
+      fullPath: '/api/v1/admin/support/tickets'
+      preLoaderRoute: typeof ApiV1AdminSupportTicketsRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/v1/admin/feedback/$id': {
       id: '/api/v1/admin/feedback/$id'
@@ -2372,8 +2515,10 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAnalyticsRoute: ApiPublicAnalyticsRoute,
   ApiPublicLikesRoute: ApiPublicLikesRoute,
   ApiV1AccountRoute: ApiV1AccountRoute,
+  ApiV1AppErrorsRoute: ApiV1AppErrorsRoute,
   ApiV1HealthRoute: ApiV1HealthRoute,
   ApiV1LogsRoute: ApiV1LogsRoute,
+  ApiV1OnboardingRoute: ApiV1OnboardingRoute,
   ApiV1OpenapiDotjsonRoute: ApiV1OpenapiDotjsonRoute,
   ApiPublicActivationReminderOptOutRoute:
     ApiPublicActivationReminderOptOutRoute,
@@ -2381,6 +2526,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicHooksPublishScheduledRoute: ApiPublicHooksPublishScheduledRoute,
   ApiPublicWebhooksStripeRoute: ApiPublicWebhooksStripeRoute,
   ApiPublicWebhooksSyncpayRoute: ApiPublicWebhooksSyncpayRoute,
+  ApiV1AdminAppErrorsRoute: ApiV1AdminAppErrorsRoute,
   ApiV1ApiKeysIdRoute: ApiV1ApiKeysIdRoute,
   ApiV1ArticlesIdRoute: ApiV1ArticlesIdRouteWithChildren,
   ApiV1ArticlesAnalyzeRoute: ApiV1ArticlesAnalyzeRoute,
@@ -2398,6 +2544,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiV1ClustersGenerateRoute: ApiV1ClustersGenerateRoute,
   ApiV1CreditsTransactionsRoute: ApiV1CreditsTransactionsRoute,
   ApiV1LegalSlugRoute: ApiV1LegalSlugRoute,
+  ApiV1NotificationsDevicesRoute: ApiV1NotificationsDevicesRoute,
   ApiV1PagesTypeRoute: ApiV1PagesTypeRouteWithChildren,
   ApiV1PaymentsCheckoutRoute: ApiV1PaymentsCheckoutRoute,
   ApiV1ProfileAvatarRoute: ApiV1ProfileAvatarRoute,
@@ -2415,15 +2562,18 @@ const rootRouteChildren: RootRouteChildren = {
   ApiV1CreditsIndexRoute: ApiV1CreditsIndexRoute,
   ApiV1DashboardIndexRoute: ApiV1DashboardIndexRoute,
   ApiV1FeedbackIndexRoute: ApiV1FeedbackIndexRoute,
+  ApiV1NotificationsIndexRoute: ApiV1NotificationsIndexRoute,
   ApiV1PagesIndexRoute: ApiV1PagesIndexRoute,
   ApiV1PlansIndexRoute: ApiV1PlansIndexRoute,
   ApiV1ProfileIndexRoute: ApiV1ProfileIndexRoute,
   ApiV1SchedulingIndexRoute: ApiV1SchedulingIndexRoute,
   ApiV1SmartProfileIndexRoute: ApiV1SmartProfileIndexRoute,
   ApiV1AdminFeedbackIdRoute: ApiV1AdminFeedbackIdRoute,
+  ApiV1AdminSupportTicketsRoute: ApiV1AdminSupportTicketsRoute,
   ApiV1PaymentsIdStatusRoute: ApiV1PaymentsIdStatusRoute,
   ApiV1TemplatesSlugDownloadRoute: ApiV1TemplatesSlugDownloadRoute,
   ApiV1AdminFeedbackIndexRoute: ApiV1AdminFeedbackIndexRoute,
+  ApiV1SupportTicketsIndexRoute: ApiV1SupportTicketsIndexRoute,
   ApiV1RewardsMissionsIdOpenRoute: ApiV1RewardsMissionsIdOpenRoute,
   ApiV1RewardsMissionsIdReaderRoute: ApiV1RewardsMissionsIdReaderRoute,
   ApiV1RewardsMissionsIdSubmitRoute: ApiV1RewardsMissionsIdSubmitRoute,
