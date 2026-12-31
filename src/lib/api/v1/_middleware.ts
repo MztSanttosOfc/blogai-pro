@@ -189,7 +189,15 @@ export function withAuth(handler: AuthedHandler, options: WithAuthOptions = {}) 
         try {
           const cloned = request.clone();
           const text = await cloned.text();
-          requestBodyForIdem = text ? JSON.parse(text) : null;
+          try {
+            requestBodyForIdem = text ? JSON.parse(text) : null;
+          } catch {
+            // Corpo não-JSON (ex.: multipart do avatar): o hash precisa
+            // distinguir payloads diferentes com a mesma chave.
+            requestBodyForIdem = text
+              ? { __raw_length: text.length, __raw_head: text.slice(0, 65536) }
+              : null;
+          }
         } catch {
           requestBodyForIdem = null;
         }

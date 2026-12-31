@@ -553,6 +553,7 @@ function MissionReaderView({
     disabled: "A Central de Recompensas está desativada.",
     mission_not_found: "Missão indisponível.",
     no_quiz: "Quiz indisponível para este artigo.",
+    not_opened: "Abra a missão e leia o artigo antes de responder.",
   };
 
   const handleClose = () => {
@@ -566,6 +567,7 @@ function MissionReaderView({
       const res = await submit({
         data: {
           missionId: reader.missionId,
+          attemptId: reader.attemptId,
           readSeconds: seconds,
           scrollPercent: effectiveScroll,
           answers: reader.questions.map((q) => ({ id: q.id, answer: answers[q.id] ?? "" })),

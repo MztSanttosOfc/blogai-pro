@@ -78,7 +78,7 @@ export function buildOpenApiDocument(origin: string) {
     openapi: "3.1.0",
     info: {
       title: "BlogAI Pro — API Oficial",
-      version: "1.3.0",
+      version: "1.4.0",
       description:
         "API REST oficial do BlogAI Pro (v1). Base para o Plugin Oficial do WordPress, Aplicativo Web, Android (Capacitor), futura versão iOS e integrações externas. Autenticação via JWT (Supabase) ou API Key (bap_live_...) com escopos de plugin (dashboard/articles/pages/scheduling/clusters/credits/profile/seo). API Key NÃO acessa checkout, gestão de chaves, logs, perfil inteligente nem administração — essas rotas exigem JWT do app. Pagamentos BRL via SyncPay (Pix) e USD via Stripe Checkout.",
       contact: { name: "BlogAI Pro", url: "https://monzart.com.br" },
@@ -330,11 +330,6 @@ export function buildOpenApiDocument(origin: string) {
         },
       },
       "/clusters/{id}": {
-        get: {
-          summary: "Detalhe cluster",
-          parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }],
-          responses: { "200": envelopeResponse("Cluster"), ...commonErrors },
-        },
         delete: {
           summary: "Remove cluster",
           parameters: [
@@ -358,9 +353,9 @@ export function buildOpenApiDocument(origin: string) {
       },
       "/scheduling/{id}": {
         delete: {
-          summary: "Cancela agendamento",
+          summary: "Exclui agendamento",
           parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }],
-          responses: { "200": envelopeResponse("Cancelado"), ...commonErrors },
+          responses: { "200": envelopeResponse("Excluído"), ...commonErrors },
         },
       },
       "/credits": {
@@ -417,6 +412,184 @@ export function buildOpenApiDocument(origin: string) {
         get: {
           summary: "Status da integração Blogger",
           responses: { "200": envelopeResponse("Status"), ...commonErrors },
+        },
+      },
+      "/blogger/auth-url": {
+        post: {
+          summary: "URL de consentimento Google (state assinado). Somente JWT.",
+          parameters: [{ $ref: "#/components/parameters/IdempotencyKey" }],
+          requestBody: {
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  properties: { returnTo: { type: "string", enum: ["mobile", "web"] } },
+                },
+              },
+            },
+          },
+          responses: { "200": envelopeResponse("{ url, expires_at }"), ...commonErrors },
+        },
+      },
+      "/blogger/blogs": {
+        get: {
+          summary: "Blogs da conta Google conectada. Somente JWT.",
+          responses: { "200": envelopeResponse("{ blogs, selected_blog_id }"), ...commonErrors },
+        },
+      },
+      "/blogger/select": {
+        post: {
+          summary: "Seleciona blog destino (valida posse). Somente JWT.",
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  required: ["blogId"],
+                  properties: { blogId: { type: "string" } },
+                },
+              },
+            },
+          },
+          responses: { "200": envelopeResponse("Blog selecionado"), ...commonErrors },
+        },
+      },
+      "/blogger/disconnect": {
+        post: {
+          summary: "Desconecta o Blogger (revoga token). Somente JWT.",
+          responses: {
+            "200": envelopeResponse("{ disconnected, was_connected }"),
+            ...commonErrors,
+          },
+        },
+      },
+      "/articles/analyze": {
+        post: {
+          summary: "Análise automática de tema (sem créditos). Somente JWT.",
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  required: ["topic"],
+                  properties: {
+                    topic: { type: "string", minLength: 2, maxLength: 120 },
+                    language: { type: "string" },
+                    country: { type: "string" },
+                  },
+                },
+              },
+            },
+          },
+          responses: { "200": envelopeResponse("{ analysis }"), ...commonErrors },
+        },
+      },
+      "/articles/{id}/blogger": {
+        post: {
+          summary: "Publica/atualiza artigo no Blogger. Somente JWT; use Idempotency-Key.",
+          parameters: [
+            { name: "id", in: "path", required: true, schema: { type: "string", format: "uuid" } },
+            { $ref: "#/components/parameters/IdempotencyKey" },
+          ],
+          responses: {
+            "200": envelopeResponse("{ url, blogger_post_id, action }"),
+            ...commonErrors,
+          },
+        },
+      },
+      "/pages/{type}/blogger": {
+        post: {
+          summary: "Publica/atualiza página no Blogger. Somente JWT; use Idempotency-Key.",
+          parameters: [
+            { name: "type", in: "path", required: true, schema: { type: "string" } },
+            { $ref: "#/components/parameters/IdempotencyKey" },
+          ],
+          responses: {
+            "200": envelopeResponse("{ url, blogger_post_id, action }"),
+            ...commonErrors,
+          },
+        },
+      },
+      "/clusters/generate": {
+        post: {
+          summary: "Gera cluster com IA e salva (save:false = prévia). Somente JWT.",
+          parameters: [{ $ref: "#/components/parameters/IdempotencyKey" }],
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  required: ["topic"],
+                  properties: {
+                    topic: { type: "string", minLength: 3, maxLength: 160 },
+                    language: { type: "string" },
+                    satelliteCount: { type: "integer", minimum: 3, maximum: 10 },
+                    save: { type: "boolean", default: true },
+                  },
+                },
+              },
+            },
+          },
+          responses: { "201": envelopeResponse("{ cluster, saved }"), ...commonErrors },
+        },
+      },
+      "/seo/blog-performance": {
+        get: {
+          summary:
+            "Desempenho SEO completo do blog (países/dispositivos/aparência/diagnóstico). Somente JWT.",
+          parameters: [
+            {
+              name: "period",
+              in: "query",
+              schema: { type: "integer", enum: [7, 28, 90, 180, 365] },
+            },
+            { name: "blog_id", in: "query", schema: { type: "string" } },
+            { name: "refresh", in: "query", schema: { type: "string", enum: ["1", "true"] } },
+          ],
+          responses: { "200": envelopeResponse("SeoPerformance + period"), ...commonErrors },
+        },
+      },
+      "/blog-check": {
+        get: {
+          summary: "Histórico de verificações do blog. Somente JWT.",
+          responses: { "200": envelopeResponse("{ items }"), ...commonErrors },
+        },
+        post: {
+          summary: "Verificar Meu Blog (Premium, SSRF guard). Somente JWT.",
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  required: ["url"],
+                  properties: { url: { type: "string", maxLength: 300 } },
+                },
+              },
+            },
+          },
+          responses: { "201": envelopeResponse("Relatório + score"), ...commonErrors },
+        },
+      },
+      "/templates/{slug}/download": {
+        get: {
+          summary: "Download Pro autorizado (URL assinada 10 min; Titãs bloqueado). Somente JWT.",
+          parameters: [{ name: "slug", in: "path", required: true, schema: { type: "string" } }],
+          responses: {
+            "200": envelopeResponse("{ download_url, expires_in_seconds }"),
+            ...commonErrors,
+          },
+        },
+        post: {
+          summary: "Idem GET (download Pro autorizado). Somente JWT.",
+          parameters: [{ name: "slug", in: "path", required: true, schema: { type: "string" } }],
+          responses: {
+            "200": envelopeResponse("{ download_url, expires_in_seconds }"),
+            ...commonErrors,
+          },
         },
       },
       "/seo/status": {
@@ -585,7 +758,10 @@ export function buildOpenApiDocument(origin: string) {
                     wordpress_page_id: { type: "integer" },
                     wordpress_page_url: { type: "string", format: "uri" },
                     site_url: { type: "string", format: "uri" },
-                    status: { type: "string", enum: ["publish", "draft", "pending", "private", "future", "trash"] },
+                    status: {
+                      type: "string",
+                      enum: ["publish", "draft", "pending", "private", "future", "trash"],
+                    },
                     published_at: { type: "string", format: "date-time" },
                   },
                 },
@@ -600,10 +776,183 @@ export function buildOpenApiDocument(origin: string) {
           summary:
             "Search Console por site_url, sem depender do Blogger (escopo seo:read). Sem dados retorna available:false com motivo.",
           parameters: [
-            { name: "site_url", in: "query", required: true, schema: { type: "string", format: "uri" } },
-            { name: "days", in: "query", schema: { type: "integer", minimum: 1, maximum: 365, default: 28 } },
+            {
+              name: "site_url",
+              in: "query",
+              required: true,
+              schema: { type: "string", format: "uri" },
+            },
+            {
+              name: "days",
+              in: "query",
+              schema: { type: "integer", minimum: 1, maximum: 365, default: 28 },
+            },
           ],
-          responses: { "200": envelopeResponse("Desempenho ou estado honesto sem dados"), ...commonErrors },
+          responses: {
+            "200": envelopeResponse("Desempenho ou estado honesto sem dados"),
+            ...commonErrors,
+          },
+        },
+      },
+      "/rewards/missions/{id}/open": {
+        post: {
+          summary: "Abre missão e quiz SEM gabarito (attempt_id p/ tempo real). Somente JWT.",
+          parameters: [
+            { name: "id", in: "path", required: true, schema: { type: "string", format: "uuid" } },
+            { $ref: "#/components/parameters/IdempotencyKey" },
+          ],
+          responses: { "200": envelopeResponse("Missão + perguntas públicas"), ...commonErrors },
+        },
+      },
+      "/rewards/missions/{id}/reader": {
+        post: {
+          summary: "HTML sanitizado do artigo da missão. Somente JWT.",
+          parameters: [
+            { name: "id", in: "path", required: true, schema: { type: "string", format: "uuid" } },
+          ],
+          responses: {
+            "200": envelopeResponse("{ mission_id, title, html, url }"),
+            ...commonErrors,
+          },
+        },
+      },
+      "/rewards/missions/{id}/submit": {
+        post: {
+          summary: "Corrige no servidor e entrega créditos uma vez (limites diários). Somente JWT.",
+          parameters: [
+            { name: "id", in: "path", required: true, schema: { type: "string", format: "uuid" } },
+            { $ref: "#/components/parameters/IdempotencyKey" },
+          ],
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  required: ["read_seconds", "scroll_percent", "answers"],
+                  properties: {
+                    attempt_id: { type: "string", format: "uuid" },
+                    attempt_key: { type: "string", maxLength: 255 },
+                    read_seconds: { type: "integer", minimum: 0 },
+                    scroll_percent: { type: "integer", minimum: 0, maximum: 100 },
+                    answers: {
+                      type: "array",
+                      items: {
+                        type: "object",
+                        required: ["id", "answer"],
+                        properties: {
+                          id: { type: "integer" },
+                          answer: { type: "string" },
+                        },
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
+          responses: { "200": envelopeResponse("Resultado do quiz/crédito"), ...commonErrors },
+        },
+      },
+      "/payments/{id}/status": {
+        get: {
+          summary: "Status preciso do pagamento (uuid ou token Pix Automático). Somente JWT.",
+          parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }],
+          responses: { "200": envelopeResponse("Status + assinatura"), ...commonErrors },
+        },
+      },
+      "/subscriptions/pix-automatico": {
+        post: {
+          summary: "Adesão Pix Automático (QR de autorização; ativa no webhook). Somente JWT.",
+          parameters: [{ $ref: "#/components/parameters/IdempotencyKey" }],
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  required: ["plan_id", "cpf", "phone"],
+                  properties: {
+                    plan_id: { type: "string", enum: ["pro", "premium"] },
+                    cpf: { type: "string", pattern: "^\\d{11}$" },
+                    phone: { type: "string", pattern: "^\\d{10,11}$" },
+                  },
+                },
+              },
+            },
+          },
+          responses: { "200": envelopeResponse("QR de autorização"), ...commonErrors },
+        },
+      },
+      "/subscriptions/cancel-renewal": {
+        post: {
+          summary: "Cancela renovação futura, mantém acesso pago. Somente JWT.",
+          parameters: [{ $ref: "#/components/parameters/IdempotencyKey" }],
+          responses: {
+            "200": envelopeResponse("{ status, access_until, provider }"),
+            ...commonErrors,
+          },
+        },
+      },
+      "/profile/avatar": {
+        post: {
+          summary:
+            "Foto de perfil: JSON {dataUrl} ou multipart file (JPEG/PNG/WebP ≤2MB). Somente JWT.",
+          parameters: [{ $ref: "#/components/parameters/IdempotencyKey" }],
+          responses: { "200": envelopeResponse("{ avatar_url, width, height }"), ...commonErrors },
+        },
+      },
+      "/account": {
+        delete: {
+          summary: "Exclui a conta (EXCLUIR + senha ou login recente). Somente JWT.",
+          parameters: [{ $ref: "#/components/parameters/IdempotencyKey" }],
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  required: ["confirmation"],
+                  properties: {
+                    confirmation: { type: "string", enum: ["EXCLUIR"] },
+                    password: { type: "string" },
+                  },
+                },
+              },
+            },
+          },
+          responses: { "200": envelopeResponse("{ deleted: true }"), ...commonErrors },
+        },
+      },
+      "/admin/feedback": {
+        get: {
+          summary: "Feedbacks com e-mail do autor (somente admin, JWT).",
+          parameters: paginationParams,
+          responses: { "200": envelopeResponse("Feedbacks"), ...commonErrors },
+        },
+      },
+      "/admin/feedback/{id}": {
+        delete: {
+          summary: "Exclui feedback (somente admin, auditado).",
+          parameters: [
+            { name: "id", in: "path", required: true, schema: { type: "string", format: "uuid" } },
+            { $ref: "#/components/parameters/IdempotencyKey" },
+          ],
+          responses: { "200": envelopeResponse("{ deleted: true }"), ...commonErrors },
+        },
+      },
+      "/legal/{slug}": {
+        get: {
+          summary: "Documento legal vigente (privacidade|termos|cookies|licencas). Público.",
+          security: [],
+          parameters: [
+            { name: "slug", in: "path", required: true, schema: { type: "string" } },
+            { name: "lang", in: "query", schema: { type: "string", enum: ["pt-BR", "en-US"] } },
+          ],
+          responses: {
+            "200": envelopeResponse("Documento legal"),
+            "404": envelopeResponse("Não encontrado"),
+          },
         },
       },
     },

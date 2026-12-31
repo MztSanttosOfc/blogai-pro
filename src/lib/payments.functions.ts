@@ -55,9 +55,7 @@ export const createPixPayment = createServerFn({ method: "POST" })
         .from("user_roles")
         .select("role")
         .eq("user_id", userId);
-      const isAdmin = (roleRows ?? []).some(
-        (r) => r.role === "owner" || r.role === "admin",
-      );
+      const isAdmin = (roleRows ?? []).some((r) => r.role === "owner" || r.role === "admin");
       if (!isAdmin) throw new Error("Plano inválido para pagamento.");
     }
 
@@ -65,80 +63,25 @@ export const createPixPayment = createServerFn({ method: "POST" })
       if (data.planId === "teste") {
         throw new Error("Renovação automática vale para os planos Pro e Premium.");
       }
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const admin = supabaseAdmin as any;
-      const { data: current } = await admin
-        .from("subscriptions")
-        .select("plan_id, status, billing_method, syncpay_subscription_id, pending_plan_id, pending_subscription_token, pending_qr_code")
-        .eq("user_id", userId)
-        .maybeSingle();
-      if (
-        current?.billing_method === "pix_automatico" &&
-        current?.status === "active" &&
-        current?.plan_id === data.planId
-      ) {
-        throw new Error("Você já tem renovação automática ativa neste plano.");
-      }
-      // Adesão pendente do mesmo plano: devolve o QR já gerado.
-      if (
-        current?.pending_plan_id === data.planId &&
-        current?.pending_subscription_token &&
-        current?.pending_qr_code
-      ) {
+      const { enrollPixAutomaticoForUser } = await import("./account-backend.server");
+      try {
+        const r = await enrollPixAutomaticoForUser(
+          supabaseAdmin as never,
+          userId,
+          (claims ?? {}) as Record<string, unknown>,
+          origin,
+          { planId: data.planId, cpf: data.cpf, phone: data.phone },
+        );
         return {
-          paymentId: current.pending_subscription_token as string,
-          pixCode: current.pending_qr_code as string,
-          amountCents: plan.price_cents,
-          planName: plan.name as string,
+          paymentId: r.payment_id,
+          pixCode: r.pix_code,
+          amountCents: r.amount_cents,
+          planName: r.plan_name,
           billingChoice: "automatic" as const,
         };
+      } catch (err) {
+        throw new Error(err instanceof Error ? err.message : "Falha na renovação automática.");
       }
-      const { ensurePixAutomaticoSetup } = await import("./pix-automatico.server");
-      const { enrollPixAutomatico } = await import("./syncpay.server");
-      const planToken = await ensurePixAutomaticoSetup(admin, origin, data.planId);
-      const enrollment = await enrollPixAutomatico({
-        planToken,
-        name,
-        email,
-        document: data.cpf,
-        phone: data.phone,
-        idempotencyKey: `blogai-${userId}-${data.planId}-${Date.now()}`,
-      });
-      if (!enrollment.qrCode) {
-        throw new Error(
-          "A SyncPay ainda está gerando o QR de autorização. Tente de novo em instantes.",
-        );
-      }
-      // Guarda a adesão como pendente: plano atual NÃO muda até cobranca_paga.
-      await admin
-        .from("subscriptions")
-        .update({
-          pending_plan_id: data.planId,
-          pending_subscription_token: enrollment.subscriptionToken,
-          pending_mandate_id: enrollment.mandateId,
-          pending_qr_code: enrollment.qrCode,
-          pending_since: new Date().toISOString(),
-          syncpay_plan_token: planToken,
-          updated_at: new Date().toISOString(),
-        })
-        .eq("user_id", userId);
-      await supabaseAdmin.from("financial_logs").insert({
-        event: "subscription.enrollment_created",
-        level: "info",
-        user_id: userId,
-        payload: {
-          plan_id: plan.id,
-          subscription_token: enrollment.subscriptionToken,
-          billing_method: "pix_automatico",
-        },
-      });
-      return {
-        paymentId: enrollment.subscriptionToken,
-        pixCode: enrollment.qrCode,
-        amountCents: plan.price_cents,
-        planName: plan.name as string,
-        billingChoice: "automatic" as const,
-      };
     }
 
     const charge = await createCashIn({
@@ -193,54 +136,23 @@ export const checkPaymentStatus = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => CheckInput.parse(input))
   .handler(async ({ data, context }) => {
-    const { userId } = context;
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { getTransaction } = await import("./syncpay.server");
-
-    // Pix Automático: paymentId é o token da assinatura; pago quando a
-    // adesão pendente vira assinatura ativa (webhook cobranca_paga).
-    if (!/^[0-9a-f-]{36}$/i.test(data.paymentId)) {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const { data: sub } = await (supabaseAdmin as any)
-        .from("subscriptions")
-        .select("status, billing_method, syncpay_subscription_id, pending_subscription_token")
-        .eq("user_id", userId)
-        .maybeSingle();
-      if (
-        sub?.syncpay_subscription_id === data.paymentId &&
-        sub?.billing_method === "pix_automatico" &&
-        sub?.status === "active"
-      ) {
-        return { status: "paid" as const };
-      }
-      return { status: "pending" as const };
+    const { getPaymentStatusForUser } = await import("./account-backend.server");
+    try {
+      const r = await getPaymentStatusForUser(
+        supabaseAdmin as never,
+        context.userId,
+        data.paymentId,
+      );
+      return {
+        status: (r.status === "paid" ? "paid" : r.status === "pending" ? "pending" : "failed") as
+          | "paid"
+          | "pending"
+          | "failed",
+      };
+    } catch (err) {
+      throw new Error(err instanceof Error ? err.message : "Falha ao conferir o pagamento.");
     }
-
-    const { data: payment } = await supabaseAdmin
-      .from("payments")
-      .select("id, user_id, status, external_id")
-      .eq("id", data.paymentId)
-      .single();
-
-    if (!payment || payment.user_id !== userId) {
-      throw new Error("Pagamento não encontrado.");
-    }
-    if (payment.status === "paid") return { status: "paid" as const };
-    if (!payment.external_id) return { status: "pending" as const };
-
-    const tx = await getTransaction(payment.external_id);
-    if (tx.status === "completed") {
-      const { error } = await supabaseAdmin.rpc("activate_payment", {
-        p_payment_id: payment.id,
-        p_external_id: payment.external_id,
-      });
-      if (error) throw new Error("Falha ao ativar o plano.");
-      return { status: "paid" as const };
-    }
-    if (tx.status === "failed" || tx.status === "refunded") {
-      return { status: "failed" as const };
-    }
-    return { status: "pending" as const };
   });
 
 /** Returns the user's plan, subscription, payment history and credit ledger. */
@@ -255,7 +167,9 @@ export const getFinancialOverview = createServerFn({ method: "GET" })
     const [{ data: subscription }, { data: payments }, { data: credits }] = await Promise.all([
       supabase
         .from("subscriptions")
-        .select("plan_id, status, started_at, current_period_end, stripe_subscription_id, billing_method, provider_status, cancel_at_period_end")
+        .select(
+          "plan_id, status, started_at, current_period_end, stripe_subscription_id, billing_method, provider_status, cancel_at_period_end",
+        )
         .maybeSingle(),
       supabase
         .from("payments")
@@ -286,93 +200,18 @@ export const getFinancialOverview = createServerFn({ method: "GET" })
 export const cancelSubscription = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    const { userId } = context;
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-
-    const { data: subscription } = await supabaseAdmin
-      .from("subscriptions")
-      .select("plan_id, status, current_period_end, stripe_subscription_id, billing_method, syncpay_subscription_id")
-      .eq("user_id", userId)
-      .maybeSingle();
-
-    if (!subscription || subscription.plan_id === "free") {
-      throw new Error("Você não tem um plano pago ativo para cancelar.");
-    }
-    if (subscription.status === "canceled") {
+    const { cancelRenewalForUser } = await import("./account-backend.server");
+    try {
+      const r = await cancelRenewalForUser(supabaseAdmin as never, context.userId);
       return {
         status: "canceled" as const,
-        currentPeriodEnd: subscription.current_period_end,
-        alreadyCanceled: true,
+        currentPeriodEnd: r.access_until,
+        alreadyCanceled: r.status === "already_canceled",
       };
+    } catch (err) {
+      throw new Error(err instanceof Error ? err.message : "Não foi possível cancelar.");
     }
-
-    if (subscription.stripe_subscription_id) {
-      const { cancelStripeSubscriptionAtPeriodEnd } = await import("./stripe.server");
-      await cancelStripeSubscriptionAtPeriodEnd(subscription.stripe_subscription_id);
-    }
-    // Pix Automático: cancela na SyncPay (encerra autorização no banco e
-    // as próximas cobranças); acesso segue até o fim do período pago.
-    if (
-      subscription.billing_method === "pix_automatico" &&
-      subscription.syncpay_subscription_id
-    ) {
-      const { cancelSyncPaySubscription } = await import("./syncpay.server");
-      await cancelSyncPaySubscription(subscription.syncpay_subscription_id);
-    }
-
-    const periodEnded =
-      subscription.current_period_end != null &&
-      new Date(subscription.current_period_end).getTime() <= Date.now();
-
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { error } = await (supabaseAdmin as any)
-      .from("subscriptions")
-      .update(
-        periodEnded
-          ? {
-              status: "canceled",
-              plan_id: "free",
-              cancel_at_period_end: true,
-              provider_status: "cancelled",
-              updated_at: new Date().toISOString(),
-            }
-          : {
-              status: "canceled",
-              cancel_at_period_end: true,
-              provider_status: "cancelled",
-              updated_at: new Date().toISOString(),
-            },
-      )
-      .eq("user_id", userId);
-    if (error) throw new Error("Não foi possível cancelar a assinatura.");
-
-    if (periodEnded) {
-      await supabaseAdmin
-        .from("profiles")
-        .update({ plan: "free", updated_at: new Date().toISOString() })
-        .eq("id", userId);
-    }
-
-    await supabaseAdmin.from("financial_logs").insert({
-      event: "subscription.canceled",
-      level: "info",
-      user_id: userId,
-      payload: {
-        plan_id: subscription.plan_id,
-        current_period_end: subscription.current_period_end,
-        provider: subscription.stripe_subscription_id
-          ? "stripe"
-          : subscription.billing_method === "pix_automatico"
-            ? "syncpay_pix_automatico"
-            : "syncpay_pix",
-      },
-    });
-
-    return {
-      status: "canceled" as const,
-      currentPeriodEnd: subscription.current_period_end,
-      alreadyCanceled: false,
-    };
   });
 
 /** Lazy plan-expiration check, called when the dashboard loads. */

@@ -141,48 +141,7 @@ export const publishSitePageToBlogger = createServerFn({ method: "POST" })
       .parse(input),
   )
   .handler(async ({ data, context }) => {
-    const { userId } = context;
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { getValidBloggerToken, createBloggerPage, updateBloggerPage, markdownToHtml } =
-      await import("./blogger.server");
-
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { data: page } = await (supabaseAdmin as any)
-      .from("site_pages")
-      .select("*")
-      .eq("user_id", userId)
-      .eq("type", data.type)
-      .maybeSingle();
-    if (!page) throw new Error("Página não encontrada. Gere a página primeiro.");
-
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { data: conn } = await (supabaseAdmin as any)
-      .from("blogger_connections")
-      .select("selected_blog_id, selected_blog_name")
-      .eq("user_id", userId)
-      .maybeSingle();
-    if (!conn?.selected_blog_id) {
-      throw new Error("Selecione um blog de destino na aba Blogger antes de publicar.");
-    }
-
-    const token = await getValidBloggerToken(userId);
-    const html = markdownToHtml(page.content || "");
-    const title = page.title || PAGE_TITLES[data.type as SitePageType];
-
-    const published = page.blogger_post_id
-      ? await updateBloggerPage(token, conn.selected_blog_id, page.blogger_post_id, title, html)
-      : await createBloggerPage(token, conn.selected_blog_id, title, html);
-
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    await (supabaseAdmin as any)
-      .from("site_pages")
-      .update({
-        status: "published",
-        blogger_post_id: published.id,
-        blogger_post_url: published.url,
-      })
-      .eq("user_id", userId)
-      .eq("type", data.type);
-
-    return { url: published.url, blogName: conn.selected_blog_name };
+    const { publishPageToBloggerForUser } = await import("./blogger-connection.server");
+    const result = await publishPageToBloggerForUser(context.userId, data.type as SitePageType);
+    return { url: result.url, blogName: result.blog_name };
   });

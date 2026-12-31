@@ -9,7 +9,6 @@ import {
   listMyFeedback,
   adminListFeedback,
   adminReplyFeedback,
-  adminDeleteFeedback,
   type FeedbackRow,
   type FeedbackWithProfile,
 } from "./feedback.server";
@@ -117,7 +116,8 @@ export const adminRemoveFeedback = createServerFn({ method: "POST" })
   .inputValidator((raw: unknown) => IdSchema.parse(raw))
   .handler(async ({ data, context }): Promise<{ ok: true }> => {
     await assertAdmin(context);
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    await adminDeleteFeedback(supabaseAdmin, data.id);
+    const { getAdminClient, deleteAdminFeedback } = await import("./account-backend.server");
+    const admin = await getAdminClient();
+    await deleteAdminFeedback(admin, context.userId, data.id);
     return { ok: true };
   });
