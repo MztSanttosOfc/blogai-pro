@@ -15,7 +15,8 @@
     "cap:assets": "capacitor-assets generate --android --assetPath resources",
     "cap:open": "cap open android",
     "deploy": "cf deploy",
-    "cf-typegen": "cf workers types"
+    "cf-typegen": "cf workers types",
+    "test:pwa": "node scripts/test-pwa.mjs"
   },
   "dependencies": {
     "@capacitor/browser": "^8",
