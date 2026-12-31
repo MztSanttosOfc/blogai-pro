@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import {
   Globe,
@@ -24,11 +24,16 @@ import {
 } from "@/components/ui/select";
 import {
   getBloggerStatus,
-  getBloggerAuthUrl,
+  connectBloggerProvider,
   listBloggerBlogs,
   selectBloggerBlog,
   disconnectBlogger,
 } from "@/lib/blogger.functions";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/use-auth";
+
+const BLOGGER_SCOPES =
+  "https://www.googleapis.com/auth/blogger https://www.googleapis.com/auth/webmasters.readonly https://www.googleapis.com/auth/userinfo.email";
 
 export const Route = createFileRoute("/_authenticated/connections")({
   component: ConnectionsPage,
@@ -42,7 +47,8 @@ export const Route = createFileRoute("/_authenticated/connections")({
 function ConnectionsPage() {
   const queryClient = useQueryClient();
   const statusFn = useServerFn(getBloggerStatus);
-  const authUrlFn = useServerFn(getBloggerAuthUrl);
+  const connectProviderFn = useServerFn(connectBloggerProvider);
+  const { user } = useAuth();
   const blogsFn = useServerFn(listBloggerBlogs);
   const selectFn = useServerFn(selectBloggerBlog);
   const disconnectFn = useServerFn(disconnectBlogger);
@@ -64,17 +70,62 @@ function ConnectionsPage() {
     enabled: connected,
   });
 
+  // Retorno do Supabase Auth Google: captura provider_token da sessão,
+  // confere que a conta da ferramenta não trocou e entrega ao backend.
+  useEffect(() => {
+    const pendingUserId = sessionStorage.getItem("blogger_connect_user_id");
+    if (!pendingUserId || connectingRef.current) return;
+    connectingRef.current = true;
+    setConnecting(true);
+    void (async () => {
+      try {
+        const { data } = await supabase.auth.getSession();
+        const session = data.session;
+        if (!session?.provider_token) {
+          throw new Error("O Google retornou sem permissão do Blogger. Tente conectar novamente.");
+        }
+        if (session.user.id !== pendingUserId) {
+          throw new Error(
+            "Você escolheu outra conta Google e a sessão da ferramenta mudou. Entre novamente na sua conta e conecte usando o mesmo Google, ou conecte pelo aplicativo.",
+          );
+        }
+        const result = await connectProviderFn({
+          data: {
+            providerToken: session.provider_token,
+            providerRefreshToken: session.provider_refresh_token ?? null,
+          },
+        });
+        toast.success(`Conta conectada${result.email ? `: ${result.email}` : ""}!`);
+        await queryClient.invalidateQueries({ queryKey: ["blogger-status"] });
+        await queryClient.invalidateQueries({ queryKey: ["blogger-blogs"] });
+      } catch (e) {
+        toast.error(e instanceof Error ? e.message : "Falha ao conectar a conta do Google.");
+      } finally {
+        sessionStorage.removeItem("blogger_connect_user_id");
+        connectingRef.current = false;
+        setConnecting(false);
+        window.history.replaceState(null, "", window.location.pathname);
+      }
+    })();
+  }, [connectProviderFn, queryClient]);
+
   const handleConnect = async () => {
-    if (connectingRef.current) return;
+    if (connectingRef.current || !user) return;
     connectingRef.current = true;
     setConnecting(true);
     try {
-      const state = crypto.randomUUID();
-      sessionStorage.setItem("blogger_oauth_state", state);
-      const redirectUri = `${window.location.origin}/blogger/callback`;
-      const { url } = await authUrlFn({ data: { redirectUri, state } });
-      window.location.assign(url);
+      sessionStorage.setItem("blogger_connect_user_id", user.id);
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: `${window.location.origin}/connections?blogger_connect=1`,
+          scopes: BLOGGER_SCOPES,
+          queryParams: { access_type: "offline", prompt: "consent" },
+        },
+      });
+      if (error) throw error;
     } catch (e) {
+      sessionStorage.removeItem("blogger_connect_user_id");
       connectingRef.current = false;
       setConnecting(false);
       toast.error(e instanceof Error ? e.message : "Falha ao iniciar a conexão.");
@@ -128,14 +179,13 @@ function ConnectionsPage() {
             <Settings2 className="h-7 w-7 text-amber-500" />
           </div>
           <div className="space-y-1">
-            <h2 className="text-lg font-semibold">Integração ainda não configurada</h2>
+            <h2 className="text-lg font-semibold">Conexão indisponível no momento</h2>
             <p className="max-w-md text-sm text-muted-foreground">
-              A publicação no Blogger usa a API oficial do Google e exige credenciais OAuth (Client
-              ID e Client Secret) configuradas no servidor. Assim que elas forem adicionadas, o
-              botão de conectar ficará disponível aqui.
+              Não foi possível iniciar a autorização do Google agora. Tente novamente em instantes
+              ou conecte pelo aplicativo.
             </p>
           </div>
-          <Badge variant="secondary">Aguardando credenciais do Google</Badge>
+          <Badge variant="secondary">Tente novamente</Badge>
         </Card>
       ) : !connected ? (
         <Card className="flex flex-col items-center gap-4 p-10 text-center">
@@ -167,9 +217,14 @@ function ConnectionsPage() {
                 <p className="text-sm text-muted-foreground">{status?.email}</p>
               </div>
             </div>
-            <Button variant="outline" size="sm" onClick={handleDisconnect}>
-              <Unlink className="h-4 w-4" /> Desconectar
-            </Button>
+            <div className="flex gap-2">
+              <Button variant="outline" size="sm" onClick={handleConnect} disabled={connecting}>
+                <LinkIcon className="h-4 w-4" /> Reconectar
+              </Button>
+              <Button variant="outline" size="sm" onClick={handleDisconnect}>
+                <Unlink className="h-4 w-4" /> Desconectar
+              </Button>
+            </div>
           </Card>
 
           <Card className="space-y-4 p-6">

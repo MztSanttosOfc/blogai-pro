@@ -10,7 +10,9 @@ import {
   fetchGoogleEmail,
   fetchUserBlogs,
   getValidBloggerToken,
+  hasDirectGoogleOAuthCredentials,
   isBloggerConfigured,
+  validateGoogleProviderToken,
   markdownToHtml,
   revokeGoogleToken,
   updateBloggerPage,
@@ -31,6 +33,7 @@ import { PAGE_TITLES, type SitePageType } from "./pages.shared";
 export class BloggerFlowError extends Error {
   readonly code:
     | "blogger_not_configured"
+    | "blogger_reconnect_required"
     | "blogger_not_connected"
     | "blogger_no_blog_selected"
     | "blogger_blog_not_owned"
@@ -63,9 +66,9 @@ function stateSecret(): string {
   const secret = process.env.BLOGGER_OAUTH_STATE_SECRET || process.env.GOOGLE_CLIENT_SECRET;
   if (!secret) {
     throw new BloggerFlowError(
-      "blogger_not_configured",
-      "Integração com o Blogger não configurada no servidor.",
-      503,
+      "blogger_reconnect_required",
+      "Use o botão Conectar conta Google para autorizar o Blogger.",
+      409,
     );
   }
   return secret;
@@ -81,11 +84,14 @@ export async function createBloggerAuthUrl(
   origin: string,
   returnTo: BloggerReturnTo,
 ): Promise<{ url: string; expires_at: string }> {
-  if (!isBloggerConfigured()) {
+  if (!hasDirectGoogleOAuthCredentials()) {
+    // Fluxo atual: Supabase Auth Google entrega provider_token ao app/web,
+    // que envia ao backend em /blogger/connect-provider. Este endpoint
+    // legado só funciona quando o segredo direto também está no Worker.
     throw new BloggerFlowError(
-      "blogger_not_configured",
-      "Integração com o Blogger não configurada no servidor.",
-      503,
+      "blogger_reconnect_required",
+      "Use o botão Conectar conta Google para autorizar o Blogger.",
+      409,
     );
   }
   const nonce = newOAuthNonce();
@@ -173,6 +179,69 @@ export async function connectBloggerWithCode(
 }
 
 /**
+ * Conecta usando provider_token/provider_refresh_token do Supabase Auth.
+ * O backend valida o token no Google (audiência + escopos), lista blogs e
+ * guarda os tokens somente no servidor. A sessão da ferramenta não muda:
+ * quem chama já está autenticado e o userId vem do JWT atual.
+ */
+export async function connectBloggerWithProviderTokens(
+  userId: string,
+  input: { accessToken: string; refreshToken?: string | null },
+): Promise<BloggerConnectResult & { tokenExpiresAt: string; hasRefreshToken: boolean }> {
+  const validated = await validateGoogleProviderToken(input.accessToken);
+  const email = validated.email ?? (await fetchGoogleEmail(input.accessToken));
+  const blogs = await fetchUserBlogs(input.accessToken);
+  const expiry = new Date(Date.now() + validated.expiresInSeconds * 1000).toISOString();
+  const supabaseAdmin = await admin();
+
+  const { data: existing } = await supabaseAdmin
+    .from("blogger_connections")
+    .select("selected_blog_id, refresh_token, google_email")
+    .eq("user_id", userId)
+    .maybeSingle();
+
+  let selectedBlogId = existing?.selected_blog_id ?? null;
+  let selectedBlogName: string | null = null;
+  if (selectedBlogId) {
+    const match = blogs.find((b) => b.id === selectedBlogId);
+    selectedBlogId = match ? match.id : null;
+    selectedBlogName = match ? match.name : null;
+  }
+  if (!selectedBlogId && blogs.length === 1) {
+    selectedBlogId = blogs[0].id;
+    selectedBlogName = blogs[0].name;
+  }
+
+  const refreshToken =
+    input.refreshToken ||
+    (existing?.google_email && email && existing.google_email === email
+      ? existing.refresh_token
+      : null);
+
+  const { error } = await supabaseAdmin.from("blogger_connections").upsert(
+    {
+      user_id: userId,
+      google_email: email,
+      access_token: input.accessToken,
+      refresh_token: refreshToken,
+      token_expires_at: expiry,
+      selected_blog_id: selectedBlogId,
+      selected_blog_name: selectedBlogName,
+    },
+    { onConflict: "user_id" },
+  );
+  if (error) throw new Error("Não foi possível salvar a conexão com o Blogger.");
+  return {
+    email,
+    blogs,
+    selectedBlogId,
+    selectedBlogName,
+    tokenExpiresAt: expiry,
+    hasRefreshToken: Boolean(refreshToken),
+  };
+}
+
+/**
  * Callback OAuth do fluxo assinado (mobile/web API): valida assinatura,
  * expiração e consome o nonce uma única vez antes de trocar o code.
  */
@@ -220,7 +289,9 @@ export async function getBloggerConnectionStatus(userId: string) {
   const supabaseAdmin = await admin();
   const { data } = await supabaseAdmin
     .from("blogger_connections")
-    .select("created_at, google_email, selected_blog_id, selected_blog_name, updated_at")
+    .select(
+      "created_at, google_email, selected_blog_id, selected_blog_name, token_expires_at, refresh_token, updated_at",
+    )
     .eq("user_id", userId)
     .maybeSingle();
   return {
@@ -231,6 +302,15 @@ export async function getBloggerConnectionStatus(userId: string) {
     selected_blog_name: data?.selected_blog_name ?? null,
     connected_at: data?.created_at ?? null,
     updated_at: data?.updated_at ?? null,
+    token_expires_at: data?.token_expires_at ?? null,
+    has_refresh_token: Boolean(data?.refresh_token),
+    direct_oauth_configured: hasDirectGoogleOAuthCredentials(),
+    reconnect_required: Boolean(
+      data &&
+      data.token_expires_at &&
+      new Date(data.token_expires_at).getTime() <= Date.now() + 60_000 &&
+      !hasDirectGoogleOAuthCredentials(),
+    ),
   };
 }
 

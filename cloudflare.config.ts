@@ -13,6 +13,12 @@ export default defineConfig({
       // Public runtime variables, declared here so deploys from the
       // repository never wipe the values configured in the dashboard.
       GEMINI_TEXT_MODEL: { type: "text", value: "gemini-3.6-flash" },
+      // Client ID público do “BlogAI Pro Login” (mesmo do Supabase Auth);
+      // serve para validar a audiência do provider_token. Não é segredo.
+      GOOGLE_CLIENT_ID: {
+        type: "text",
+        value: "311113303525-o2sae33nf1467scp37tja4jnir62alcr.apps.googleusercontent.com",
+      },
       SUPABASE_URL: {
         type: "text",
         value: "https://ewypxhxjapiwbtwbeeym.supabase.co",

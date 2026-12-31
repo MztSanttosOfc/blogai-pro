@@ -1,4 +1,10 @@
 import { marked } from "marked";
+import {
+  bloggerReconnectMessage,
+  validateProviderTokenInfo,
+  type GoogleTokenInfo,
+  type ValidatedProviderToken,
+} from "./blogger-provider.shared";
 
 const GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token";
 const BLOGGER_API = "https://www.googleapis.com/blogger/v3";
@@ -20,16 +26,46 @@ function getClientCreds() {
   const clientId = process.env.GOOGLE_CLIENT_ID;
   const clientSecret = process.env.GOOGLE_CLIENT_SECRET;
   if (!clientId || !clientSecret) {
-    throw new Error(
-      "Integração com o Blogger não configurada. As credenciais do Google ainda não foram adicionadas.",
-    );
+    throw new Error(bloggerReconnectMessage());
   }
   return { clientId, clientSecret };
 }
 
-/** Whether the Google OAuth credentials needed for the Blogger API are present. */
+/** Client ID público esperado nos tokens vindos do Supabase Auth. */
+export function expectedGoogleClientId(): string | null {
+  return process.env.GOOGLE_CLIENT_ID || null;
+}
+
+/**
+ * A conexão pode começar pelo Supabase Auth Google já configurado, mesmo
+ * sem GOOGLE_CLIENT_SECRET neste Worker. O segredo direto continua sendo
+ * o caminho durável para renovar refresh_token sem nova autorização.
+ */
 export function isBloggerConfigured(): boolean {
+  return Boolean(
+    (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) || process.env.SUPABASE_URL,
+  );
+}
+
+export function hasDirectGoogleOAuthCredentials(): boolean {
   return Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
+}
+
+/** Valida provider_token do Supabase no Google antes de guardar no servidor. */
+export async function validateGoogleProviderToken(
+  accessToken: string,
+): Promise<ValidatedProviderToken> {
+  const res = await fetch("https://oauth2.googleapis.com/tokeninfo", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ access_token: accessToken }),
+    signal: AbortSignal.timeout(10000),
+  });
+  if (!res.ok) {
+    throw new Error(bloggerReconnectMessage());
+  }
+  const info = (await res.json()) as GoogleTokenInfo;
+  return validateProviderTokenInfo(info, expectedGoogleClientId());
 }
 
 /** Build the Google OAuth consent URL for Blogger access. */
@@ -191,7 +227,7 @@ export async function getValidBloggerToken(userId: string): Promise<string> {
     return conn.access_token;
   }
   if (!conn.refresh_token) {
-    throw new Error("Sessão do Google expirada. Reconecte sua conta.");
+    throw new Error(bloggerReconnectMessage());
   }
 
   const refreshed = await refreshAccessToken(conn.refresh_token);
@@ -259,7 +295,7 @@ export async function getBloggerTokenDiagnostics(userId: string): Promise<Blogge
   const stillValid = expiresAt > Date.now() + 60_000 && !!conn.access_token;
   if (!stillValid) {
     if (!conn.refresh_token) {
-      throw new Error("Sessão do Google expirada. Reconecte sua conta.");
+      throw new Error(bloggerReconnectMessage());
     }
     const r = await refreshAccessToken(conn.refresh_token);
     token = r.access_token;

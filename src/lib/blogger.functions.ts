@@ -4,6 +4,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { buildAuthUrl, type BloggerBlog } from "./blogger.server";
 import {
   connectBloggerWithCode,
+  connectBloggerWithProviderTokens,
   disconnectBloggerForUser,
   getBloggerConnectionStatus,
   listBloggerBlogsForUser,
@@ -41,6 +42,24 @@ export const connectBlogger = createServerFn({ method: "POST" })
     connectBloggerWithCode(context.userId, data.code, data.redirectUri),
   );
 
+/** Conecta com provider_token do Supabase Auth Google (web). */
+export const connectBloggerProvider = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) =>
+    z
+      .object({
+        providerToken: z.string().trim().min(20).max(4096),
+        providerRefreshToken: z.string().trim().min(10).max(4096).nullable().optional(),
+      })
+      .parse(input),
+  )
+  .handler(async ({ data, context }) =>
+    connectBloggerWithProviderTokens(context.userId, {
+      accessToken: data.providerToken,
+      refreshToken: data.providerRefreshToken ?? null,
+    }),
+  );
+
 /** Returns the current Blogger connection status (no tokens exposed). */
 export const getBloggerStatus = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
@@ -52,6 +71,8 @@ export const getBloggerStatus = createServerFn({ method: "GET" })
       email: status.google_email,
       selectedBlogId: status.selected_blog_id,
       selectedBlogName: status.selected_blog_name,
+      tokenExpiresAt: status.token_expires_at,
+      reconnectRequired: status.reconnect_required,
     };
   });
 
