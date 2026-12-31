@@ -86,7 +86,7 @@ function SignupPage() {
         </div>
         <h1 className="text-center text-2xl font-bold">Crie sua conta grátis</h1>
         <p className="mt-1 text-center text-sm text-muted-foreground">
-          10 créditos gratuitos para começar
+          10 créditos de boas-vindas: 10 artigos sem imagens, sem cartão e sem renovação mensal
         </p>
 
         <Button variant="outline" className="mt-6 w-full" onClick={signInWithGoogle}>
@@ -132,6 +132,17 @@ function SignupPage() {
           </Button>
         </form>
 
+        <p className="mt-4 text-center text-xs text-muted-foreground">
+          Ao criar a conta, você concorda com os{" "}
+          <Link to="/legal/termos" className="font-medium text-primary hover:underline">Termos de Uso</Link>{" "}
+          e a{" "}
+          <Link to="/legal/privacidade" className="font-medium text-primary hover:underline">Política de Privacidade</Link>.
+        </p>
+        <p className="mt-3 text-center text-xs text-muted-foreground">
+          <Link to="/legal/cookies" className="hover:underline">Cookies</Link>
+          {" • "}
+          <Link to="/suporte" className="hover:underline">Suporte</Link>
+        </p>
         <p className="mt-6 text-center text-sm text-muted-foreground">
           Já tem conta?{" "}
           <Link to="/login" className="font-medium text-primary hover:underline">
