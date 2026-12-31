@@ -37,14 +37,12 @@ export function DeleteAccountCard({ email }: { email?: string | null }) {
     }
     setLoading(true);
     try {
-      if (password && email) {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
-        if (error) {
-          toast.error(t("delete.wrongPassword"));
-          return;
-        }
-      }
-      await deleteMyAccount({ data: { confirm: true } });
+      await deleteMyAccount({
+        data: {
+          confirmation: "EXCLUIR",
+          ...(password ? { password } : {}),
+        },
+      });
       toast.success(t("delete.success"));
       await supabase.auth.signOut();
       navigate({ to: "/login" });

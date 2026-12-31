@@ -30,7 +30,19 @@ function isPrivateIpv6(host: string): boolean {
   if (h === "::1" || h === "::") return true; // loopback / unspecified
   if (h.startsWith("fe80")) return true; // link-local
   if (h.startsWith("fc") || h.startsWith("fd")) return true; // unique local
-  if (h.startsWith("::ffff:")) return isPrivateIpv4(h.replace("::ffff:", "")); // mapped IPv4
+  if (h.startsWith("::ffff:")) {
+    const rest = h.replace("::ffff:", "");
+    if (isPrivateIpv4(rest)) return true; // mapped IPv4 dotted
+    // Mapped IPv4 em hex (::ffff:7f00:1 = 127.0.0.1).
+    const hex = rest.match(/^([0-9a-f]{1,4}):([0-9a-f]{1,4})$/);
+    if (hex) {
+      const hi = parseInt(hex[1], 16);
+      const lo = parseInt(hex[2], 16);
+      return isPrivateIpv4(`${hi >> 8}.${hi & 255}.${lo >> 8}.${lo & 255}`);
+    }
+    return true; // forma mapeada não reconhecida → inseguro
+  }
+  if (h.includes("%")) return true; // zone id (fe80::1%eth0)
   return false;
 }
 
@@ -51,6 +63,20 @@ export function assertPublicHttpUrl(rawUrl: string): URL {
   }
 
   const host = parsed.hostname.toLowerCase();
+
+  // Credenciais embutidas e portas não padrão são vetor clássico de SSRF
+  // (ex.: https://publico@169.254.169.254, http://alvo:2379).
+  if (parsed.username || parsed.password) {
+    throw new Error("URLs com credenciais embutidas não são permitidas.");
+  }
+  if (parsed.port && parsed.port !== "80" && parsed.port !== "443") {
+    throw new Error("Apenas as portas padrão 80/443 são permitidas.");
+  }
+  // Hostname vazio ou só com dígitos/pontos malformados (formas inteiras/
+  // octais de IP que o parser não normalizou) não é destino público.
+  if (!host || (/^[0-9.]+$/.test(host) && !/^\d{1,3}(\.\d{1,3}){3}$/.test(host))) {
+    throw new Error("Endereços internos não são permitidos.");
+  }
 
   if (BLOCKED_HOSTNAMES.has(host)) {
     throw new Error("Endereços internos não são permitidos.");

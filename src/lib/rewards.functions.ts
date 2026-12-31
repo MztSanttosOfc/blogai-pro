@@ -46,6 +46,7 @@ export interface QuizQuestionPublic {
 
 export interface MissionReader {
   missionId: string;
+  attemptId: string;
   title: string;
   content: string;
   url: string;
@@ -54,21 +55,6 @@ export interface MissionReader {
   minScrollPercent: number;
   credits: number;
   questions: QuizQuestionPublic[];
-}
-
-interface StoredQuestion {
-  question: string;
-  options: string[];
-  correct: number;
-}
-
-function shuffle<T>(arr: T[]): T[] {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
 }
 
 // ---- Player-facing server functions ---------------------------------------
@@ -173,56 +159,20 @@ export const openMission = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => MissionIdInput.parse(input))
   .handler(async ({ data, context }): Promise<MissionReader> => {
-    const { supabase } = context;
-
-    const [{ data: missionRaw }, { data: configRaw }] = await Promise.all([
-      supabase.rpc("reward_get_mission", { p_id: data.missionId }),
-      supabase.rpc("reward_config"),
-    ]);
-    const mission = missionRaw as Record<string, unknown> | null;
-    const config = configRaw as RewardConfig | null;
-    if (!mission) throw new Error("Missão não encontrada ou indisponível.");
-    if (!config?.enabled) throw new Error("A Central de Recompensas está desativada.");
-
-    const content = String(mission.content ?? "");
-    const title = String(mission.title ?? "Artigo");
-    const wordCount = Number(mission.word_count ?? 0);
-
-    // Reuse a cached quiz or generate one and persist it.
-    let stored: StoredQuestion[] | null = null;
-    if (mission.quiz && Array.isArray(mission.quiz)) {
-      stored = mission.quiz as unknown as StoredQuestion[];
-    }
-    if (!stored || stored.length === 0) {
-      const apiKey = getGeminiApiKey();
-      if (!apiKey) throw new Error("Serviço de IA indisponível no momento.");
-      const { generateQuiz } = await import("./rewards.server");
-      stored = await generateQuiz(apiKey, title, content, wordCount);
-      await supabase.rpc("reward_save_quiz", {
-        p_id: data.missionId,
-        p_quiz: stored as unknown as never,
-      });
-    }
-
-    // Deliver questions shuffled (questions + options) without correct indexes.
-    const questions: QuizQuestionPublic[] = shuffle(
-      stored.map((q, idx) => ({
-        id: idx,
-        question: q.question,
-        options: shuffle(q.options),
-      })),
-    );
-
+    const { getAdminClient, openRewardMission } = await import("./account-backend.server");
+    const admin = await getAdminClient();
+    const r = await openRewardMission(admin, context.userId, data.missionId);
     return {
-      missionId: data.missionId,
-      title,
-      content,
-      url: String(mission.url ?? ""),
-      wordCount,
-      estimatedReadSeconds: Number(mission.estimated_read_seconds ?? 60),
-      minScrollPercent: config.min_scroll_percent,
-      credits: Number(mission.credits ?? 0),
-      questions,
+      missionId: r.mission_id,
+      attemptId: r.attempt_id,
+      title: r.title,
+      content: r.content,
+      url: r.url,
+      wordCount: r.word_count,
+      estimatedReadSeconds: r.estimated_read_seconds,
+      minScrollPercent: r.min_scroll_percent,
+      credits: r.credits,
+      questions: r.questions,
     };
   });
 
@@ -241,33 +191,16 @@ export interface ReaderModeContent {
 export const getMissionReaderMode = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => MissionIdInput.parse(input))
-  .handler(async ({ data, context }): Promise<ReaderModeContent> => {
-    const { supabase } = context;
-    const { data: missionRaw } = await supabase.rpc("reward_get_mission", {
-      p_id: data.missionId,
-    });
-    const mission = missionRaw as Record<string, unknown> | null;
-    if (!mission) throw new Error("Missão não encontrada ou indisponível.");
-    const url = String(mission.url ?? "");
-
-    const { fetchReaderHtml } = await import("./rewards.server");
-    const reader = url ? await fetchReaderHtml(url) : null;
-    if (reader) return { title: reader.title, html: reader.html, url };
-
-    // Last-resort: render the stored plain-text content as paragraphs so the
-    // mission never dead-ends even if the live page can't be re-fetched.
-    const text = String(mission.content ?? "");
-    const paragraphs = text
-      .split(/\n{2,}|(?<=\.)\s{2,}/)
-      .map((p) => p.trim())
-      .filter(Boolean)
-      .map((p) => `<p>${p.replace(/[<>]/g, " ")}</p>`)
-      .join("");
-    return { title: String(mission.title ?? "Artigo"), html: paragraphs || "<p></p>", url };
+  .handler(async ({ data }): Promise<ReaderModeContent> => {
+    const { getAdminClient, getRewardMissionReader } = await import("./account-backend.server");
+    const admin = await getAdminClient();
+    const r = await getRewardMissionReader(admin, data.missionId);
+    return { title: r.title, html: r.html, url: r.url };
   });
 
 const SubmitInput = z.object({
   missionId: z.string().uuid(),
+  attemptId: z.string().uuid().optional(),
   readSeconds: z
     .number()
     .int()
@@ -298,45 +231,22 @@ export const submitMission = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => SubmitInput.parse(input))
   .handler(async ({ data, context }): Promise<SubmitResult> => {
-    const { supabase } = context;
-
-    const { data: missionRaw } = await supabase.rpc("reward_get_mission", {
-      p_id: data.missionId,
+    const { getAdminClient, submitRewardMission } = await import("./account-backend.server");
+    const admin = await getAdminClient();
+    const r = await submitRewardMission(admin, context.userId, data.missionId, {
+      attemptId: data.attemptId ?? null,
+      readSeconds: data.readSeconds,
+      scrollPercent: data.scrollPercent,
+      answers: data.answers,
     });
-    const mission = missionRaw as Record<string, unknown> | null;
-    if (!mission) return { ok: false, reason: "mission_not_found" };
-
-    const stored = (Array.isArray(mission.quiz) ? mission.quiz : []) as unknown as StoredQuestion[];
-    if (stored.length === 0) return { ok: false, reason: "no_quiz" };
-
-    // Grade: compare submitted answer text to the canonical correct option.
-    let correct = 0;
-    for (const a of data.answers) {
-      const q = stored[a.id];
-      if (!q) continue;
-      const correctText = q.options[q.correct];
-      if (typeof correctText === "string" && a.answer.trim() === correctText.trim()) correct++;
-    }
-    const total = stored.length;
-
-    const { data: claimRaw, error } = await supabase.rpc("reward_claim", {
-      p_mission_id: data.missionId,
-      p_total: total,
-      p_correct: correct,
-      p_read_seconds: data.readSeconds,
-      p_scroll_percent: data.scrollPercent,
-    });
-    if (error) throw new Error("Falha ao registrar a recompensa. Tente novamente.");
-
-    const claim = (claimRaw ?? {}) as Record<string, unknown>;
     return {
-      ok: Boolean(claim.ok),
-      reason: claim.reason as string | undefined,
-      creditsAwarded: Number(claim.credits_awarded ?? 0),
-      score: Number(claim.score ?? Math.round((correct / Math.max(total, 1)) * 100)),
-      balance: claim.balance != null ? Number(claim.balance) : undefined,
-      total,
-      correct,
+      ok: r.ok,
+      reason: r.reason,
+      creditsAwarded: r.credits_awarded,
+      score: r.score,
+      balance: r.balance ?? undefined,
+      total: r.total,
+      correct: r.correct,
     };
   });
 

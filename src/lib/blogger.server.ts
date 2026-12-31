@@ -333,3 +333,49 @@ export async function updateBloggerPage(
   const data = (await res.json()) as { id: string; url: string };
   return { id: data.id, url: data.url };
 }
+
+/** Update an existing Blogger post (republish without duplicating). */
+export async function updateBloggerPost(
+  accessToken: string,
+  blogId: string,
+  postId: string,
+  title: string,
+  html: string,
+  labels: string[],
+): Promise<PublishedPost> {
+  const res = await fetch(`${BLOGGER_API}/blogs/${blogId}/posts/${postId}`, {
+    method: "PUT",
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      kind: "blogger#post",
+      id: postId,
+      title,
+      content: html,
+      labels: labels.length ? labels : undefined,
+    }),
+  });
+  if (!res.ok) {
+    const body = await res.text().catch(() => "");
+    console.error("[blogger] update post failed", res.status, body);
+    throw new Error(`Falha ao atualizar o post no Blogger (${res.status}).`);
+  }
+  const data = (await res.json()) as { id: string; url: string };
+  return { id: data.id, url: data.url };
+}
+
+/** Best-effort Google token revocation on disconnect. Never throws. */
+export async function revokeGoogleToken(token: string): Promise<void> {
+  try {
+    await fetch("https://oauth2.googleapis.com/revoke", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ token }),
+      signal: AbortSignal.timeout(8000),
+    });
+  } catch {
+    /* revogação é best-effort; a linha local é apagada de qualquer forma */
+  }
+}

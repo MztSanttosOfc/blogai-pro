@@ -28,6 +28,8 @@ export type ApiErrorCode =
   | "gsc_not_connected"
   | "gsc_permission_denied"
   | "gsc_no_data"
+  | "template_blocked"
+  | "template_not_owned"
   | "ai_unavailable"
   | "ai_quota_exceeded"
   | "ai_rate_limited"
@@ -82,6 +84,8 @@ export const DEFAULT_STATUS_BY_CODE: Record<ApiErrorCode, number> = {
   gsc_not_connected: 409,
   gsc_permission_denied: 403,
   gsc_no_data: 200,
+  template_blocked: 403,
+  template_not_owned: 403,
   ai_unavailable: 503,
   ai_quota_exceeded: 429,
   ai_rate_limited: 429,
