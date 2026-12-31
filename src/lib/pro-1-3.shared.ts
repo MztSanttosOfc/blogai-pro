@@ -25,6 +25,19 @@ const messages: Record<string, {pt:string;en:string}> = {
   method_not_allowed:{pt:"Esta ação não é suportada aqui.",en:"This action is not supported here."},
 };
 export function localizedApiMessage(code:string, fallback:string, locale:ApiLocale):string {
+  // Mensagens específicas e seguras do avatar não podem ser apagadas pela
+  // tradução genérica do código: o usuário precisa saber o que corrigir.
+  const avatarMessages: Array<[RegExp, string, string]> = [
+    [/^Arquivo vazio\./, "Escolha uma foto válida e tente novamente.", "Choose a valid photo and try again."],
+    [/^A foto deve ter no máximo 2 MB\./, "A foto deve ter no máximo 2 MB. Escolha uma imagem menor.", "The photo must be at most 2 MB. Choose a smaller image."],
+    [/^Envie uma imagem JPEG, PNG ou WebP válida\./, "Envie uma imagem JPEG, PNG ou WebP válida.", "Upload a valid JPEG, PNG or WebP image."],
+    [/^A foto deve ter entre 16×16 e 4096×4096 pixels\./, "A foto deve ter entre 16×16 e 4096×4096 pixels.", "The photo must be between 16×16 and 4096×4096 pixels."],
+    [/^dataUrl inválida ou maior que 2 MB/, "Não conseguimos ler essa foto. Escolha uma imagem JPEG, PNG ou WebP de até 2 MB.", "We could not read that photo. Choose a JPEG, PNG or WebP image up to 2 MB."],
+    [/^Não conseguimos salvar sua foto agora\./, "Não conseguimos salvar sua foto agora. Tente novamente; se repetir, fale com o suporte.", "We could not save your photo right now. Try again; if it repeats, contact support."],
+  ];
+  for (const [pattern, pt, en] of avatarMessages) {
+    if (pattern.test(fallback)) return locale === "en-US" ? en : pt;
+  }
   const item=messages[code]; if(!item) return fallback;
   return locale==="en-US"?item.en:item.pt;
 }

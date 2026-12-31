@@ -17,6 +17,7 @@ import {
   evaluateDeleteGuard,
   normalizeLegalSlug,
 } from "../src/lib/account-backend.shared.ts";
+import { localizedApiMessage } from "../src/lib/pro-1-3.shared.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => readFileSync(join(root, p), "utf8");
@@ -256,4 +257,33 @@ test("openapi documenta os novos endpoints", () => {
   ]) {
     assert.ok(openapi.includes(`"${path}"`), path);
   }
+});
+
+test("avatar: migration cria bucket privado e policies do dono", () => {
+  const m = read("supabase/migrations/20261231190000_avatars_bucket.sql");
+  assert.match(m, /INSERT INTO storage\.buckets[\s\S]*?'avatars'[\s\S]*?false[\s\S]*?2097152/);
+  assert.match(m, /ARRAY\['image\/jpeg', 'image\/png', 'image\/webp'\]/);
+  for (const action of ["read", "upload", "update", "delete"]) {
+    assert.match(m, new RegExp(`Users can ${action} their own avatar`));
+  }
+  assert.match(m, /storage\.foldername\(name\)\)\[1\] = auth\.uid\(\)::text/);
+});
+
+test("avatar: erro específico não vira mensagem genérica", () => {
+  assert.equal(
+    localizedApiMessage("validation_error", "A foto deve ter no máximo 2 MB.", "pt-BR"),
+    "A foto deve ter no máximo 2 MB. Escolha uma imagem menor.",
+  );
+  assert.equal(
+    localizedApiMessage(
+      "internal_error",
+      "Não conseguimos salvar sua foto agora. Tente novamente; se repetir, fale com o suporte.",
+      "pt-BR",
+    ),
+    "Não conseguimos salvar sua foto agora. Tente novamente; se repetir, fale com o suporte.",
+  );
+  assert.equal(
+    localizedApiMessage("internal_error", "Configuração ausente (SEGREDO).", "pt-BR"),
+    "Algo deu errado no servidor. Tente novamente em instantes.",
+  );
 });
