@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { BrandLogo } from "@/components/BrandLogo";
 import { 
   Sparkles, 
@@ -13,7 +13,7 @@ import {
   CheckCircle2,
   Check
 } from "lucide-react";
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { APP_INFO } from "@/lib/app-info";
 
 const SITE_URL = "https://app.monzart.com.br";
@@ -61,20 +61,14 @@ const FEATURES = [
   },
 ];
 
-// Screenshots reais do sistema (usando caminhos conhecidos ou placeholders se necessário)
-// Nota: Como não encontramos arquivos .png na public/, usaremos o OG image como demonstração
-// ou sugerimos ao usuário subir os arquivos reais.
-const SCREENSHOTS = [
-  { url: "/og-image.jpg", alt: "Painel BlogAI Pro" },
-];
-
 const PUBLIC_PLANS = [
   {
     name: "Gratuito",
     description: "Para conhecer a plataforma",
     price: "R$ 0",
+    period: "teste único",
     features: [
-      "10 artigos grátis para testar (créditos de boas-vindas, sem renovação mensal)",
+      "10 créditos de boas-vindas = 10 artigos sem imagens (uma única vez, sem renovação mensal)",
       "Gerador de SEO básico",
       "Biblioteca de artigos",
       "Exportar texto",
@@ -92,8 +86,9 @@ const PUBLIC_PLANS = [
     name: "Pro",
     description: "Para blogueiros que publicam com frequência",
     price: "R$ 49",
+    period: "/mês",
     features: [
-      "150 artigos por mês",
+      "150 créditos a cada 30 dias: 150 artigos sem imagens ou 50 artigos com imagens",
       "SEO avançado + FAQ + Tags",
       "Múltiplos idiomas e tons",
       "Publicação no Blogger e WordPress",
@@ -112,8 +107,9 @@ const PUBLIC_PLANS = [
     name: "Premium",
     description: "Para profissionais e agências",
     price: "R$ 129",
+    period: "/mês",
     features: [
-      "Artigos ilimitados (uso justo: até 100 artigos com imagens por mês)",
+      "Artigos sem imagens ilimitados; até 100 artigos com imagens por mês (depois disso, gera sem imagens ou aguarda o próximo mês)",
       "Tudo do plano Pro",
       "Agendamento automático",
       "Otimização de monetização",
@@ -131,8 +127,6 @@ const PUBLIC_PLANS = [
 
 export function ProfessionalLandingPage() {
   const { t } = useTranslation();
-  const [currentSlide, setCurrentSlide] = useState(0);
-
   const videoRef = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const video = videoRef.current;
@@ -156,13 +150,6 @@ export function ProfessionalLandingPage() {
     window.addEventListener("scroll", aoRolar, { passive: true });
     window.addEventListener("resize", aoRolar);
     return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", aoRolar); window.removeEventListener("resize", aoRolar); };
-  }, []);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % SCREENSHOTS.length);
-    }, 5000);
-    return () => clearInterval(timer);
   }, []);
 
   return (
@@ -302,47 +289,6 @@ export function ProfessionalLandingPage() {
           ))}
         </div>
 
-        {/* Screenshots Section */}
-        <div className="mt-32 space-y-8 animate-in fade-in duration-1000 slide-in-from-bottom-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-muted border border-border text-muted-foreground text-[10px] font-bold uppercase tracking-widest">
-            Preview Real da Plataforma
-          </div>
-          
-          <div className="relative max-w-5xl mx-auto rounded-2xl overflow-hidden border border-border/50 shadow-2xl shadow-emerald-500/5 bg-card/50 backdrop-blur-sm group">
-            <AnimatePresence mode="wait">
-              <motion.img
-                key={currentSlide}
-                src={SCREENSHOTS[currentSlide].url}
-                alt={SCREENSHOTS[currentSlide].alt}
-                initial={{ opacity: 0, filter: "blur(10px)" }}
-                animate={{ opacity: 1, filter: "blur(0px)" }}
-                exit={{ opacity: 0, filter: "blur(10px)" }}
-                transition={{ duration: 0.8 }}
-                className="w-full h-auto aspect-video object-cover"
-              />
-            </AnimatePresence>
-            
-            {/* Glass Overlays */}
-            <div className="absolute inset-0 bg-gradient-to-t from-background/20 via-transparent to-transparent pointer-events-none" />
-            <div className="absolute top-4 left-4 flex gap-1.5 opacity-50">
-              <div className="w-2.5 h-2.5 rounded-full bg-red-400" />
-              <div className="w-2.5 h-2.5 rounded-full bg-amber-400" />
-              <div className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
-            </div>
-          </div>
-          
-          <div className="flex justify-center gap-2">
-            {SCREENSHOTS.map((_, idx) => (
-              <button
-                key={idx}
-                onClick={() => setCurrentSlide(idx)}
-                className={`w-2 h-2 rounded-full transition-all ${currentSlide === idx ? "w-8 bg-emerald-600" : "bg-border"}`}
-                aria-label={`Ver print ${idx + 1}`}
-              />
-            ))}
-          </div>
-        </div>
-
         {/* Exemplo real */}
         <section className="mx-auto mt-32 max-w-6xl text-left" aria-labelledby="exemplo-real-title">
           <div className="mx-auto max-w-3xl space-y-4 text-center">
@@ -353,7 +299,7 @@ export function ProfessionalLandingPage() {
               Veja um exemplo real
             </h2>
             <p className="text-muted-foreground">
-              Você informa o tema. O BlogAI Pro monta o artigo para você revisar e publicar no Blogger ou no WordPress.
+              Você informa o tema. O BlogAI Pro monta o artigo para você revisar e publicar no Blogger ou no WordPress. Abaixo está um exemplo gerado na ferramenta, com tema, estrutura e trecho reais.
             </p>
           </div>
 
@@ -445,12 +391,37 @@ export function ProfessionalLandingPage() {
             </h2>
             <p className="text-muted-foreground">Cancele quando quiser. Sem taxas escondidas.</p>
             <p className="text-sm text-muted-foreground">
-              Créditos são o saldo usado para gerar artigos: 1 crédito = 1 artigo em qualquer modo
-              (Inteligente, Automático ou Avançado). Os 10 créditos grátis são de boas-vindas, uma
-              única vez no cadastro, sem renovação mensal. O Pro recebe 150 créditos por período de
-              30 dias. No Premium os artigos são ilimitados, com uso justo de até 100 artigos com
-              imagens por mês. Gerar páginas (Sobre, Contato, Privacidade etc.) não consome créditos.
+              Sem letra miúda: veja exatamente quanto cada artigo consome em cada plano.
+              Gerar páginas (Sobre, Contato, Privacidade etc.) não consome créditos em nenhum plano.
             </p>
+            <div className="mx-auto mt-6 max-w-2xl overflow-x-auto rounded-2xl border border-border bg-card text-left">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-border text-left">
+                    <th className="p-3 font-extrabold">Plano</th>
+                    <th className="p-3 font-extrabold">Artigo sem imagens</th>
+                    <th className="p-3 font-extrabold">Artigo com imagens</th>
+                  </tr>
+                </thead>
+                <tbody className="text-muted-foreground">
+                  <tr className="border-b border-border/60">
+                    <td className="p-3 font-bold text-card-foreground">Gratuito</td>
+                    <td className="p-3">1 crédito (10 de boas-vindas, uma única vez)</td>
+                    <td className="p-3">Não incluído (imagens são Pro/Premium)</td>
+                  </tr>
+                  <tr className="border-b border-border/60">
+                    <td className="p-3 font-bold text-card-foreground">Pro</td>
+                    <td className="p-3">1 crédito</td>
+                    <td className="p-3">3 créditos</td>
+                  </tr>
+                  <tr>
+                    <td className="p-3 font-bold text-card-foreground">Premium</td>
+                    <td className="p-3">Ilimitado</td>
+                    <td className="p-3">Incluído até 100/mês; depois gera sem imagens ou aguarda o próximo mês</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <div className="mt-10 grid grid-cols-1 items-stretch gap-6 md:grid-cols-3">
@@ -478,7 +449,7 @@ export function ProfessionalLandingPage() {
                 <p className={`mt-2 min-h-10 text-sm ${plan.mutedClassName}`}>{plan.description}</p>
                 <div className="mt-5 flex items-end gap-1">
                   <span className="font-display text-4xl font-extrabold tracking-tight">{plan.price}</span>
-                  <span className={`mb-1 text-sm ${plan.mutedClassName}`}>/mês</span>
+                  <span className={`mb-1 text-sm ${plan.mutedClassName}`}>{plan.period}</span>
                 </div>
                 <ul className="mt-6 flex-1 space-y-3">
                   {plan.features.map((feature) => (
@@ -529,7 +500,7 @@ export function ProfessionalLandingPage() {
               },
               {
                 q: "1 crédito vale quanto?",
-                a: "1 crédito gera 1 artigo, em qualquer modo: Inteligente, Automático ou Avançado custam o mesmo. No grátis são 10 artigos de boas-vindas, sem renovação mensal. Artigo com imagens no Pro custa 3 créditos; no Premium as imagens estão incluídas com uso justo de até 100 artigos com imagens por mês. Gerar páginas (Sobre, Contato, Privacidade etc.) não consome créditos.",
+                a: "Artigo sem imagens custa 1 crédito em qualquer modo (Inteligente, Automático ou Avançado). No grátis são 10 créditos de boas-vindas, uma única vez e sem renovação mensal, para artigos sem imagens. Artigo com imagens é recurso Pro/Premium: no Pro custa 3 créditos; no Premium está incluído até 100 artigos com imagens por mês e, depois disso, você continua gerando sem imagens ou aguarda o próximo mês. Gerar páginas (Sobre, Contato, Privacidade etc.) não consome créditos.",
               },
               {
                 q: "Preciso conectar meu Blogger para começar?",
@@ -625,7 +596,7 @@ export function ProfessionalLandingPage() {
           <div className="mt-12 pt-8 border-t border-border/20 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted-foreground font-medium">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-              <span>SaaS Seguro e Auditado</span>
+              <span>Pagamento via Pix • Cancele quando quiser</span>
             </div>
             <p>© {new Date().getFullYear()} BlogAI Pro. Criado por Júnnior Monzart.</p>
           </div>

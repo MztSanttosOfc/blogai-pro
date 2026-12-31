@@ -41,11 +41,11 @@ export const PLANS: Plan[] = [
     id: "free",
     name: "Gratuito",
     price: "R$ 0",
-    period: "/mês",
+    period: "teste único",
     credits: "10 créditos de boas-vindas",
     icon: Sparkles,
     features: [
-      "10 artigos grátis para testar (sem renovação mensal)",
+      "10 créditos de boas-vindas = 10 artigos sem imagens (uma única vez, sem renovação mensal)",
       "Gerador de SEO básico",
       "Biblioteca de artigos",
       "Exportar texto",
@@ -60,7 +60,7 @@ export const PLANS: Plan[] = [
     icon: Rocket,
     highlight: true,
     features: [
-      "150 artigos por período de 30 dias",
+      "150 créditos a cada 30 dias: 150 artigos sem imagens ou 50 com imagens",
       "SEO avançado + FAQ + Tags",
       "Múltiplos idiomas e tons",
       "Publicação no Blogger",
@@ -75,7 +75,7 @@ export const PLANS: Plan[] = [
     credits: "Artigos ilimitados (uso justo)",
     icon: Crown,
     features: [
-      "Artigos ilimitados (até 100 com imagens/mês)",
+      "Artigos sem imagens ilimitados; até 100 com imagens/mês (depois gera sem imagens ou aguarda o próximo mês)",
       "Tudo do plano Pro",
       "Agendamento automático",
       "Otimização de monetização",

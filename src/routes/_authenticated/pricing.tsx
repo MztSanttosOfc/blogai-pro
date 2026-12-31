@@ -55,7 +55,7 @@ function PricingPage() {
           const current = profile?.plan === plan.id;
           const isPaid = plan.id === "pro" || plan.id === "premium";
           const usdLabel = plan.id === "pro" ? "$9.90" : plan.id === "premium" ? "$24.90" : "$0";
-          const usdPeriod = "/mo";
+          const usdPeriod = plan.id === "free" ? " one-time test" : "/mo";
           const priceDisplay = isUSD ? usdLabel : plan.price;
           const periodDisplay = isUSD ? usdPeriod : plan.period;
           return (
