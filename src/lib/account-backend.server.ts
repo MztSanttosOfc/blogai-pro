@@ -778,28 +778,59 @@ export async function uploadAvatarForUser(
   }
   const { image } = validation;
 
-  const { data: profile } = await admin
+  const { data: profile, error: profileError } = await admin
     .from("profiles")
     .select("id")
     .eq("id", userId)
     .maybeSingle();
+  if (profileError) {
+    console.error("[avatar] profile lookup failed", {
+      code: profileError.code ?? null,
+      message: profileError.message,
+    });
+    fail(
+      "internal_error",
+      "Não conseguimos salvar sua foto agora. Tente novamente; se repetir, fale com o suporte.",
+      500,
+    );
+  }
   if (!profile) fail("not_found", "Perfil não encontrado.", 404);
 
   const path = `${userId}/avatar-${Date.now()}.${image.ext}`;
   const { error: uploadError } = await admin.storage
     .from("avatars")
     .upload(path, bytes, { upsert: false, contentType: image.mime });
-  if (uploadError) fail("internal_error", "Falha ao enviar a foto.", 500);
+  if (uploadError) {
+    console.error("[avatar] storage upload failed", {
+      name: uploadError.name ?? null,
+      message: uploadError.message,
+      mime: image.mime,
+      size_bytes: bytes.length,
+    });
+    fail(
+      "internal_error",
+      "Não conseguimos salvar sua foto agora. Tente novamente; se repetir, fale com o suporte.",
+      500,
+    );
+  }
 
   const { data: signed, error: signError } = await admin.storage
     .from("avatars")
     .createSignedUrl(path, 60 * 60 * 24 * 365);
   if (signError || !signed?.signedUrl) {
+    console.error("[avatar] signed url failed", {
+      name: signError?.name ?? null,
+      message: signError?.message ?? "missing signed url",
+    });
     await admin.storage
       .from("avatars")
       .remove([path])
       .catch(() => undefined);
-    fail("internal_error", "Falha ao gerar o endereço da foto.", 500);
+    fail(
+      "internal_error",
+      "Não conseguimos salvar sua foto agora. Tente novamente; se repetir, fale com o suporte.",
+      500,
+    );
   }
 
   const { error: updateError } = await admin
@@ -807,11 +838,19 @@ export async function uploadAvatarForUser(
     .update({ avatar_url: signed!.signedUrl, updated_at: new Date().toISOString() })
     .eq("id", userId);
   if (updateError) {
+    console.error("[avatar] profile update failed", {
+      code: updateError.code ?? null,
+      message: updateError.message,
+    });
     await admin.storage
       .from("avatars")
       .remove([path])
       .catch(() => undefined);
-    fail("internal_error", "Falha ao salvar a foto no perfil.", 500);
+    fail(
+      "internal_error",
+      "Não conseguimos salvar sua foto agora. Tente novamente; se repetir, fale com o suporte.",
+      500,
+    );
   }
 
   // Remove avatares antigos do dono (só dentro da pasta dele).
