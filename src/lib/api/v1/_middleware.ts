@@ -265,7 +265,7 @@ export function withAuth(handler: AuthedHandler, options: WithAuthOptions = {}) 
       );
       return response;
     } catch (err) {
-      response = toErrorResponse(err, requestId);
+      response = toErrorResponse(err, requestId, request.headers);
       if (ctx && idemReservation) {
         // Handler falhou: libera a reserva (retry com a mesma chave
         // executa de verdade em vez de replay de erro).
@@ -322,7 +322,7 @@ export function withPublic(handler: PublicHandler) {
       const url = new URL(request.url);
       return await handler({ request, url, requestId });
     } catch (err) {
-      return toErrorResponse(err, requestId);
+      return toErrorResponse(err, requestId, request.headers);
     }
   };
 }

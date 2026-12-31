@@ -8,6 +8,7 @@
  * because it runs without a user session.
  */
 import { getValidBloggerToken, createBloggerPost, markdownToHtml } from "./blogger.server";
+import { createNotification } from "./pro-1-3.server";
 
 interface RunResult {
   processed: number;
@@ -102,6 +103,7 @@ export async function runScheduledPublishing(): Promise<RunResult> {
         .eq("id", row.article_id);
 
       await log("info", `Publicado com sucesso em "${conn.selected_blog_name}": ${post.url}`);
+      await createNotification(row.user_id,{type:"schedule_published",title:"Agendamento publicado",body:title,deepLink:`blogaipro://article/${row.article_id}`,dedupeKey:`schedule:${row.id}:published`});
       result.published += 1;
     } catch (err) {
       const message = err instanceof Error ? err.message : "Erro desconhecido ao publicar.";
@@ -121,6 +123,7 @@ export async function runScheduledPublishing(): Promise<RunResult> {
           ? `Falha definitiva após ${attempts} tentativa(s): ${message}`
           : `Falha na tentativa ${attempts}, será reprocessado: ${message}`,
       );
+      if (giveUp) await createNotification(row.user_id,{type:"schedule_failed",title:"Agendamento falhou",body:"Confira a conexão do Blogger e tente novamente.",deepLink:"blogaipro://tools/agendamentos",dedupeKey:`schedule:${row.id}:failed`});
       result.failed += 1;
     }
   }

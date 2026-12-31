@@ -542,6 +542,9 @@ export async function generateArticleForUser(
         .eq("id", userId);
       if (creditError) {
         console.error("[article-ai:credit-error]", creditError);
+      } else if (newCredits <= 3) {
+        const { createNotification } = await import("./pro-1-3.server");
+        await createNotification(userId,{type:"low_credits",title:"Créditos baixos",body:`Restam ${newCredits} crédito(s).`,deepLink:"blogaipro://tools/assinatura",dedupeKey:`low-credits:${newCredits}:${new Date().toISOString().slice(0,10)}`});
       }
     }
 

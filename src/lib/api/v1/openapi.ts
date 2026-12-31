@@ -78,7 +78,7 @@ export function buildOpenApiDocument(origin: string) {
     openapi: "3.1.0",
     info: {
       title: "BlogAI Pro — API Oficial",
-      version: "1.4.1",
+      version: "1.5.0",
       description:
         "API REST oficial do BlogAI Pro (v1). Base para o Plugin Oficial do WordPress, Aplicativo Web, Android (Capacitor), futura versão iOS e integrações externas. Autenticação via JWT (Supabase) ou API Key (bap_live_...) com escopos de plugin (dashboard/articles/pages/scheduling/clusters/credits/profile/seo). API Key NÃO acessa checkout, gestão de chaves, logs, perfil inteligente nem administração — essas rotas exigem JWT do app. Pagamentos BRL via SyncPay (Pix) e USD via Stripe Checkout.",
       contact: { name: "BlogAI Pro", url: "https://monzart.com.br" },
@@ -966,6 +966,13 @@ export function buildOpenApiDocument(origin: string) {
           responses: { "200": envelopeResponse("{ deleted: true }"), ...commonErrors },
         },
       },
+      "/app-errors": { post: { summary: "Relatório sanitizado de erro do app. Somente JWT.", responses: { "201": envelopeResponse("Registrado"), ...commonErrors } } },
+      "/notifications": { get: { summary: "Centro de notificações. Somente JWT.", responses: { "200": envelopeResponse("Notificações"), ...commonErrors } }, patch: { summary: "Marcar notificações como lidas.", responses: { "200": envelopeResponse("OK"), ...commonErrors } } },
+      "/notifications/devices": { post: { summary: "Registrar aparelho para notificações (hash; push aguarda credencial).", responses: { "200": envelopeResponse("Registrado"), ...commonErrors } }, delete: { summary: "Remover aparelho.", responses: { "200": envelopeResponse("OK"), ...commonErrors } } },
+      "/support/tickets": { get: { summary: "Meus chamados de suporte.", responses: { "200": envelopeResponse("Chamados"), ...commonErrors } }, post: { summary: "Abrir chamado com protocolo.", responses: { "201": envelopeResponse("Chamado"), ...commonErrors } } },
+      "/onboarding": { get: { summary: "Progresso real de primeiros passos.", responses: { "200": envelopeResponse("Progresso"), ...commonErrors } }, patch: { summary: "Pular/concluir onboarding.", responses: { "200": envelopeResponse("Progresso"), ...commonErrors } } },
+      "/admin/app-errors": { get: { summary: "Erros do app (admin).", responses: { "200": envelopeResponse("Erros"), ...commonErrors } }, patch: { summary: "Resolver/ignorar erro (admin).", responses: { "200": envelopeResponse("OK"), ...commonErrors } } },
+      "/admin/support/tickets": { get: { summary: "Chamados de suporte (admin).", responses: { "200": envelopeResponse("Chamados"), ...commonErrors } }, patch: { summary: "Responder chamado (admin).", responses: { "200": envelopeResponse("Chamado"), ...commonErrors } } },
       "/legal/{slug}": {
         get: {
           summary: "Documento legal vigente (privacidade|termos|cookies|licencas). Público.",
