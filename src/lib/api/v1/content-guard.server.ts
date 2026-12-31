@@ -69,9 +69,11 @@ export function mapContentError(err: unknown, fallback: string): ApiError {
             ? "not_found"
             : err.code === "blogger_blog_not_owned"
               ? "forbidden"
-              : err.code === "blogger_state_invalid"
-                ? "validation_error"
-                : "upstream_error";
+              : err.code === "blogger_reconnect_required"
+                ? "blogger_unauthorized"
+                : err.code === "blogger_state_invalid"
+                  ? "validation_error"
+                  : "upstream_error";
     return new ApiError(code, err.message, err.status);
   }
   const msg = err instanceof Error ? err.message : fallback;

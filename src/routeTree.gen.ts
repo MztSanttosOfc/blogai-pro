@@ -92,6 +92,7 @@ import { Route as ApiV1ClustersIdRouteImport } from './routes/api/v1/clusters/$i
 import { Route as ApiV1BloggerStatusRouteImport } from './routes/api/v1/blogger/status'
 import { Route as ApiV1BloggerSelectRouteImport } from './routes/api/v1/blogger/select'
 import { Route as ApiV1BloggerDisconnectRouteImport } from './routes/api/v1/blogger/disconnect'
+import { Route as ApiV1BloggerConnectProviderRouteImport } from './routes/api/v1/blogger/connect-provider'
 import { Route as ApiV1BloggerCallbackRouteImport } from './routes/api/v1/blogger/callback'
 import { Route as ApiV1BloggerBlogsRouteImport } from './routes/api/v1/blogger/blogs'
 import { Route as ApiV1BloggerAuthUrlRouteImport } from './routes/api/v1/blogger/auth-url'
@@ -551,6 +552,12 @@ const ApiV1BloggerDisconnectRoute = ApiV1BloggerDisconnectRouteImport.update({
   path: '/api/v1/blogger/disconnect',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiV1BloggerConnectProviderRoute =
+  ApiV1BloggerConnectProviderRouteImport.update({
+    id: '/api/v1/blogger/connect-provider',
+    path: '/api/v1/blogger/connect-provider',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiV1BloggerCallbackRoute = ApiV1BloggerCallbackRouteImport.update({
   id: '/api/v1/blogger/callback',
   path: '/api/v1/blogger/callback',
@@ -760,6 +767,7 @@ export interface FileRoutesByFullPath {
   '/api/v1/blogger/auth-url': typeof ApiV1BloggerAuthUrlRoute
   '/api/v1/blogger/blogs': typeof ApiV1BloggerBlogsRoute
   '/api/v1/blogger/callback': typeof ApiV1BloggerCallbackRoute
+  '/api/v1/blogger/connect-provider': typeof ApiV1BloggerConnectProviderRoute
   '/api/v1/blogger/disconnect': typeof ApiV1BloggerDisconnectRoute
   '/api/v1/blogger/select': typeof ApiV1BloggerSelectRoute
   '/api/v1/blogger/status': typeof ApiV1BloggerStatusRoute
@@ -870,6 +878,7 @@ export interface FileRoutesByTo {
   '/api/v1/blogger/auth-url': typeof ApiV1BloggerAuthUrlRoute
   '/api/v1/blogger/blogs': typeof ApiV1BloggerBlogsRoute
   '/api/v1/blogger/callback': typeof ApiV1BloggerCallbackRoute
+  '/api/v1/blogger/connect-provider': typeof ApiV1BloggerConnectProviderRoute
   '/api/v1/blogger/disconnect': typeof ApiV1BloggerDisconnectRoute
   '/api/v1/blogger/select': typeof ApiV1BloggerSelectRoute
   '/api/v1/blogger/status': typeof ApiV1BloggerStatusRoute
@@ -982,6 +991,7 @@ export interface FileRoutesById {
   '/api/v1/blogger/auth-url': typeof ApiV1BloggerAuthUrlRoute
   '/api/v1/blogger/blogs': typeof ApiV1BloggerBlogsRoute
   '/api/v1/blogger/callback': typeof ApiV1BloggerCallbackRoute
+  '/api/v1/blogger/connect-provider': typeof ApiV1BloggerConnectProviderRoute
   '/api/v1/blogger/disconnect': typeof ApiV1BloggerDisconnectRoute
   '/api/v1/blogger/select': typeof ApiV1BloggerSelectRoute
   '/api/v1/blogger/status': typeof ApiV1BloggerStatusRoute
@@ -1094,6 +1104,7 @@ export interface FileRouteTypes {
     | '/api/v1/blogger/auth-url'
     | '/api/v1/blogger/blogs'
     | '/api/v1/blogger/callback'
+    | '/api/v1/blogger/connect-provider'
     | '/api/v1/blogger/disconnect'
     | '/api/v1/blogger/select'
     | '/api/v1/blogger/status'
@@ -1204,6 +1215,7 @@ export interface FileRouteTypes {
     | '/api/v1/blogger/auth-url'
     | '/api/v1/blogger/blogs'
     | '/api/v1/blogger/callback'
+    | '/api/v1/blogger/connect-provider'
     | '/api/v1/blogger/disconnect'
     | '/api/v1/blogger/select'
     | '/api/v1/blogger/status'
@@ -1315,6 +1327,7 @@ export interface FileRouteTypes {
     | '/api/v1/blogger/auth-url'
     | '/api/v1/blogger/blogs'
     | '/api/v1/blogger/callback'
+    | '/api/v1/blogger/connect-provider'
     | '/api/v1/blogger/disconnect'
     | '/api/v1/blogger/select'
     | '/api/v1/blogger/status'
@@ -1396,6 +1409,7 @@ export interface RootRouteChildren {
   ApiV1BloggerAuthUrlRoute: typeof ApiV1BloggerAuthUrlRoute
   ApiV1BloggerBlogsRoute: typeof ApiV1BloggerBlogsRoute
   ApiV1BloggerCallbackRoute: typeof ApiV1BloggerCallbackRoute
+  ApiV1BloggerConnectProviderRoute: typeof ApiV1BloggerConnectProviderRoute
   ApiV1BloggerDisconnectRoute: typeof ApiV1BloggerDisconnectRoute
   ApiV1BloggerSelectRoute: typeof ApiV1BloggerSelectRoute
   ApiV1BloggerStatusRoute: typeof ApiV1BloggerStatusRoute
@@ -2017,6 +2031,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiV1BloggerDisconnectRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v1/blogger/connect-provider': {
+      id: '/api/v1/blogger/connect-provider'
+      path: '/api/v1/blogger/connect-provider'
+      fullPath: '/api/v1/blogger/connect-provider'
+      preLoaderRoute: typeof ApiV1BloggerConnectProviderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/v1/blogger/callback': {
       id: '/api/v1/blogger/callback'
       path: '/api/v1/blogger/callback'
@@ -2369,6 +2390,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiV1BloggerAuthUrlRoute: ApiV1BloggerAuthUrlRoute,
   ApiV1BloggerBlogsRoute: ApiV1BloggerBlogsRoute,
   ApiV1BloggerCallbackRoute: ApiV1BloggerCallbackRoute,
+  ApiV1BloggerConnectProviderRoute: ApiV1BloggerConnectProviderRoute,
   ApiV1BloggerDisconnectRoute: ApiV1BloggerDisconnectRoute,
   ApiV1BloggerSelectRoute: ApiV1BloggerSelectRoute,
   ApiV1BloggerStatusRoute: ApiV1BloggerStatusRoute,

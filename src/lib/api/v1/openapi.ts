@@ -78,7 +78,7 @@ export function buildOpenApiDocument(origin: string) {
     openapi: "3.1.0",
     info: {
       title: "BlogAI Pro — API Oficial",
-      version: "1.4.0",
+      version: "1.4.1",
       description:
         "API REST oficial do BlogAI Pro (v1). Base para o Plugin Oficial do WordPress, Aplicativo Web, Android (Capacitor), futura versão iOS e integrações externas. Autenticação via JWT (Supabase) ou API Key (bap_live_...) com escopos de plugin (dashboard/articles/pages/scheduling/clusters/credits/profile/seo). API Key NÃO acessa checkout, gestão de chaves, logs, perfil inteligente nem administração — essas rotas exigem JWT do app. Pagamentos BRL via SyncPay (Pix) e USD via Stripe Checkout.",
       contact: { name: "BlogAI Pro", url: "https://monzart.com.br" },
@@ -429,6 +429,31 @@ export function buildOpenApiDocument(origin: string) {
             },
           },
           responses: { "200": envelopeResponse("{ url, expires_at }"), ...commonErrors },
+        },
+      },
+      "/blogger/connect-provider": {
+        post: {
+          summary:
+            "Conecta Blogger com provider_token do Supabase Auth Google (validado no servidor). Somente JWT.",
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  required: ["provider_token"],
+                  properties: {
+                    provider_token: { type: "string" },
+                    provider_refresh_token: { type: ["string", "null"] },
+                  },
+                },
+              },
+            },
+          },
+          responses: {
+            "200": envelopeResponse("{ connected, google_email, blogs, selected_blog_id }"),
+            ...commonErrors,
+          },
         },
       },
       "/blogger/blogs": {

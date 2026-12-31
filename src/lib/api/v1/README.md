@@ -39,7 +39,8 @@ Todos `jwtOnly` (API Key do plugin recebe 403), envelope padrão e
 
 | Método | Rota | Descrição |
 | --- | --- | --- |
-| POST | `/api/v1/blogger/auth-url` | Consentimento Google, state assinado uso único |
+| POST | `/api/v1/blogger/connect-provider` | Conecta com provider_token do Supabase Auth Google (validado no servidor) |
+| POST | `/api/v1/blogger/auth-url` | Consentimento Google direto legado, state assinado uso único |
 | POST | `/api/v1/blogger/callback` | Conclui OAuth assinado (público, state é a autorização) |
 | GET | `/api/v1/blogger/blogs` | Blogs da conta conectada |
 | POST | `/api/v1/blogger/select` | Seleciona blog (valida posse) |
