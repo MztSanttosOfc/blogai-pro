@@ -28,6 +28,11 @@ import { Route as LegalTermosRouteImport } from './routes/legal.termos'
 import { Route as LegalSobreRouteImport } from './routes/legal.sobre'
 import { Route as LegalPrivacidadeRouteImport } from './routes/legal.privacidade'
 import { Route as LegalCookiesRouteImport } from './routes/legal.cookies'
+import { Route as IconsMaskable512DotpngRouteImport } from './routes/icons/maskable-512[.]png'
+import { Route as IconsIcon512DotpngRouteImport } from './routes/icons/icon-512[.]png'
+import { Route as IconsIcon192DotpngRouteImport } from './routes/icons/icon-192[.]png'
+import { Route as IconsFavicon32DotpngRouteImport } from './routes/icons/favicon-32[.]png'
+import { Route as IconsAppleTouchIconDotpngRouteImport } from './routes/icons/apple-touch-icon[.]png'
 import { Route as DownloadsBlogaiProDotzipRouteImport } from './routes/downloads/blogai-pro[.]zip'
 import { Route as BloggerCallbackRouteImport } from './routes/blogger.callback'
 import { Route as AuthenticatedVerificarBlogRouteImport } from './routes/_authenticated/verificar-blog'
@@ -224,6 +229,32 @@ const LegalCookiesRoute = LegalCookiesRouteImport.update({
   path: '/cookies',
   getParentRoute: () => LegalRoute,
 } as any)
+const IconsMaskable512DotpngRoute = IconsMaskable512DotpngRouteImport.update({
+  id: '/icons/maskable-512.png',
+  path: '/icons/maskable-512.png',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IconsIcon512DotpngRoute = IconsIcon512DotpngRouteImport.update({
+  id: '/icons/icon-512.png',
+  path: '/icons/icon-512.png',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IconsIcon192DotpngRoute = IconsIcon192DotpngRouteImport.update({
+  id: '/icons/icon-192.png',
+  path: '/icons/icon-192.png',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IconsFavicon32DotpngRoute = IconsFavicon32DotpngRouteImport.update({
+  id: '/icons/favicon-32.png',
+  path: '/icons/favicon-32.png',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IconsAppleTouchIconDotpngRoute =
+  IconsAppleTouchIconDotpngRouteImport.update({
+    id: '/icons/apple-touch-icon.png',
+    path: '/icons/apple-touch-icon.png',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const DownloadsBlogaiProDotzipRoute =
   DownloadsBlogaiProDotzipRouteImport.update({
     id: '/downloads/blogai-pro.zip',
@@ -786,6 +817,11 @@ export interface FileRoutesByFullPath {
   '/verificar-blog': typeof AuthenticatedVerificarBlogRoute
   '/blogger/callback': typeof BloggerCallbackRoute
   '/downloads/blogai-pro.zip': typeof DownloadsBlogaiProDotzipRoute
+  '/icons/apple-touch-icon.png': typeof IconsAppleTouchIconDotpngRoute
+  '/icons/favicon-32.png': typeof IconsFavicon32DotpngRoute
+  '/icons/icon-192.png': typeof IconsIcon192DotpngRoute
+  '/icons/icon-512.png': typeof IconsIcon512DotpngRoute
+  '/icons/maskable-512.png': typeof IconsMaskable512DotpngRoute
   '/legal/cookies': typeof LegalCookiesRoute
   '/legal/privacidade': typeof LegalPrivacidadeRoute
   '/legal/sobre': typeof LegalSobreRoute
@@ -904,6 +940,11 @@ export interface FileRoutesByTo {
   '/verificar-blog': typeof AuthenticatedVerificarBlogRoute
   '/blogger/callback': typeof BloggerCallbackRoute
   '/downloads/blogai-pro.zip': typeof DownloadsBlogaiProDotzipRoute
+  '/icons/apple-touch-icon.png': typeof IconsAppleTouchIconDotpngRoute
+  '/icons/favicon-32.png': typeof IconsFavicon32DotpngRoute
+  '/icons/icon-192.png': typeof IconsIcon192DotpngRoute
+  '/icons/icon-512.png': typeof IconsIcon512DotpngRoute
+  '/icons/maskable-512.png': typeof IconsMaskable512DotpngRoute
   '/legal/cookies': typeof LegalCookiesRoute
   '/legal/privacidade': typeof LegalPrivacidadeRoute
   '/legal/sobre': typeof LegalSobreRoute
@@ -1024,6 +1065,11 @@ export interface FileRoutesById {
   '/_authenticated/verificar-blog': typeof AuthenticatedVerificarBlogRoute
   '/blogger/callback': typeof BloggerCallbackRoute
   '/downloads/blogai-pro.zip': typeof DownloadsBlogaiProDotzipRoute
+  '/icons/apple-touch-icon.png': typeof IconsAppleTouchIconDotpngRoute
+  '/icons/favicon-32.png': typeof IconsFavicon32DotpngRoute
+  '/icons/icon-192.png': typeof IconsIcon192DotpngRoute
+  '/icons/icon-512.png': typeof IconsIcon512DotpngRoute
+  '/icons/maskable-512.png': typeof IconsMaskable512DotpngRoute
   '/legal/cookies': typeof LegalCookiesRoute
   '/legal/privacidade': typeof LegalPrivacidadeRoute
   '/legal/sobre': typeof LegalSobreRoute
@@ -1144,6 +1190,11 @@ export interface FileRouteTypes {
     | '/verificar-blog'
     | '/blogger/callback'
     | '/downloads/blogai-pro.zip'
+    | '/icons/apple-touch-icon.png'
+    | '/icons/favicon-32.png'
+    | '/icons/icon-192.png'
+    | '/icons/icon-512.png'
+    | '/icons/maskable-512.png'
     | '/legal/cookies'
     | '/legal/privacidade'
     | '/legal/sobre'
@@ -1262,6 +1313,11 @@ export interface FileRouteTypes {
     | '/verificar-blog'
     | '/blogger/callback'
     | '/downloads/blogai-pro.zip'
+    | '/icons/apple-touch-icon.png'
+    | '/icons/favicon-32.png'
+    | '/icons/icon-192.png'
+    | '/icons/icon-512.png'
+    | '/icons/maskable-512.png'
     | '/legal/cookies'
     | '/legal/privacidade'
     | '/legal/sobre'
@@ -1381,6 +1437,11 @@ export interface FileRouteTypes {
     | '/_authenticated/verificar-blog'
     | '/blogger/callback'
     | '/downloads/blogai-pro.zip'
+    | '/icons/apple-touch-icon.png'
+    | '/icons/favicon-32.png'
+    | '/icons/icon-192.png'
+    | '/icons/icon-512.png'
+    | '/icons/maskable-512.png'
     | '/legal/cookies'
     | '/legal/privacidade'
     | '/legal/sobre'
@@ -1476,6 +1537,11 @@ export interface RootRouteChildren {
   SuporteRoute: typeof SuporteRoute
   BloggerCallbackRoute: typeof BloggerCallbackRoute
   DownloadsBlogaiProDotzipRoute: typeof DownloadsBlogaiProDotzipRoute
+  IconsAppleTouchIconDotpngRoute: typeof IconsAppleTouchIconDotpngRoute
+  IconsFavicon32DotpngRoute: typeof IconsFavicon32DotpngRoute
+  IconsIcon192DotpngRoute: typeof IconsIcon192DotpngRoute
+  IconsIcon512DotpngRoute: typeof IconsIcon512DotpngRoute
+  IconsMaskable512DotpngRoute: typeof IconsMaskable512DotpngRoute
   ApiPublicAnalyticsRoute: typeof ApiPublicAnalyticsRoute
   ApiPublicLikesRoute: typeof ApiPublicLikesRoute
   ApiV1AccountRoute: typeof ApiV1AccountRoute
@@ -1676,6 +1742,41 @@ declare module '@tanstack/react-router' {
       fullPath: '/legal/cookies'
       preLoaderRoute: typeof LegalCookiesRouteImport
       parentRoute: typeof LegalRoute
+    }
+    '/icons/maskable-512.png': {
+      id: '/icons/maskable-512.png'
+      path: '/icons/maskable-512.png'
+      fullPath: '/icons/maskable-512.png'
+      preLoaderRoute: typeof IconsMaskable512DotpngRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/icons/icon-512.png': {
+      id: '/icons/icon-512.png'
+      path: '/icons/icon-512.png'
+      fullPath: '/icons/icon-512.png'
+      preLoaderRoute: typeof IconsIcon512DotpngRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/icons/icon-192.png': {
+      id: '/icons/icon-192.png'
+      path: '/icons/icon-192.png'
+      fullPath: '/icons/icon-192.png'
+      preLoaderRoute: typeof IconsIcon192DotpngRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/icons/favicon-32.png': {
+      id: '/icons/favicon-32.png'
+      path: '/icons/favicon-32.png'
+      fullPath: '/icons/favicon-32.png'
+      preLoaderRoute: typeof IconsFavicon32DotpngRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/icons/apple-touch-icon.png': {
+      id: '/icons/apple-touch-icon.png'
+      path: '/icons/apple-touch-icon.png'
+      fullPath: '/icons/apple-touch-icon.png'
+      preLoaderRoute: typeof IconsAppleTouchIconDotpngRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/downloads/blogai-pro.zip': {
       id: '/downloads/blogai-pro.zip'
@@ -2512,6 +2613,11 @@ const rootRouteChildren: RootRouteChildren = {
   SuporteRoute: SuporteRoute,
   BloggerCallbackRoute: BloggerCallbackRoute,
   DownloadsBlogaiProDotzipRoute: DownloadsBlogaiProDotzipRoute,
+  IconsAppleTouchIconDotpngRoute: IconsAppleTouchIconDotpngRoute,
+  IconsFavicon32DotpngRoute: IconsFavicon32DotpngRoute,
+  IconsIcon192DotpngRoute: IconsIcon192DotpngRoute,
+  IconsIcon512DotpngRoute: IconsIcon512DotpngRoute,
+  IconsMaskable512DotpngRoute: IconsMaskable512DotpngRoute,
   ApiPublicAnalyticsRoute: ApiPublicAnalyticsRoute,
   ApiPublicLikesRoute: ApiPublicLikesRoute,
   ApiV1AccountRoute: ApiV1AccountRoute,

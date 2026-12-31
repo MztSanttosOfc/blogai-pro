@@ -1,0 +1,90 @@
+{
+  "background_color": "#0f0a1f",
+  "categories": [
+    "productivity",
+    "business",
+    "education"
+  ],
+  "description": "Crie, otimize, organize e publique artigos para Blogger e WordPress com inteligência artificial.",
+  "dir": "ltr",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "/icons/icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "/icons/icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "/icons/maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "id": "/",
+  "lang": "pt-BR",
+  "name": "BlogAI Pro",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "screenshots": [
+    {
+      "src": "/prova-real-painel.webp",
+      "sizes": "640x906",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Painel do BlogAI Pro"
+    },
+    {
+      "src": "/prova-real-gerador.webp",
+      "sizes": "640x906",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Gerador de artigos com IA"
+    },
+    {
+      "src": "/prova-real-biblioteca.webp",
+      "sizes": "640x906",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Biblioteca de conteúdos"
+    }
+  ],
+  "short_name": "BlogAI Pro",
+  "shortcuts": [
+    {
+      "description": "Abrir o gerador de artigos",
+      "icons": [
+        {
+          "sizes": "192x192",
+          "src": "/icons/icon-192.png",
+          "type": "image/png"
+        }
+      ],
+      "name": "Gerar artigo",
+      "short_name": "Gerar",
+      "url": "/generate?source=pwa-shortcut"
+    },
+    {
+      "description": "Abrir a biblioteca de conteúdos",
+      "icons": [
+        {
+          "sizes": "192x192",
+          "src": "/icons/icon-192.png",
+          "type": "image/png"
+        }
+      ],
+      "name": "Biblioteca",
+      "short_name": "Biblioteca",
+      "url": "/library?source=pwa-shortcut"
+    }
+  ],
+  "start_url": "/?source=pwa",
+  "theme_color": "#6d28d9"
+}
