@@ -92,7 +92,7 @@ export async function analyzeTopicForUser(data: AnalyzeTopicInput): Promise<Topi
   // Inteligente/Automático não morrer numa falha passageira da IA.
   let obj: Record<string, unknown> | null = null;
   let lastError: Error | null = null;
-  for (let attempt = 0; attempt < 3 && !obj; attempt++) {
+  for (let attempt = 0; attempt < 2 && !obj; attempt++) {
     if (attempt > 0) await new Promise((r) => setTimeout(r, 1500 * attempt));
     try {
       const response = await fetch(GEMINI_CHAT_COMPLETIONS_URL, {
@@ -107,11 +107,12 @@ export async function analyzeTopicForUser(data: AnalyzeTopicInput): Promise<Topi
             { role: "system", content: systemPrompt },
             { role: "user", content: userPrompt },
           ],
-          max_tokens: 2500,
+          max_tokens: 6000,
+          reasoning_effort: "low",
           temperature: 0.6,
           response_format: { type: "json_object" },
         }),
-        signal: AbortSignal.timeout(45000),
+        signal: AbortSignal.timeout(60000),
       });
       if (response.status === 402) {
         throw new Error(
