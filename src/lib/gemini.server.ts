@@ -37,12 +37,16 @@ export function geminiTextModel(): string {
 
 /**
  * Cadeia de modelos de texto para erro transitório do provedor.
- * A cota gratuita do Gemini é por modelo (ex.: 5 req/min no
- * gemini-3.6-flash, visto em 01/01/2027) e o modelo principal também
- * responde 503 em pico de demanda. Tentar o próximo modelo da cadeia
- * usa outra cota e resolve sem o usuário repetir o toque. Nunca chamar
- * dois modelos em paralelo para a mesma resposta: isso queima a cota
- * em dobro e piora o limite.
+ * A cota gratuita do Gemini é por modelo e o modelo principal também
+ * responde 503 em pico de demanda. Em 01/01/2027 o log de produção
+ * mostrou a cota diária do gemini-3.6-flash esgotada (20/dia no
+ * gratuito) e os reservas gemini-2.5-* respondendo 404, porque não
+ * estão mais disponíveis para usuários novos; o próprio Google
+ * indicou o gemini-3.5-flash-lite. Os Flash-Lite atuais têm cota
+ * diária bem maior, então são os reservas certos. Tentar o próximo
+ * modelo da cadeia usa outra cota e resolve sem o usuário repetir o
+ * toque. Nunca chamar dois modelos em paralelo para a mesma
+ * resposta: isso queima a cota em dobro e piora o limite.
  */
 export function geminiTextModelChain(): string[] {
   const configured = process.env.GEMINI_TEXT_MODELS?.split(",")
@@ -50,7 +54,12 @@ export function geminiTextModelChain(): string[] {
     .filter(Boolean);
   const chain = configured?.length
     ? configured
-    : [geminiTextModel(), "gemini-2.5-flash-lite", "gemini-2.5-flash"];
+    : [
+        geminiTextModel(),
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite",
+        "gemini-3.8-flash",
+      ];
   return [...new Set(chain)];
 }
 
