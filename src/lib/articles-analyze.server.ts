@@ -70,76 +70,103 @@ export async function analyzeTopicForUser(data: AnalyzeTopicInput): Promise<Topi
     `Retorne EXATAMENTE este JSON:\n` +
     `{\n` +
     `  "mainKeyword": "palavra-chave principal ideal",\n` +
-    `  "secondaryKeywords": ["5 a 8 palavras-chave secundárias/relacionadas"],\n` +
+    `  "secondaryKeywords": ["exatamente 5 palavras-chave secundárias"],\n` +
     `  "searchIntent": "tipo (informacional|comercial|transacional|navegacional) + explicação muito curta, no máximo 150 caracteres",\n` +
-    `  "audience": "descrição do público-alvo",\n` +
+    `  "audience": "público-alvo em até 80 caracteres",\n` +
     `  "tone": "um tom recomendado",\n` +
-    `  "structure": ["6 a 9 títulos H2 sugeridos para o artigo"],\n` +
+    `  "structure": ["exatamente 6 títulos H2 curtos"],\n` +
     `  "recommendedWordCount": 1200,\n` +
     `  "metaDescription": "meta descrição persuasiva (máx 155 caracteres)",\n` +
-    `  "tags": ["5 a 8 tags"],\n` +
-    `  "faq": ["4 a 6 perguntas frequentes"],\n` +
+    `  "tags": ["exatamente 5 tags"],\n` +
+    `  "faq": ["exatamente 4 perguntas frequentes curtas"],\n` +
     `  "category": "categoria recomendada",\n` +
     `  "slug": "slug-sugerido-em-minusculas",\n` +
     `  "titleSuggestion": "título otimizado (máx 60 caracteres)",\n` +
     `  "competition": "Baixa|Média|Alta",\n` +
     `  "trafficPotential": "Baixo|Médio|Alto",\n` +
-    `  "strategy": "estratégia recomendada de ranqueamento em 1-3 frases"\n` +
+    `  "strategy": "estratégia em 1 frase curta"\n` +
     `}`;
 
-  // Análise com tentativas: timeout por tentativa e retry em erro
-  // transitório (rede, 429, 5xx, resposta vazia/inválida) para o modo
-  // Inteligente/Automático não morrer numa falha passageira da IA.
+  // Análise rápida e consistente: saída enxuta (max_tokens baixo) e
+  // requisições em paralelo com hedge — se a primeira não responder em
+  // 18s, uma segunda sai e vale a que terminar primeiro. Prazo total de
+  // 55s, bem abaixo do timeout de 120s do app, para o usuário nunca
+  // esperar mais de 1 minuto por um erro. Retry sequencial após timeout
+  // só somava espera (foi o defeito visto em 01/01/2027).
+  const deadline = Date.now() + 55_000;
+  const runAttempt = async (label: string): Promise<Record<string, unknown>> => {
+    const remaining = deadline - Date.now();
+    if (remaining <= 0) throw new Error("Falha ao analisar o tema. Tente novamente.");
+    const response = await fetch(GEMINI_CHAT_COMPLETIONS_URL, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model: geminiTextModel(),
+        messages: [
+          { role: "system", content: systemPrompt },
+          { role: "user", content: userPrompt },
+        ],
+        max_tokens: 1800,
+        reasoning_effort: "low",
+        temperature: 0.4,
+        response_format: { type: "json_object" },
+      }),
+      signal: AbortSignal.timeout(remaining),
+    });
+    if (response.status === 402) {
+      throw new Error(
+        "Limite ou créditos da API do Gemini esgotados. Verifique a conta do Google AI Studio.",
+      );
+    }
+    if (!response.ok) {
+      const errText = await response.text().catch(() => "");
+      console.error("[topic-ai:gemini-error]", { status: response.status, errText, label });
+      throw new Error(
+        response.status === 429
+          ? "Limite de requisições atingido. Tente novamente em instantes."
+          : "Falha ao analisar o tema. Tente novamente.",
+      );
+    }
+    const completion = (await response.json()) as {
+      choices?: { message?: { content?: string } }[];
+    };
+    const raw: string = completion?.choices?.[0]?.message?.content ?? "";
+    if (!raw.trim()) throw new Error("A IA não retornou a análise. Tente novamente.");
+    return parseJsonObject(raw);
+  };
+
   let obj: Record<string, unknown> | null = null;
   let lastError: Error | null = null;
-  for (let attempt = 0; attempt < 2 && !obj; attempt++) {
-    if (attempt > 0) await new Promise((r) => setTimeout(r, 1500 * attempt));
-    try {
-      const response = await fetch(GEMINI_CHAT_COMPLETIONS_URL, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          model: geminiTextModel(),
-          messages: [
-            { role: "system", content: systemPrompt },
-            { role: "user", content: userPrompt },
-          ],
-          max_tokens: 6000,
-          reasoning_effort: "low",
-          temperature: 0.6,
-          response_format: { type: "json_object" },
-        }),
-        signal: AbortSignal.timeout(60000),
-      });
-      if (response.status === 402) {
-        throw new Error(
-          "Limite ou créditos da API do Gemini esgotados. Verifique a conta do Google AI Studio.",
-        );
+  const first = runAttempt("primeira");
+  const hedged = new Promise<Record<string, unknown>>((resolve, reject) => {
+    let settled = false;
+    first.then(
+      (v) => { settled = true; resolve(v); },
+      (err) => {
+        if (settled) return;
+        // Erro rápido (não timeout): tenta de novo já, dentro do prazo.
+        if (Date.now() < deadline - 5_000) runAttempt("retry").then(resolve, reject);
+        else reject(err);
+      },
+    );
+    setTimeout(() => {
+      if (!settled && Date.now() < deadline - 5_000) {
+        runAttempt("hedge").then(resolve, () => {});
       }
-      if (!response.ok) {
-        const errText = await response.text().catch(() => "");
-        console.error("[topic-ai:gemini-error]", { status: response.status, errText, attempt });
-        throw new Error(
-          response.status === 429
-            ? "Limite de requisições atingido. Tente novamente em instantes."
-            : "Falha ao analisar o tema. Tente novamente.",
-        );
-      }
-      const completion = (await response.json()) as {
-        choices?: { message?: { content?: string } }[];
-      };
-      const raw: string = completion?.choices?.[0]?.message?.content ?? "";
-      if (!raw.trim()) throw new Error("A IA não retornou a análise. Tente novamente.");
-      obj = parseJsonObject(raw);
-    } catch (err) {
-      lastError =
-        err instanceof Error ? err : new Error("Falha ao analisar o tema. Tente novamente.");
-      console.error("[topic-ai:attempt-error]", { attempt, message: lastError.message });
-      if (lastError.message.includes("créditos da API do Gemini")) throw lastError;
-    }
+    }, 18_000);
+    setTimeout(() => {
+      if (!settled) reject(new Error("Falha ao analisar o tema. Tente novamente."));
+    }, 55_000);
+  });
+  try {
+    obj = await hedged;
+  } catch (err) {
+    lastError = err instanceof Error ? err : new Error("Falha ao analisar o tema. Tente novamente.");
+    console.error("[topic-ai:failed]", { message: lastError.message });
+    if (lastError.message.includes("créditos da API do Gemini")) throw lastError;
   }
   if (!obj) throw lastError ?? new Error("Falha ao analisar o tema. Tente novamente.");
 
