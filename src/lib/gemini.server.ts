@@ -35,6 +35,25 @@ export function geminiTextModel(): string {
   return process.env.GEMINI_TEXT_MODEL?.trim() || "gemini-3.8-flash";
 }
 
+/**
+ * Cadeia de modelos de texto para erro transitório do provedor.
+ * A cota gratuita do Gemini é por modelo (ex.: 5 req/min no
+ * gemini-3.6-flash, visto em 01/01/2027) e o modelo principal também
+ * responde 503 em pico de demanda. Tentar o próximo modelo da cadeia
+ * usa outra cota e resolve sem o usuário repetir o toque. Nunca chamar
+ * dois modelos em paralelo para a mesma resposta: isso queima a cota
+ * em dobro e piora o limite.
+ */
+export function geminiTextModelChain(): string[] {
+  const configured = process.env.GEMINI_TEXT_MODELS?.split(",")
+    .map((m) => m.trim())
+    .filter(Boolean);
+  const chain = configured?.length
+    ? configured
+    : [geminiTextModel(), "gemini-2.5-flash-lite", "gemini-2.5-flash"];
+  return [...new Set(chain)];
+}
+
 export function geminiImageModel(): string {
   return process.env.GEMINI_IMAGE_MODEL?.trim() || "gemini-nano-banana-2.1";
 }
