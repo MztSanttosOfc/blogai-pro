@@ -1,7 +1,7 @@
 import { z } from "zod";
 import {
   GEMINI_CHAT_COMPLETIONS_URL,
-  geminiTextModel,
+  geminiTextModelChain,
   getGeminiApiKey,
 } from "./gemini.server";
 
@@ -389,7 +389,10 @@ export async function generateArticleForUser(
     // Scale token budget with requested length so large articles are not cut.
     const maxTokens = Math.min(24000, Math.max(4000, Math.round(data.wordCount * 6) + 2000));
 
-    // Até 3 tentativas em erro transitório da IA (rede, 429, 5xx).
+    // Até 3 tentativas em erro transitório da IA (rede, 429, 5xx),
+    // trocando de modelo a cada tentativa: a cota gratuita é por
+    // modelo, então repetir no mesmo modelo só bate no mesmo limite.
+    const modelChain = geminiTextModelChain();
     let response: Response | null = null;
     let lastStatus = 0;
     for (let attempt = 0; attempt < 3; attempt++) {
@@ -402,7 +405,7 @@ export async function generateArticleForUser(
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            model: geminiTextModel(),
+            model: modelChain[Math.min(attempt, modelChain.length - 1)],
             messages: [
               { role: "system", content: systemPrompt },
               { role: "user", content: userPrompt },
@@ -420,7 +423,7 @@ export async function generateArticleForUser(
       if (response.ok) break;
       lastStatus = response.status;
       const errText = await response.text().catch(() => "");
-      console.error("[article-ai:gemini-error]", { status: response.status, errText, attempt });
+      console.error("[article-ai:gemini-error]", { status: response.status, errText, attempt, model: modelChain[Math.min(attempt, modelChain.length - 1)] });
       if (response.status === 402) {
         throw new Error("Limite ou créditos da API do Gemini esgotados. Verifique a conta do Google AI Studio.");
       }

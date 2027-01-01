@@ -1,7 +1,11 @@
 // Núcleo da análise automática de tema (Inteligente/Automático).
 // Fonte única para a web (articles.functions.ts) e a API v1 do app.
 import { z } from "zod";
-import { GEMINI_CHAT_COMPLETIONS_URL, geminiTextModel, getGeminiApiKey } from "./gemini.server";
+import {
+  GEMINI_CHAT_COMPLETIONS_URL,
+  geminiTextModelChain,
+  getGeminiApiKey,
+} from "./gemini.server";
 
 export const AnalyzeInput = z.object({
   topic: z.string().trim().min(2).max(120),
@@ -53,6 +57,9 @@ const asStrArr = (v: unknown): string[] =>
  */
 export type AnalyzeTopicInput = z.infer<typeof AnalyzeInput>;
 
+// Mesmo tema repetido em seguida não gasta cota da IA de novo.
+const analysisCache = new Map<string, { value: TopicAnalysis; expiresAt: number }>();
+
 /** Núcleo da análise (web + API v1). Sem crédito; chave de IA só no servidor. */
 export async function analyzeTopicForUser(data: AnalyzeTopicInput): Promise<TopicAnalysis> {
   const apiKey = getGeminiApiKey();
@@ -87,88 +94,87 @@ export async function analyzeTopicForUser(data: AnalyzeTopicInput): Promise<Topi
     `  "strategy": "estratégia em 1 frase curta"\n` +
     `}`;
 
-  // Análise rápida e consistente: saída enxuta (max_tokens baixo) e
-  // requisições em paralelo com hedge — se a primeira não responder em
-  // 18s, uma segunda sai e vale a que terminar primeiro. Prazo total de
-  // 55s, bem abaixo do timeout de 120s do app, para o usuário nunca
-  // esperar mais de 1 minuto por um erro. Retry sequencial após timeout
-  // só somava espera (foi o defeito visto em 01/01/2027).
-  const deadline = Date.now() + 55_000;
-  const runAttempt = async (label: string): Promise<Record<string, unknown>> => {
-    const remaining = deadline - Date.now();
-    if (remaining <= 0) throw new Error("Falha ao analisar o tema. Tente novamente.");
-    const response = await fetch(GEMINI_CHAT_COMPLETIONS_URL, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: geminiTextModel(),
-        messages: [
-          { role: "system", content: systemPrompt },
-          { role: "user", content: userPrompt },
-        ],
-        max_tokens: 1800,
-        reasoning_effort: "low",
-        temperature: 0.4,
-        response_format: { type: "json_object" },
-      }),
-      signal: AbortSignal.timeout(remaining),
-    });
-    if (response.status === 402) {
-      throw new Error(
-        "Limite ou créditos da API do Gemini esgotados. Verifique a conta do Google AI Studio.",
-      );
-    }
-    if (!response.ok) {
-      const errText = await response.text().catch(() => "");
-      console.error("[topic-ai:gemini-error]", { status: response.status, errText, label });
-      throw new Error(
-        response.status === 429
-          ? "Limite de requisições atingido. Tente novamente em instantes."
-          : "Falha ao analisar o tema. Tente novamente.",
-      );
-    }
-    const completion = (await response.json()) as {
-      choices?: { message?: { content?: string } }[];
-    };
-    const raw: string = completion?.choices?.[0]?.message?.content ?? "";
-    if (!raw.trim()) throw new Error("A IA não retornou a análise. Tente novamente.");
-    return parseJsonObject(raw);
-  };
+  // Uma chamada por vez, modelos em cadeia. O hedge paralelo anterior
+  // queimava a cota gratuita em dobro (5 req/min por modelo) e o modelo
+  // principal responde 503 em pico de demanda — foi a falha de
+  // 01/01/2027. Em 429/503/404, o próximo modelo usa outra cota.
+  // Prazo total de 95s, abaixo do timeout de 120s do app.
+  const cacheKey = `${data.topic.toLowerCase()}|${data.language}|${data.country || "Brasil"}`;
+  const cached = analysisCache.get(cacheKey);
+  if (cached && cached.expiresAt > Date.now()) return cached.value;
 
+  const deadline = Date.now() + 95_000;
   let obj: Record<string, unknown> | null = null;
   let lastError: Error | null = null;
-  const first = runAttempt("primeira");
-  const hedged = new Promise<Record<string, unknown>>((resolve, reject) => {
-    let settled = false;
-    first.then(
-      (v) => { settled = true; resolve(v); },
-      (err) => {
-        if (settled) return;
-        // Erro rápido (não timeout): tenta de novo já, dentro do prazo.
-        if (Date.now() < deadline - 5_000) runAttempt("retry").then(resolve, reject);
-        else reject(err);
-      },
-    );
-    setTimeout(() => {
-      if (!settled && Date.now() < deadline - 5_000) {
-        runAttempt("hedge").then(resolve, () => {});
+  let sawRateLimit = false;
+
+  for (const model of geminiTextModelChain()) {
+    const remaining = deadline - Date.now();
+    if (remaining < 8_000) break;
+    try {
+      const response = await fetch(GEMINI_CHAT_COMPLETIONS_URL, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          model,
+          messages: [
+            { role: "system", content: systemPrompt },
+            { role: "user", content: userPrompt },
+          ],
+          max_tokens: 1800,
+          reasoning_effort: "low",
+          temperature: 0.4,
+          response_format: { type: "json_object" },
+        }),
+        signal: AbortSignal.timeout(Math.min(40_000, remaining)),
+      });
+      if (response.status === 402) {
+        throw new Error(
+          "Limite ou créditos da API do Gemini esgotados. Verifique a conta do Google AI Studio.",
+        );
       }
-    }, 18_000);
-    setTimeout(() => {
-      if (!settled) reject(new Error("Falha ao analisar o tema. Tente novamente."));
-    }, 55_000);
-  });
-  try {
-    obj = await hedged;
-  } catch (err) {
-    lastError = err instanceof Error ? err : new Error("Falha ao analisar o tema. Tente novamente.");
-    console.error("[topic-ai:failed]", { message: lastError.message });
-    if (lastError.message.includes("créditos da API do Gemini")) throw lastError;
+      if (!response.ok) {
+        const errText = await response.text().catch(() => "");
+        console.error("[topic-ai:gemini-error]", { status: response.status, model, errText });
+        if (response.status === 429) sawRateLimit = true;
+        lastError = new Error(
+          response.status === 429
+            ? "Limite de requisições atingido. Tente novamente em instantes."
+            : "Falha ao analisar o tema. Tente novamente.",
+        );
+        // 429/503/404: próximo modelo da cadeia. Outro erro: idem,
+        // porque modelo reserva pode aceitar o que o principal recusou.
+        continue;
+      }
+      const completion = (await response.json()) as {
+        choices?: { message?: { content?: string } }[];
+      };
+      const raw: string = completion?.choices?.[0]?.message?.content ?? "";
+      if (!raw.trim()) {
+        lastError = new Error("A IA não retornou a análise. Tente novamente.");
+        continue;
+      }
+      obj = parseJsonObject(raw);
+      break;
+    } catch (err) {
+      if (err instanceof Error && err.message.includes("créditos da API do Gemini")) throw err;
+      console.error("[topic-ai:attempt-failed]", {
+        model,
+        message: err instanceof Error ? err.message : String(err),
+      });
+      lastError =
+        err instanceof Error && err.message.startsWith("A IA")
+          ? err
+          : new Error("Falha ao analisar o tema. Tente novamente.");
+    }
   }
-  if (!obj) throw lastError ?? new Error("Falha ao analisar o tema. Tente novamente.");
+  if (!obj) {
+    console.error("[topic-ai:failed]", { message: lastError?.message, sawRateLimit });
+    throw lastError ?? new Error("Falha ao analisar o tema. Tente novamente.");
+  }
 
   const wc = Number(obj.recommendedWordCount);
   const analysis: TopicAnalysis = {
@@ -201,5 +207,7 @@ export async function analyzeTopicForUser(data: AnalyzeTopicInput): Promise<Topi
     strategy: asStr(obj.strategy),
   };
 
+  if (analysisCache.size >= 50) analysisCache.clear();
+  analysisCache.set(cacheKey, { value: analysis, expiresAt: Date.now() + 15 * 60_000 });
   return analysis;
 }

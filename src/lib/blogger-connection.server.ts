@@ -306,11 +306,15 @@ export async function getBloggerConnectionStatus(userId: string) {
     token_expires_at: data?.token_expires_at ?? null,
     has_refresh_token: Boolean(data?.refresh_token),
     direct_oauth_configured: hasDirectGoogleOAuthCredentials(),
+    // Sessão expirada só pede reconexão quando a renovação silenciosa é
+    // impossível: sem refresh_token guardado ou sem o segredo do cliente
+    // Google no Worker (GOOGLE_CLIENT_SECRET). Com os dois, o servidor
+    // renova sozinho ao publicar e a tela não deve assustar o usuário.
     reconnect_required: Boolean(
       data &&
       data.token_expires_at &&
       new Date(data.token_expires_at).getTime() <= Date.now() + 60_000 &&
-      !hasDirectGoogleOAuthCredentials(),
+      !(data.refresh_token && hasDirectGoogleOAuthCredentials()),
     ),
   };
 }
