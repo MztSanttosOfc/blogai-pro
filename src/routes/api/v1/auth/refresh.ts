@@ -5,6 +5,7 @@ import { createClient } from "@supabase/supabase-js";
 
 import { corsPreflight, jsonOk, newRequestId, toErrorResponse } from "@/lib/api/v1/envelope";
 import { ApiError } from "@/lib/api/v1/errors";
+import { classifyAuthRefreshError } from "@/lib/api/v1/auth-refresh.shared";
 import type { Database } from "@/integrations/supabase/types";
 
 export const Route = createFileRoute("/api/v1/auth/refresh")({
@@ -42,7 +43,19 @@ export const Route = createFileRoute("/api/v1/auth/refresh")({
             refresh_token: refreshToken,
           });
           if (error || !data.session) {
-            throw new ApiError("invalid_token", "Refresh token inválido ou expirado.", 401);
+            const failure = classifyAuthRefreshError(error);
+            if (failure.kind === "definitive") {
+              throw new ApiError("invalid_token", "Refresh token inválido ou expirado.", 401);
+            }
+            // Instabilidade temporária: o cliente mantém a sessão guardada
+            // e tenta renovar de novo, em vez de deslogar o usuário.
+            throw new ApiError(
+              failure.code,
+              failure.code === "rate_limited"
+                ? "Muitas tentativas de renovação. Aguarde um pouco e tente novamente."
+                : "Serviço de contas indisponível agora. Tente novamente em instantes.",
+              failure.status,
+            );
           }
 
           return jsonOk(
