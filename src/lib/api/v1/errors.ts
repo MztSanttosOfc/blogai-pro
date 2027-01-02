@@ -37,6 +37,7 @@ export type ApiErrorCode =
   | "payment_failed"
   | "payment_provider_error"
   | "upstream_error"
+  | "auth_unavailable"
   | "method_not_allowed"
   | "internal_error";
 
@@ -93,6 +94,7 @@ export const DEFAULT_STATUS_BY_CODE: Record<ApiErrorCode, number> = {
   payment_failed: 402,
   payment_provider_error: 502,
   upstream_error: 502,
+  auth_unavailable: 503,
   method_not_allowed: 405,
   internal_error: 500,
 };
